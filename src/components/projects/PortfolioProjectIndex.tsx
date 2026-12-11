@@ -19,7 +19,6 @@ export function PortfolioProjectIndex() {
         {publishedProjects.map((project) => (
           <li key={project.slug}>
             <article className={styles.projectPreview} aria-labelledby={`project-${project.slug}`}>
-              <ProjectArtifact slug={project.slug} variant="preview" />
               <div className={styles.previewContent}>
                 <Heading as="h2" variant="heading-strong-l" id={`project-${project.slug}`}>
                   <SmartLink unstyled className={styles.titleLink} href={`/projects/${project.slug}`}>
@@ -31,10 +30,11 @@ export function PortfolioProjectIndex() {
                   <div><dt>Status</dt><dd>{formatStatus(project.status)}</dd></div>
                   <div><dt>Technologies</dt><dd>{project.technologyLine}</dd></div>
                 </dl>
-                <Button href={`/projects/${project.slug}`} variant="secondary" size="l" id={`read-${project.slug}`} arrowIcon>
-                  Read the design notes
-                </Button>
               </div>
+              <ProjectArtifact slug={project.slug} variant="preview" />
+              <Button href={`/projects/${project.slug}`} variant="secondary" size="l" id={`read-${project.slug}`} arrowIcon>
+                Read the design notes
+              </Button>
             </article>
           </li>
         ))}

@@ -83,6 +83,12 @@
   stroke-dasharray: 4 2;
 }
 
+.schematic [data-flowing] > text {
+  fill: var(--neutral-on-background-strong);
+  font: 500 13px var(--font-body);
+  transform: translateY(-5px);
+}
+
 .schematic [data-flowing] path {
   animation-iteration-count: 2;
 }

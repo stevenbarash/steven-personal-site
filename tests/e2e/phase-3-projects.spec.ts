@@ -13,9 +13,11 @@ const expectedProjects = [
 
 const expectedSlugs = expectedProjects.map(({ slug }) => slug);
 const previewExpectations = [
+  ['localizr', 'From translation request to local history'],
+  ['hisense-canvas-art-import', 'From image to native Art Mode'],
   ['pult', 'Pairing and control path'],
   ['uptick', 'Extension and analysis path'],
-  ['bike-cli', 'One command, three output formats'],
+  ['bike-cli', 'Weather and clothing commands'],
   ['personal-site', 'One content system, two public surfaces'],
 ] as const;
 const governanceVocabulary = /evidence-backed|published|proof|drafts excluded|publication|first-party proof|evidence record/i;
@@ -87,13 +89,15 @@ test('project detail has an accessible article, breadcrumb, and safe source dest
 });
 
 const architectureExpectations = [
-  ['localizr', 'From translation request to local history', 'Connect a model', 'Build the prompt', 'Localizr server', 'curated catalog'],
-  ['hisense-canvas-art-import', 'From image to native Art Mode', 'Prepare images', 'Open TV upload', 'Native Art Mode', 'temporary upload session'],
-  ['pult', 'Pairing and control path', 'Discover the TV', 'Pair securely', 'Port 6467', 'port 6467'],
-  ['personal-site', 'One content system, two public surfaces', 'Typed content', 'Public routes', 'Next.js App Router', 'Stable routes expose work'],
+  ['localizr', 'From translation request to local history', 'Choose a dialect', 'Check request', 'Localizr API', 'cached translation', 'Cache hit: Check request to Save to history'],
+  ['hisense-canvas-art-import', 'From image to native Art Mode', 'Prepare images', 'Open TV upload', 'Art Mode', 'temporary upload address', 'Open TV upload to Send a test'],
+  ['pult', 'Pairing and control path', 'Choose a TV', 'Pair once', 'Port 6467', 'Keychain', 'Paired: Choose a TV to Open a session'],
+  ['uptick', 'Extension and analysis path', 'Open a manifest', 'Read versions', 'Rust language server', 'lockfile', 'Read versions to Check packages'],
+  ['bike-cli', 'Ride forecasts and activity history', 'Get forecast', 'Choose clothing', 'bike now · bike wear', 'Neither needs a Strava account', 'Get forecast to Choose clothing'],
+  ['personal-site', 'One content system, two public surfaces', 'Typed content', 'Public projects', '/projects', 'public index', 'Project Explorer to Design notes'],
 ] as const;
 
-for (const [slug, caption, firstStage, nextStage, nextTag, description] of architectureExpectations) {
+for (const [slug, caption, firstStage, nextStage, nextTag, description, connection] of architectureExpectations) {
   test(`${slug} architecture explains its selected stage with keyboard input`, async ({ page }) => {
     await page.goto(`/projects/${slug}`);
     const artifact = page.locator(`[data-project-artifact="${slug}"][data-project-artifact-variant="detail"]`);
@@ -115,16 +119,17 @@ for (const [slug, caption, firstStage, nextStage, nextTag, description] of archi
     await expect(first).toHaveAttribute('aria-pressed', 'false');
     await expect(next).toHaveAttribute('aria-pressed', 'true');
     await expect(next).toBeFocused();
-    await expect(figure.getByRole('listitem').filter({ hasText: `${firstStage} to ${nextStage}` })).toHaveCount(1);
+    await expect(figure.getByRole('listitem').filter({ hasText: connection })).toHaveCount(1);
   });
 }
 
-test('Uptick and bike-cli retain their static detail artifacts', async ({ page }) => {
-  for (const [slug, caption] of previewExpectations.filter(([slug]) => slug === 'uptick' || slug === 'bike-cli')) {
-    await page.goto(`/projects/${slug}`);
-    const artifact = page.locator(`[data-project-artifact="${slug}"][data-project-artifact-variant="detail"]`);
-    await expect(artifact.getByRole('figure', { name: caption })).toBeVisible();
-  }
+test('bike-cli shows the local data path alongside copyable command examples', async ({ page }) => {
+  await page.goto('/projects/bike-cli');
+  await page.getByRole('button', { name: 'Total the week' }).click();
+  await expect(page.locator('figure [aria-live="polite"]')).toContainText('saved activities');
+  await expect(page.locator('figure').getByRole('listitem')).toHaveText(['Get forecast to Choose clothing', 'Sync rides to Total the week']);
+  const examples = page.getByRole('figure', { name: 'Weather and clothing commands' });
+  await expect(examples.locator('code')).toHaveText(['bike now', 'bike now --format json', 'bike wear --format csv']);
 });
 
 test.describe('touch architecture diagrams', () => {

@@ -1,40 +1,50 @@
-import type { ComponentType } from 'react';
 import { PultProtocolArtifact } from '@/components/projects/PultProtocolArtifact';
 import { BikeCliArtifact } from './BikeCliArtifact';
 import { PersonalSiteArchitectureArtifact } from './PersonalSiteArchitectureArtifact';
 import { ProjectArchitectureArtifact } from './ProjectArchitectureArtifact';
-import { getProjectArchitecture } from './projectArchitectures';
+import { getProjectArchitecture, type ProjectArchitecture } from './projectArchitectures';
 import { UptickFlowArtifact } from './UptickFlowArtifact';
 
 type ProjectArtifactVariant = 'preview' | 'detail';
-type ArtifactComponent = ComponentType<{ variant: ProjectArtifactVariant }>;
 
-const PultArtifact: ArtifactComponent = ({ variant }) => (
-  <PultProtocolArtifact className={`pult-protocol-flow project-artifact-${variant}`} />
-);
-
-const staticArtifacts = {
-  pult: PultArtifact,
-  uptick: UptickFlowArtifact,
-  'bike-cli': BikeCliArtifact,
-  'personal-site': PersonalSiteArchitectureArtifact,
-} satisfies Record<string, ArtifactComponent>;
-
-function hasStaticArtifact(slug: string): slug is keyof typeof staticArtifacts {
-  return Object.hasOwn(staticArtifacts, slug);
+function ProjectPreview({ slug, architecture }: { slug: string; architecture: ProjectArchitecture }) {
+  switch (slug) {
+    case 'pult':
+      return <PultProtocolArtifact className="pult-protocol-flow project-artifact-preview" />;
+    case 'uptick':
+      return <UptickFlowArtifact variant="preview" />;
+    case 'bike-cli':
+      return <BikeCliArtifact variant="preview" />;
+    case 'personal-site':
+      return <PersonalSiteArchitectureArtifact variant="preview" />;
+    default:
+      return (
+        <figure className="project-flow" data-variant="preview">
+          <figcaption>{architecture.caption}</figcaption>
+          <ol>
+            {architecture.stages.map((stage) => (
+              <li key={stage.id}>{stage.label}</li>
+            ))}
+          </ol>
+        </figure>
+      );
+  }
 }
 
 export function ProjectArtifact({ slug, variant }: { slug: string; variant: ProjectArtifactVariant }) {
-  const architecture = variant === 'detail' ? getProjectArchitecture(slug) : undefined;
-  const StaticArtifact = hasStaticArtifact(slug) ? staticArtifacts[slug] : undefined;
-  const artifact = architecture
-    ? <ProjectArchitectureArtifact key={slug} architecture={architecture} />
-    : StaticArtifact && <StaticArtifact variant={variant} />;
+  const architecture = getProjectArchitecture(slug);
+  if (!architecture) return null;
 
-  if (!artifact) return null;
   return (
     <div data-project-artifact={slug} data-project-artifact-variant={variant}>
-      {artifact}
+      {variant === 'preview' ? (
+        <ProjectPreview slug={slug} architecture={architecture} />
+      ) : (
+        <>
+          <ProjectArchitectureArtifact key={slug} architecture={architecture} />
+          {slug === 'bike-cli' && <BikeCliArtifact variant="detail" />}
+        </>
+      )}
     </div>
   );
 }

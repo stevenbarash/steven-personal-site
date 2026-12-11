@@ -4,15 +4,15 @@ interface ArtifactProps {
 
 export function UptickFlowArtifact({ variant }: ArtifactProps) {
   return (
-    <figure className="uptick-flow" data-variant={variant}>
+    <figure className="project-flow" data-variant={variant}>
       <figcaption>Extension and analysis path</figcaption>
       <ol>
-        <li>Dependency file in Zed</li>
-        <li>Thin Zed extension</li>
-        <li>Rust language server</li>
-        <li>Registry data + OSV</li>
+        <li>Manifest in Zed</li>
+        <li>Rust server reads versions</li>
+        <li>Registry and OSV checks</li>
+        <li>Inline hints and fixes</li>
       </ol>
-      <p>Hints, diagnostics, links, and update actions through LSP</p>
+      <p>When a supported lockfile pins the package, Uptick checks that version for known vulnerabilities.</p>
     </figure>
   );
 }

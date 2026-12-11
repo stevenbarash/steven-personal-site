@@ -61,7 +61,7 @@ pnpm run lighthouse
 
 The sitemap contains exactly those routes. `/desktop` and the `/credits` attribution utility page each have their own canonical URL, use `noindex, follow`, and are not listed in the sitemap.
 
-Each published project has a dedicated 1200×630 sharing image at `/projects/<slug>/opengraph-image`. On the Localizr, Hisense, Pult, and Personal Site pages, select a diagram stage with a click, tap, or keyboard to read how it works.
+Each published project has a preview on `/projects` and a dedicated 1200×630 sharing image at `/projects/<slug>/opengraph-image`. Open any project's design notes and select a diagram stage with a click, tap, or keyboard to read how it works.
 
 ## Route split and compatibility
 

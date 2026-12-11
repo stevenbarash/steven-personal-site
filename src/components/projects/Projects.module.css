@@ -31,7 +31,8 @@
 
 .projectPreview {
   display: grid;
-  gap: 28px;
+  justify-items: start;
+  gap: 20px;
 }
 
 .previewContent {
@@ -189,10 +190,6 @@
 
   .projectList {
     gap: 48px;
-  }
-
-  .projectPreview {
-    gap: 24px;
   }
 
   .facts {

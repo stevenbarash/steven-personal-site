@@ -7,13 +7,13 @@ export function PultProtocolArtifact({ className }: PultProtocolArtifactProps) {
     <figure className={className}>
       <figcaption>Pairing and control path</figcaption>
       <ol>
-        <li>iPhone Pult app</li>
+        <li>Pult for iPhone<span>Bonjour or IP address</span></li>
         <li>
-          <strong>mTLS pairing and command channels</strong>
-          <span>Pairing: port 6467</span>
-          <span>Commands: port 6466</span>
+          <strong>Direct connection</strong>
+          <span>First pairing: port 6467</span>
+          <span>Commands over mutual TLS: port 6466</span>
         </li>
-        <li>Google TV</li>
+        <li>Google TV<span>Buttons and app links</span></li>
       </ol>
     </figure>
   );

@@ -324,7 +324,13 @@ html:has(.portfolio-site[data-theme="light"]) {
 }
 
 [data-project-artifact-variant="preview"] {
-  padding-block: 20px;
+  width: 100%;
+  padding-block: 4px 0;
+  border-bottom: 0;
+}
+
+[data-project-artifact] figure + figure {
+  margin-top: 28px;
 }
 
 [data-project-artifact] figure[data-variant="preview"] figcaption,
@@ -338,7 +344,7 @@ html:has(.portfolio-site[data-theme="light"]) {
   background: transparent;
 }
 
-.uptick-flow ol,
+.project-flow ol,
 .bike-cli-specimen dl,
 .site-route-map ul {
   display: grid;
@@ -348,8 +354,26 @@ html:has(.portfolio-site[data-theme="light"]) {
   list-style: none;
 }
 
-.uptick-flow ol {
+.project-flow ol {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.project-flow li {
+  position: relative;
+  align-content: center;
+  text-align: center;
+}
+
+.project-flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset: 50% -15px auto auto;
+  width: 7px;
+  height: 7px;
+  border: solid var(--brand-on-background-medium);
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-50%) rotate(-45deg);
 }
 
 .bike-cli-specimen dl {
@@ -360,27 +384,27 @@ html:has(.portfolio-site[data-theme="light"]) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.uptick-flow li,
+.project-flow li,
 .bike-cli-specimen dl > div,
 .site-route-map li {
   padding: 16px;
   border-block: 1px solid var(--neutral-alpha-medium);
 }
 
-figure[data-variant="preview"].uptick-flow li,
+figure[data-variant="preview"].project-flow li,
 figure[data-variant="preview"].bike-cli-specimen dl > div,
 figure[data-variant="preview"].site-route-map li {
   padding: 10px;
   font-size: 13px;
 }
 
-.uptick-flow p,
+.project-flow p,
 .site-route-map-source {
   margin: 18px 0 0;
   color: var(--neutral-on-background-weak);
 }
 
-figure[data-variant="preview"].uptick-flow p,
+figure[data-variant="preview"].project-flow p,
 figure[data-variant="preview"] .site-route-map-source {
   margin-top: 12px;
   font-size: 13px;
@@ -481,7 +505,12 @@ figure[data-variant="preview"].bike-cli-specimen code {
     gap: 34px;
   }
 
-  .uptick-flow ol,
+  .project-flow li:not(:last-child)::after {
+    inset: auto auto -15px 50%;
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  .project-flow ol,
   .bike-cli-specimen dl,
   .site-route-map ul {
     grid-template-columns: minmax(0, 1fr);
