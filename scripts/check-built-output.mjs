@@ -55,7 +55,7 @@ export const classifyDeployableFile = (relativePath) => {
     return 'rendered route payload';
   }
   if (/^server\/app\/.*\.js$/.test(relativePath)) return 'server JavaScript';
-  if (/^(?:static\/chunks|output\/static\/_next\/static\/chunks)\/.*\.js$/.test(relativePath)) {
+  if (/^(?:output\/static\/_next\/)?static\/(?:immutable\/)?chunks\/.*\.js$/.test(relativePath)) {
     return 'first-party JavaScript';
   }
   return undefined;

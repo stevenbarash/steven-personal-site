@@ -51,9 +51,11 @@ test('production integrity scan checks the actual local build output', () => {
 test('integrity scope includes shared browser chunks and rendered route payloads', () => {
   expect(classifyDeployableFiles([
     'static/chunks/980-deadbeef.js',
+    'static/immutable/chunks/0d_ks0ow7ur6m.js',
     'server/app/index.rsc',
     'server/app/index.segments/__PAGE__.segment.rsc',
   ])).toEqual([
+    'first-party JavaScript',
     'first-party JavaScript',
     'rendered route payload',
     'rendered route payload',
@@ -111,6 +113,7 @@ for (const path of [
   'output/static/index.rsc',
   'output/static/index.segments/__PAGE__.segment.rsc',
   'output/static/_next/static/chunks/app/page.js',
+  'output/static/_next/static/immutable/chunks/0d_ks0ow7ur6m.js',
   'output/functions/projects/[slug].prerender-fallback.html',
   'output/functions/projects/[slug].prerender-fallback.rsc',
 ]) {
