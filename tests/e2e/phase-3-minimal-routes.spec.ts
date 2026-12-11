@@ -145,35 +145,33 @@ for (const { width, theme } of [{ width: 320, theme: 'dark' }, { width: 1440, th
     expect(resting).not.toBeNull();
     expect(resting!.width / resting!.height).toBeCloseTo(featuredPhotos[0].width / featuredPhotos[0].height, 2);
     const scrollY = await page.evaluate(() => window.scrollY);
-    const surfaceColor = await page.locator('.portfolio-site').evaluate((node) => getComputedStyle(node).backgroundColor);
 
     await page.keyboard.press('Enter');
-    const dialog = page.getByRole('dialog', { name: featuredPhotos[0].title, exact: true });
-    const close = dialog.getByRole('button', { name: 'Close enlarged photograph' });
+    const dialog = page.getByRole('dialog', { name: 'Photo viewer' });
+    const close = dialog.getByRole('button', { name: 'Close photo viewer' });
     await expect(dialog).toBeVisible();
     await expect(dialog.getByRole('img', { name: featuredPhotos[0].alt, exact: true })).toBeVisible();
     await expect(close).toBeFocused();
-    expect(await dialog.evaluate((node) => getComputedStyle(node).backgroundColor)).toBe(surfaceColor);
+    await expect(page.locator('body')).toHaveAttribute('data-theme', theme);
+    await expect(dialog.getByRole('img')).toHaveAttribute('src', /\/_next\/image/);
+    await expect(dialog.getByRole('img')).toHaveAttribute('data-loaded', 'true');
+    await expect(dialog.getByText(/Sony a7IV/)).toBeVisible();
     const closeBox = await close.boundingBox();
     expect(closeBox!.width).toBeGreaterThanOrEqual(44);
     expect(closeBox!.height).toBeGreaterThanOrEqual(44);
+    await expect(page.locator('[data-phase="open"]').filter({ has: dialog })).toBeVisible();
     const enlarged = await dialog.getByRole('img').boundingBox();
     expect(enlarged).not.toBeNull();
     expect(enlarged!.x).toBeGreaterThanOrEqual(0);
     expect(enlarged!.y).toBeGreaterThanOrEqual(0);
     expect(enlarged!.x + enlarged!.width).toBeLessThanOrEqual(width);
     expect(enlarged!.y + enlarged!.height).toBeLessThanOrEqual(900);
-    expect(await dialog.getByRole('img').evaluate((node) => {
-      const box = node.getBoundingClientRect();
-      return document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2) === node;
-    })).toBe(true);
-
     for (const key of ['Tab', 'Tab', 'Shift+Tab']) {
       await page.keyboard.press(key);
-      await expect(close).toBeFocused();
+      await expect(dialog.locator(':focus')).toHaveCount(1);
     }
     await nextTrigger.evaluate((node) => node.focus());
-    await expect(close).toBeFocused();
+    await expect(dialog.locator(':focus')).toHaveCount(1);
     await page.keyboard.press('PageDown');
     await page.mouse.wheel(0, 600);
     await page.evaluate(() => {
@@ -207,25 +205,43 @@ for (const { width, theme } of [{ width: 320, theme: 'dark' }, { width: 1440, th
 test.describe('touch photo enlargement', () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 740 } });
 
-  test('opens by touch and dismisses with the close target or backdrop', async ({ page }) => {
+  test('opens by touch and navigates between photos before closing', async ({ page }) => {
     await page.goto('/photos');
     const trigger = page.getByRole('region', { name: 'Photographs' }).getByRole('button').first();
-    const dialog = page.getByRole('dialog', { name: featuredPhotos[0].title, exact: true });
+    const dialog = page.getByRole('dialog', { name: 'Photo viewer' });
     await trigger.tap();
     await expect(dialog).toBeVisible();
-    await dialog.getByRole('button', { name: 'Close enlarged photograph' }).tap();
+    await dialog.getByRole('button', { name: 'Close photo viewer' }).tap();
     await expect(dialog).toHaveCount(0);
     await expect(trigger).toBeFocused();
     await trigger.tap();
     await expect(dialog).toBeVisible();
-    await page.touchscreen.tap(1, 1);
+    await dialog.getByRole('button', { name: 'Next photo' }).tap();
+    await expect(dialog.getByRole('img', { name: featuredPhotos[1].alt })).toBeVisible();
+    await page.goBack();
     await expect(dialog).toHaveCount(0);
-    await expect(trigger).toBeFocused();
+    await expect(page.getByRole('region', { name: 'Photographs' }).getByRole('button').nth(1)).toBeFocused();
   });
 });
 
 
 
+
+test('shared photo links support keyboard navigation and invalid links leave the gallery usable', async ({ page }) => {
+  await page.goto('/photos?photo=amsterdam');
+  const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
+  await expect(viewer.getByText(/Fujifilm/)).toBeVisible();
+  await page.keyboard.press('ArrowRight');
+  await expect(page).not.toHaveURL(/photo=amsterdam/);
+  await page.keyboard.press('ArrowLeft');
+  await expect(page).toHaveURL(/photo=amsterdam/);
+  await page.keyboard.press('Escape');
+  await expect(viewer).toHaveCount(0);
+  await expect(page).toHaveURL(/\/photos$/);
+  await page.goto('/photos?photo=missing');
+  await expect(page.getByRole('region', { name: 'Photographs' })).toBeVisible();
+  await expect(viewer).toHaveCount(0);
+});
 
 test('photo catalog intrinsic dimensions match every verified local JPEG', async () => {
   for (const photo of photoLibrary) {

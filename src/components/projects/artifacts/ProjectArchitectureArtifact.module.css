@@ -1,0 +1,129 @@
+.figure {
+  min-inline-size: 0;
+}
+
+.heading {
+  margin: 0;
+  color: var(--neutral-on-background-strong);
+  font-size: clamp(1.25rem, 3vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.7fr);
+  overflow: hidden;
+  border: 1px solid var(--neutral-alpha-medium);
+  border-radius: 16px;
+  background: var(--page-background);
+}
+
+.canvas {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  padding: 12px clamp(4px, 1.8vw, 18px);
+  background-image: radial-gradient(circle, var(--neutral-alpha-medium) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: center;
+}
+
+.schematic {
+  max-inline-size: 450px;
+}
+
+.schematic [data-kind="box"] rect {
+  rx: 8px;
+}
+
+/* Schematic puts tags above boxes and labels below. Fit both inside each hit area. */
+.schematic [data-kind="box"] > g:last-child > text {
+  stroke: none;
+}
+
+.schematic [data-kind="box"] > g:last-child > text:first-child {
+  fill: var(--neutral-on-background-weak);
+  font: 500 12px var(--font-body);
+  letter-spacing: 0.015em;
+  transform: translateY(52px);
+}
+
+.schematic [data-kind="box"] > g:last-child > text:last-child {
+  font-size: 16px;
+  font-weight: 600;
+  transform: translateY(-48px);
+}
+
+.schematic [data-selected] rect {
+  fill: color-mix(in srgb, var(--brand-on-background-medium) 12%, var(--page-background));
+  stroke: var(--brand-on-background-strong);
+  stroke-width: 2;
+}
+
+@media (hover: hover) {
+  .schematic [role="button"]:hover rect {
+    stroke: var(--brand-on-background-medium);
+    stroke-width: 2;
+  }
+}
+
+.schematic [role="button"]:focus-visible rect {
+  stroke: var(--neutral-on-background-strong);
+  stroke-width: 3;
+  stroke-dasharray: 4 2;
+}
+
+.schematic [data-flowing] path {
+  animation-iteration-count: 2;
+}
+
+.inspector {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  padding: clamp(18px, 3vw, 32px);
+  border-inline-start: 1px solid var(--neutral-alpha-medium);
+}
+
+.inspector h3 {
+  margin: 0;
+  color: var(--neutral-on-background-strong);
+  font-size: 1.1875rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.inspector p {
+  max-inline-size: 52ch;
+  margin: 0;
+  color: var(--neutral-on-background-weak);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 639px) {
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .inspector {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--neutral-alpha-medium);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schematic [data-flowing] path {
+    animation: none;
+  }
+}

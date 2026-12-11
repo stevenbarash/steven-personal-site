@@ -12,6 +12,12 @@ const expectedProjects = [
 ] as const;
 
 const expectedSlugs = expectedProjects.map(({ slug }) => slug);
+const previewExpectations = [
+  ['pult', 'Pairing and control path'],
+  ['uptick', 'Extension and analysis path'],
+  ['bike-cli', 'One command, three output formats'],
+  ['personal-site', 'One content system, two public surfaces'],
+] as const;
 const governanceVocabulary = /evidence-backed|published|proof|drafts excluded|publication|first-party proof|evidence record/i;
 const canonicalUrl = (path: string) => new URL(path, `${siteConfig.canonicalOrigin}/`).href;
 
@@ -40,6 +46,11 @@ test('project index exposes published case-study destinations and registered pre
     await expect(row.getByRole('link', { name: 'Read the design notes' })).toHaveAttribute('href', `/projects/${project.slug}`);
   }
 
+  for (const [slug, caption] of previewExpectations) {
+    const preview = page.locator(`[data-project-artifact="${slug}"][data-project-artifact-variant="preview"]`);
+    await expect(preview.getByRole('figure', { name: caption })).toBeVisible();
+    await expect(preview.getByRole('button')).toHaveCount(0);
+  }
 });
 
 
@@ -75,27 +86,74 @@ test('project detail has an accessible article, breadcrumb, and safe source dest
   await expect(page.getByRole('link', { name: 'Open the live site' })).toHaveAttribute('href', siteConfig.canonicalOrigin);
 });
 
-test('Pult exposes an accessible pairing and control flow', async ({ page }) => {
-  await page.goto('/projects/pult');
-  const flow = page.getByRole('figure', { name: 'Pairing and control path' });
-  await expect(flow).toBeVisible();
-  await expect(flow.getByRole('listitem')).toHaveCount(3);
-});
-
-const artifactExpectations = [
-  ['pult', 'Pairing and control path'],
-  ['uptick', 'Extension and analysis path'],
-  ['bike-cli', 'One command, three output formats'],
-  ['personal-site', 'One content system, two public surfaces'],
+const architectureExpectations = [
+  ['localizr', 'From translation request to local history', 'Connect a model', 'Build the prompt', 'Localizr server', 'curated catalog'],
+  ['hisense-canvas-art-import', 'From image to native Art Mode', 'Prepare images', 'Open TV upload', 'Native Art Mode', 'temporary upload session'],
+  ['pult', 'Pairing and control path', 'Discover the TV', 'Pair securely', 'Port 6467', 'port 6467'],
+  ['personal-site', 'One content system, two public surfaces', 'Typed content', 'Public routes', 'Next.js App Router', 'Stable routes expose work'],
 ] as const;
 
-test('every published project has one accessible signature artifact', async ({ page }) => {
-  for (const [slug, caption] of artifactExpectations) {
+for (const [slug, caption, firstStage, nextStage, nextTag, description] of architectureExpectations) {
+  test(`${slug} architecture explains its selected stage with keyboard input`, async ({ page }) => {
     await page.goto(`/projects/${slug}`);
     const artifact = page.locator(`[data-project-artifact="${slug}"][data-project-artifact-variant="detail"]`);
-    await expect(artifact).toHaveCount(1);
-    await expect(artifact.getByRole('figure', { name: caption })).toHaveCount(1);
+    const figure = artifact.getByRole('figure', { name: caption });
+    const diagram = figure.getByRole('group', { name: `${caption} diagram`, exact: true });
+    const first = diagram.getByRole('button', { name: firstStage, exact: true });
+    const next = diagram.getByRole('button', { name: nextStage, exact: true });
+    await expect(figure.getByRole('heading', { level: 3, name: firstStage })).toBeVisible();
+    await expect(first).toHaveAttribute('aria-pressed', 'true');
+
+    await first.focus();
+    await page.keyboard.press('Tab');
+    await expect(next).toBeFocused();
+    await expect(next).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.press('Enter');
+    await expect(figure.getByRole('heading', { level: 3, name: nextStage })).toBeVisible();
+    await expect(figure.locator('[aria-live="polite"]')).toContainText(description);
+    await expect(diagram.getByText(nextTag, { exact: true })).toBeVisible();
+    await expect(first).toHaveAttribute('aria-pressed', 'false');
+    await expect(next).toHaveAttribute('aria-pressed', 'true');
+    await expect(next).toBeFocused();
+    await expect(figure.getByRole('listitem').filter({ hasText: `${firstStage} to ${nextStage}` })).toHaveCount(1);
+  });
+}
+
+test('Uptick and bike-cli retain their static detail artifacts', async ({ page }) => {
+  for (const [slug, caption] of previewExpectations.filter(([slug]) => slug === 'uptick' || slug === 'bike-cli')) {
+    await page.goto(`/projects/${slug}`);
+    const artifact = page.locator(`[data-project-artifact="${slug}"][data-project-artifact-variant="detail"]`);
+    await expect(artifact.getByRole('figure', { name: caption })).toBeVisible();
   }
+});
+
+test.describe('touch architecture diagrams', () => {
+  test.use({ viewport: { width: 320, height: 780 }, hasTouch: true, reducedMotion: 'reduce' });
+
+  test('all stages fit a narrow phone and taps work without animated flow', async ({ page }) => {
+    for (const [slug, caption, , nextStage] of architectureExpectations) {
+      await page.goto(`/projects/${slug}`);
+      const figure = page.getByRole('figure', { name: caption });
+      const diagram = figure.getByRole('group', { name: `${caption} diagram`, exact: true });
+      const next = diagram.getByRole('button', { name: nextStage, exact: true });
+      for (const hitArea of await diagram.getByRole('button').locator('rect').all()) {
+        const box = await hitArea.boundingBox();
+        expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+        expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+        expect(box?.x ?? -1).toBeGreaterThanOrEqual(0);
+        expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(320);
+      }
+      const movingFlows = await diagram.locator('[data-flowing] path').evaluateAll(
+        (paths) => paths.some((path) => getComputedStyle(path).animationName !== 'none'),
+      );
+      expect(movingFlows).toBe(false);
+
+      await next.tap();
+      await expect(next).toHaveAttribute('aria-pressed', 'true');
+      await expect(figure.getByRole('heading', { level: 3, name: nextStage })).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    }
+  });
 });
 
 

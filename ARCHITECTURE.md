@@ -25,7 +25,7 @@ src/app/
 
 `src/components/layout/PortfolioLayout.tsx` owns public navigation and document chrome. `PortfolioProviders.tsx` owns the public theme preference and scoped Once UI layout context. `PortfolioProjectIndex.tsx` and `PortfolioProjectDetail.tsx` render retained project documents. `DesktopEnvironment.tsx` and `src/components/ui/win95/` own desktop state and retro interaction. Shared facts live in `src/content` and `src/data`.
 
-`src/components/photos/PhotoMedia.tsx` owns button thumbnails and named native modal enlargement. Native `showModal()` places the dialog above navigation and makes background content inert; the component contains focus, locks document scrolling, and restores trigger focus when dismissed. `next/image` preserves catalog dimensions and optimized responsive sources. The first thumbnail loads eagerly with high fetch priority; others remain lazy. The gallery keeps the curated photographs first, followed by the remaining library, within a single responsive `MasonryGrid`.
+`src/components/photos/PhotoMedia.tsx` renders one responsive masonry grid and a shared Once UI `PhotoViewer` with filename-based `?photo=` links. The gallery uses the Next image adapter. While open, the viewer's body portal inherits the portfolio theme, the page stays locked, and closing returns focus to the displayed photo's thumbnail.
 
 The homepage portrait uses `next/image` directly at 72px with a matching size hint rather than the library Avatar's unoptimized native image. Both interfaces continue to share the original profile asset.
 

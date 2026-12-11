@@ -2,15 +2,39 @@
 
 // Once UI's foundation includes element resets. Nest them so loading the public
 // site never restyles the Windows 95 desktop, including client-side navigation.
-.portfolio-site {
+:is(.portfolio-site, .photo-viewer-host) {
   @include meta.load-css("../../node_modules/@once-ui-system/core/dist/css/styles.css");
 }
 
-.portfolio-site {
+// The viewer handles pointer gestures, but PageDown can still scroll the root.
+html:has(> body.photo-viewer-host) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.photo-viewer-host [role="dialog"] button + div:has(+ button) {
+  width: min(28rem, 100dvw - 9rem);
+}
+
+.photo-viewer-host [role="dialog"] button {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.photo-viewer-host [role="dialog"] span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.portfolio-site,
+.photo-viewer-host {
   --font-heading: var(--font-portfolio), sans-serif;
   --font-body: var(--font-portfolio), sans-serif;
   --font-label: var(--font-portfolio), sans-serif;
   --font-code: "Courier New", monospace;
+}
+
+.portfolio-site {
   position: relative;
   --default-border: var(--neutral-border-weak);
   isolation: isolate;

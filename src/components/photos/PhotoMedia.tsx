@@ -1,122 +1,78 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
+import { Grid, Text } from '@once-ui-system/core';
+import { PhotoViewer, photoViewerIndexFromUrl } from '@once-ui-system/core/components/PhotoViewer';
 import type { PhotoItem } from '@/types';
 import styles from '@/app/photos/photos.module.css';
 import { PhotoDetails } from './PhotoDetails';
 
-export function PhotoMedia({ photo, sizes, priority, className }: {
-  photo: PhotoItem;
-  sizes: string;
-  priority: boolean;
-  className: string;
-}) {
-  const [isOpen, setIsOpen] = useState(false);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const titleId = useId();
+const photoSizes = '(max-width: 768px) calc(100vw - 32px), (max-width: 1008px) calc(50vw - 36px), 468px';
+
+export function PhotoMedia({ photos }: { photos: PhotoItem[] }) {
+  const triggers = useRef<(HTMLButtonElement | null)[]>([]);
+  const [initialIndex, setInitialIndex] = useState(-1);
+  const items = useMemo(() => photos.map(({ src, alt, title, width, height, location, camera }) => ({
+    src, alt, title, width, height,
+    caption: [location, camera].filter(value => value && value !== 'Unknown').join(' · '),
+  })), [photos]);
+  const origin = useCallback((index: number) => triggers.current[index], []);
+  const close = useCallback(() => setInitialIndex(-1), []);
+  const open = initialIndex >= 0;
 
   useEffect(() => {
-    if (!isOpen) return;
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    const trigger = triggerRef.current;
+    if (open) return; // The viewer handles Back and slide changes while mounted.
+    const readPhoto = () => setInitialIndex(photoViewerIndexFromUrl(items));
+    readPhoto();
+    window.addEventListener('popstate', readPhoto);
+    return () => window.removeEventListener('popstate', readPhoto);
+  }, [items, open]);
 
-    const root = document.documentElement;
+  // Once UI portals the viewer to body, outside the portfolio theme boundary.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const site = triggers.current[initialIndex]?.closest<HTMLElement>('.portfolio-site');
+    if (!site) return;
     const body = document.body;
-    const previousOverflow = root.style.overflow;
-    const previousBodyOverflow = body.style.overflow;
-    const previousGutter = root.style.scrollbarGutter;
-
-    // Modal dialogs make the rest of the document inert; scroll locking is separate.
-    root.style.scrollbarGutter = 'stable';
-    root.style.overflow = 'hidden';
-    body.style.overflow = 'hidden';
-    dialog.showModal();
-    closeRef.current?.focus({ preventScroll: true });
-
+    const attributes = site.getAttributeNames().filter(name => name.startsWith('data-'));
+    const previous = attributes.map(name => body.getAttribute(name));
+    body.classList.add('photo-viewer-host');
+    attributes.forEach(name => body.setAttribute(name, site.getAttribute(name)!));
     return () => {
-      dialog.close();
-      root.style.overflow = previousOverflow;
-      body.style.overflow = previousBodyOverflow;
-      root.style.scrollbarGutter = previousGutter;
-      trigger?.focus({ preventScroll: true });
+      body.classList.remove('photo-viewer-host');
+      attributes.forEach((name, i) => {
+        const value = previous[i];
+        if (value === null) body.removeAttribute(name);
+        else body.setAttribute(name, value);
+      });
     };
-  }, [isOpen]);
+  }, [initialIndex, open]);
 
   return (
     <>
-      <button
-        ref={triggerRef}
-        type="button"
-        className={className}
-        aria-label={`Enlarge ${photo.title}`}
-        aria-haspopup="dialog"
-        onClick={() => setIsOpen(true)}
-      >
-        <Image
-          src={photo.src}
-          alt={photo.alt}
-          width={photo.width}
-          height={photo.height}
-          sizes={sizes}
-          loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : undefined}
-        />
-      </button>
-      {isOpen && (
-        <dialog
-          ref={dialogRef}
-          className={styles.dialog}
-          aria-labelledby={titleId}
-          onCancel={(event) => {
-            // Close through React before another activation can observe stale open state.
-            event.preventDefault();
-            setIsOpen(false);
-          }}
-          onClick={(event) => {
-            if (event.target === event.currentTarget) setIsOpen(false);
-          }}
-          onKeyDown={(event) => {
-            // Close is the only interactive control; retain Tab in both directions.
-            if (event.key === 'Tab') {
-              event.preventDefault();
-              closeRef.current?.focus({ preventScroll: true });
-            }
-          }}
-        >
-          <div className={styles.dialogHeader}>
-            <div className={styles.dialogCaption}>
-              <h2 id={titleId}>{photo.title}</h2>
-              <PhotoDetails photo={photo} />
-            </div>
+      <Grid masonry as="section" columns={2} s={{ columns: 1 }} gap="24" aria-label="Photographs" data-photo-gallery>
+        {photos.map((photo, index) => (
+          <figure className={styles.photo} key={photo.id}>
             <button
-              ref={closeRef}
+              ref={node => { triggers.current[index] = node; }}
               type="button"
-              className={styles.close}
-              aria-label="Close enlarged photograph"
-              onClick={() => setIsOpen(false)}
+              className={styles.media}
+              aria-label={`Enlarge ${photo.title}`}
+              aria-haspopup="dialog"
+              onClick={() => setInitialIndex(index)}
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-                <path d="m6 6 12 12M18 6 6 18" />
-              </svg>
+              <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height}
+                sizes={photoSizes} loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : undefined} />
             </button>
-          </div>
-          <div className={styles.enlargedFrame}>
-            <Image
-              className={styles.enlargedImage}
-              src={photo.src}
-              alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
-              sizes="(max-width: 1312px) calc(100vw - 64px), 1248px"
-              loading="eager"
-            />
-          </div>
-        </dialog>
-      )}
+            <figcaption className={styles.caption}>
+              <Text as="p" variant="body-default-m" onBackground="neutral-strong">{photo.title}</Text>
+              <PhotoDetails photo={photo} />
+            </figcaption>
+          </figure>
+        ))}
+      </Grid>
+      {open && <PhotoViewer items={items} defaultIndex={initialIndex} getOrigin={origin} scrollToOrigin deepLink="photo" onClose={close} />}
     </>
   );
 }

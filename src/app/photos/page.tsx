@@ -1,30 +1,16 @@
 import type { Metadata } from 'next';
-import { Button, Grid, Heading, Text } from '@once-ui-system/core';
+import { Button, Heading, Text } from '@once-ui-system/core';
+import { NextAdapterProvider } from '@once-ui-system/core/next';
 import { PortfolioLayout } from '@/components/layout/PortfolioLayout';
 import { PhotoMedia } from '@/components/photos/PhotoMedia';
-import { PhotoDetails } from '@/components/photos/PhotoDetails';
 import { createPageMetadata, siteConfig } from '@/constants/site';
 import { archivePhotos, featuredPhotos, photographyContent } from '@/content/photography';
-import type { PhotoItem } from '@/types';
 import styles from './photos.module.css';
 
 const description = 'Photography by Steven Barash, with street, travel, and everyday scenes.';
 const galleryPhotos = [...featuredPhotos, ...archivePhotos];
-const photoSizes = '(max-width: 768px) calc(100vw - 32px), (max-width: 1008px) calc(50vw - 36px), 468px';
 
 export const metadata: Metadata = createPageMetadata('/photos', 'Photography', description);
-
-function PhotoFigure({ photo, eager = false }: { photo: PhotoItem; eager?: boolean }) {
-  return (
-    <figure className={styles.photo}>
-      <PhotoMedia photo={photo} sizes={photoSizes} priority={eager} className={styles.media} />
-      <figcaption className={styles.caption}>
-        <Text as="p" variant="body-default-m" onBackground="neutral-strong">{photo.title}</Text>
-        <PhotoDetails photo={photo} />
-      </figcaption>
-    </figure>
-  );
-}
 
 export default function PhotosPage() {
   return (
@@ -42,11 +28,9 @@ export default function PhotosPage() {
           </Button>
         </header>
 
-        <Grid masonry as="section" columns={2} s={{ columns: 1 }} gap="24" aria-label="Photographs" data-photo-gallery>
-          {galleryPhotos.map((photo, index) => (
-            <PhotoFigure key={photo.id} photo={photo} eager={index === 0} />
-          ))}
-        </Grid>
+        <NextAdapterProvider>
+          <PhotoMedia photos={galleryPhotos} />
+        </NextAdapterProvider>
       </div>
     </PortfolioLayout>
   );

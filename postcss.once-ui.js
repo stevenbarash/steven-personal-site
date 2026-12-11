@@ -5,7 +5,7 @@ module.exports = () => ({
   Once(root) {
     root.walkAtRules('layer', (layer) => {
       const scope = layer.parent;
-      if (layer.nodes || scope.selector !== '.portfolio-site') return;
+      if (layer.nodes || !scope.selector?.includes('.portfolio-site')) return;
       scope.before(layer.remove());
       if (!scope.nodes.length) scope.remove();
     });

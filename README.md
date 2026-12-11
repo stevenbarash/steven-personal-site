@@ -61,6 +61,8 @@ pnpm run lighthouse
 
 The sitemap contains exactly those routes. `/desktop` and the `/credits` attribution utility page each have their own canonical URL, use `noindex, follow`, and are not listed in the sitemap.
 
+Each published project has a dedicated 1200×630 sharing image at `/projects/<slug>/opengraph-image`. On the Localizr, Hisense, Pult, and Personal Site pages, select a diagram stage with a click, tap, or keyboard to read how it works.
+
 ## Route split and compatibility
 
 Server-rendered portfolio documents are the primary public experience. The Windows 95 desktop and its focused application windows live only at `/desktop`.
@@ -78,11 +80,11 @@ Unknown project slugs return a clean 404. The dynamic project route keeps `dynam
 
 The public site adapts [Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) using `@once-ui-system/core`: self-hosted IBM Plex Sans, dark and light themes, cyan atmosphere, rounded controls, a floating desktop navigation pill, and an opaque mobile bottom bar with visible destination labels. Content is capped at 960px, with an 800px homepage reading column. The homepage hero has three groups: profile photograph/greeting/introduction, centered career context with a compact icon-only LinkedIn/GitHub/X row below, and experience/contact actions. All three groups share one centerline. Mobile typography and spacing are compact; below 375px, the primary actions stack at full width. Technical background, personal interests, and email follow directly; the Descope lead paragraph and work-examples section have been removed. The photography library lives on `/photos`. An authentic Windows 95 Start shortcut stays fixed bottom-left across public pages, including 404s, and opens `/desktop`. Its visible face matches the desktop Start button's screen coordinates. Mobile navigation sits beside it with a subtle divider, 12px Home/Resume/Photos/Contact labels, and rounded-rectangle selection. The mobile theme toggle sits in the top-right header. The photo modal covers navigation and makes it inert until dismissed.
 
-`/photos` uses Once UI `Grid` with `masonry` with two columns on desktop, one on mobile, consistent 24px gutters, original image proportions, and captions. `PhotoMedia` uses optimized `next/image` thumbnails and a named native modal dialog. The first thumbnail loads eagerly with high fetch priority; others are lazy. Click, touch, Enter, or Space opens enlargement. Escape, the close button, or a backdrop click dismisses it. Focus stays inside the modal, background scrolling is locked, and dismissal returns focus to the originating photograph. Light-theme supporting copy uses a stronger semantic foreground to maintain contrast over the cyan atmosphere.
+`/photos` uses a masonry grid with two columns on desktop, one on mobile, and 24px gutters. The first optimized thumbnail loads eagerly; others are lazy. Open a photo with click, touch, Enter, or Space. Swipe or use the arrows to browse, pinch or double-click to zoom, and drag to pan. Swipe down, press Escape, click the backdrop, or use Close to return to the gallery. Share the current URL (for example, `/photos?photo=amsterdam`) to open that photograph directly.
 
 Local gallery uploads live in `public/images/photos/uploads/` and are cataloged in `src/content/photography.ts`, separate from the generated Instagram import. Original aspect ratios are preserved; unknown capture dates are omitted.
 
-Gallery captions and enlarged views share location and camera rows. Locations are curated; camera details are shown only when present in EXIF or an existing caption. The Amsterdam original identifies a Fujifilm X100VI at 23mm and f/11; Instagram files and the Tashkent upload have no camera EXIF.
+The grid shows location and camera rows; the viewer combines them in its caption. Locations are curated; camera details are shown only when present in EXIF or an existing caption. The Amsterdam original identifies a Fujifilm X100VI at 23mm and f/11; Instagram files and the Tashkent upload have no camera EXIF.
 
 Instagram camera credits were recovered from the matching `@steven.photography` captions: Sony a7IV and 24–105mm f/4 lenses for the two Jerusalem photographs, iPhone 15 Pro Max with Halide for LGA, Sony a7C for the tomatoes, Sony a7R II for Nukus, and Sony a7C with Sony 85mm f/1.8 for the Halloween dog. Unspecified equipment remains blank rather than inheriting the profile's current camera.
 

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { createHash } from 'node:crypto';
 import { siteConfig } from '../../src/constants/site';
 import { publishedProjects } from '../../src/content/projects';
 
@@ -53,7 +54,17 @@ test('all stable routes have unique complete canonical, Open Graph, and Twitter 
     expect(await meta(page, 'meta[name="twitter:description"]')).toBe(description);
     expect(await meta(page, 'meta[name="twitter:card"]')).toBe('summary_large_image');
     const image = await meta(page, 'meta[property="og:image"]');
-    expect(image?.split('?')[0]).toBe(canonicalUrl('/opengraph-image'));
+    const project = publishedProjects.find(({ slug }) => pathname === `/projects/${slug}`);
+    if (project) {
+      const alt = `${project.name}: ${project.oneLiner}`;
+      expect(image).toBe(canonicalUrl(`${pathname}/opengraph-image`));
+      expect(await meta(page, 'meta[property="og:image:alt"]')).toBe(alt);
+      expect(await meta(page, 'meta[property="og:image:width"]')).toBe('1200');
+      expect(await meta(page, 'meta[property="og:image:height"]')).toBe('630');
+      expect(await meta(page, 'meta[name="twitter:image:alt"]')).toBe(alt);
+    } else {
+      expect(image?.split('?')[0]).toBe(canonicalUrl('/opengraph-image'));
+    }
     expect(await meta(page, 'meta[name="twitter:image"]')).toBe(image);
     expect(await meta(page, 'meta[property="og:type"]')).toBe('website');
     titles.add(title);
@@ -62,6 +73,36 @@ test('all stable routes have unique complete canonical, Open Graph, and Twitter 
 
   expect(titles.size).toBe(stableRoutes.length);
   expect(descriptions.size).toBe(stableRoutes.length);
+});
+
+test('published projects have distinct 1200×630 PNG share cards', async ({ request }) => {
+  const hashes = await Promise.all(publishedProjects.map(async ({ slug }) => {
+    const response = await request.get(`/projects/${slug}/opengraph-image`);
+    expect(response.ok(), slug).toBe(true);
+    expect(response.headers()['content-type'], slug).toBe('image/png');
+    const png = await response.body();
+    expect(png.subarray(0, 16).toString('hex'), slug).toBe('89504e470d0a1a0a0000000d49484452');
+    expect(png.readUInt32BE(16), slug).toBe(1200);
+    expect(png.readUInt32BE(20), slug).toBe(630);
+    return createHash('sha256').update(png).digest('hex');
+  }));
+
+  expect(new Set(hashes).size).toBe(publishedProjects.length);
+});
+
+test('project share cards exclude unpublished slugs and ignore card inputs in the query', async ({ request }) => {
+  const path = '/projects/localizr/opengraph-image';
+  const [published, withQuery, draft, unknown] = await Promise.all([
+    request.get(path),
+    request.get(`${path}?title=Different&description=Ignored&mood=excited`),
+    request.get('/projects/future-case-study/opengraph-image'),
+    request.get('/projects/does-not-exist/opengraph-image'),
+  ]);
+
+  expect(draft.status()).toBe(404);
+  expect(unknown.status()).toBe(404);
+  expect(withQuery.status()).toBe(200);
+  expect((await withQuery.body()).equals(await published.body())).toBe(true);
 });
 
 test('Person JSON-LD identifies the canonical public profile safely', async ({ page }) => {
