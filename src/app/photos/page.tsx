@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Button, Heading, MasonryGrid, Text } from '@once-ui-system/core';
+import { Button, Grid, Heading, Text } from '@once-ui-system/core';
 import { PortfolioLayout } from '@/components/layout/PortfolioLayout';
 import { PhotoMedia } from '@/components/photos/PhotoMedia';
 import { PhotoDetails } from '@/components/photos/PhotoDetails';
@@ -42,11 +42,11 @@ export default function PhotosPage() {
           </Button>
         </header>
 
-        <MasonryGrid as="section" columns={2} s={{ columns: 1 }} gap="24" aria-label="Photographs" data-photo-gallery>
+        <Grid masonry as="section" columns={2} s={{ columns: 1 }} gap="24" aria-label="Photographs" data-photo-gallery>
           {galleryPhotos.map((photo, index) => (
             <PhotoFigure key={photo.id} photo={photo} eager={index === 0} />
           ))}
-        </MasonryGrid>
+        </Grid>
       </div>
     </PortfolioLayout>
   );

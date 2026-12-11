@@ -1,0 +1,10 @@
+catalog:
+  postcss: ^8.5.34
+
+overrides:
+  postcss: 'catalog:'
+
+allowBuilds:
+  unrs-resolver@1.12.2: true
+  '@parcel/watcher': false
+

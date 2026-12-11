@@ -71,7 +71,7 @@ test('BFSI Nexus is recorded as a delivered, user-confirmed financial-grade iden
   expect(record?.publicContext).toMatch(/confirmed directly by Steven/i);
 });
 
-test('evidence reachability is a separate bounded opt-in check outside npm test', () => {
+test('evidence reachability is a separate bounded opt-in check outside pnpm test', () => {
   const packageJson = JSON.parse(readFileSync(join(process.cwd(), 'package.json'), 'utf8'));
   expect(packageJson.scripts['check:evidence-reachability']).toBe('node scripts/check-evidence-reachability.mjs');
   expect(packageJson.scripts.test).not.toContain('check:evidence-reachability');

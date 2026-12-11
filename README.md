@@ -11,35 +11,39 @@ The code-side canonical origin is `https://barash.me`. DNS, Vercel project setti
 ## Requirements
 
 - Node.js 22.19.0+ (22.x) or 24.0.0+; required by the lint and Lighthouse tooling
-- npm
-- Playwright Chromium and WebKit builds, installed once with `npx playwright install chromium webkit`
+- pnpm 12.29.0, pinned by `packageManager` in `package.json`
+- Playwright Chromium and WebKit builds, installed once with `pnpm exec playwright install chromium webkit`
 - Chrome or Chromium for Lighthouse
 
 ## Local development
 
 ```bash
-npm install
-npm run dev
+pnpm install --frozen-lockfile
+pnpm run dev
 ```
 
-Direct dependencies target stable releases, with exact resolutions in `package-lock.json`. Keep Next.js and `eslint-config-next`, React and React DOM, and the Tailwind packages aligned when upgrading. Preserve the TypeScript aliases: `@typescript/native` runs TypeScript 7, while `typescript` supplies the TypeScript 6 compatibility API for tooling.
+Direct dependencies target stable releases, with exact resolutions in `pnpm-lock.yaml`, imported from the previous npm lockfile without intentionally upgrading dependencies. Use pnpm for installs and scripts; do not generate a second package-manager lockfile. Keep Next.js and `eslint-config-next`, React and React DOM, and the Tailwind packages aligned when upgrading. Preserve the TypeScript aliases: `@typescript/native` runs TypeScript 7 through its explicit `lib/tsc.js` entry point, while `typescript` supplies the TypeScript 6 compatibility API for tooling.
+
+`pnpm-workspace.yaml` applies the shared PostCSS override and install-script policy. Only `unrs-resolver@1.12.2` is approved to run dependency lifecycle scripts; `@parcel/watcher` is explicitly denied, and unlisted packages are not approved. Review version-specific approvals when upgrading rather than allowing all builds.
+
+CI and deployment installs must use pnpm 12.29.0 with `pnpm install --frozen-lockfile`, then `pnpm run build`. Vercel can detect the pnpm lockfile and package-manager pin; remove any npm install/build command overrides in the separately managed project settings.
 
 Open `http://localhost:3000`.
 
 ## Verification commands
 
 ```bash
-npm test
-npm run lint
-npm run type-check
-npm run build
-npm audit --omit=dev --audit-level=high
-npm run lighthouse
+pnpm test
+pnpm run lint
+pnpm run type-check
+pnpm run build
+pnpm audit --prod --audit-level=high
+pnpm run lighthouse
 ```
 
-`npm test` builds and tests an isolated production server on port 3101. `npm run lighthouse` builds and audits an isolated production server on port 3102. Both workflows own their build directories and clean up their servers.
+`pnpm test` builds and tests an isolated production server on port 3101. `pnpm run lighthouse` builds and audits an isolated production server on port 3102. Both workflows own their build directories and clean up their servers.
 
-`npm run build` also scans deployable output for private material and stale public identities. The scanner supports standard Next output and Vercel's adapter layout, including `output/functions/*.prerender-fallback.*` and `output/static` within the build directory. It still requires all three output classes: rendered HTML, route payloads, and first-party JavaScript. Do not disable this check to work around deployment path differences.
+`pnpm run build` also scans deployable output for private material and stale public identities. The scanner supports standard Next output and Vercel's adapter layout, including `output/functions/*.prerender-fallback.*` and `output/static` within the build directory. It still requires all three output classes: rendered HTML, route payloads, and first-party JavaScript. Do not disable this check to work around deployment path differences.
 
 ## Public routes
 
@@ -74,7 +78,7 @@ Unknown project slugs return a clean 404. The dynamic project route keeps `dynam
 
 The public site adapts [Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) using `@once-ui-system/core`: self-hosted IBM Plex Sans, dark and light themes, cyan atmosphere, rounded controls, a floating desktop navigation pill, and an opaque mobile bottom bar with visible destination labels. Content is capped at 960px, with an 800px homepage reading column. The homepage hero has three groups: profile photograph/greeting/introduction, centered career context with a compact icon-only LinkedIn/GitHub/X row below, and experience/contact actions. All three groups share one centerline. Mobile typography and spacing are compact; below 375px, the primary actions stack at full width. Technical background, personal interests, and email follow directly; the Descope lead paragraph and work-examples section have been removed. The photography library lives on `/photos`. An authentic Windows 95 Start shortcut stays fixed bottom-left across public pages, including 404s, and opens `/desktop`. Its visible face matches the desktop Start button's screen coordinates. Mobile navigation sits beside it with a subtle divider, 12px Home/Resume/Photos/Contact labels, and rounded-rectangle selection. The mobile theme toggle sits in the top-right header. The photo modal covers navigation and makes it inert until dismissed.
 
-`/photos` uses Once UI `MasonryGrid` with two columns on desktop, one on mobile, consistent 24px gutters, original image proportions, and captions. `PhotoMedia` uses optimized `next/image` thumbnails and a named native modal dialog. The first thumbnail loads eagerly with high fetch priority; others are lazy. Click, touch, Enter, or Space opens enlargement. Escape, the close button, or a backdrop click dismisses it. Focus stays inside the modal, background scrolling is locked, and dismissal returns focus to the originating photograph. Light-theme supporting copy uses a stronger semantic foreground to maintain contrast over the cyan atmosphere.
+`/photos` uses Once UI `Grid` with `masonry` with two columns on desktop, one on mobile, consistent 24px gutters, original image proportions, and captions. `PhotoMedia` uses optimized `next/image` thumbnails and a named native modal dialog. The first thumbnail loads eagerly with high fetch priority; others are lazy. Click, touch, Enter, or Space opens enlargement. Escape, the close button, or a backdrop click dismisses it. Focus stays inside the modal, background scrolling is locked, and dismissal returns focus to the originating photograph. Light-theme supporting copy uses a stronger semantic foreground to maintain contrast over the cyan atmosphere.
 
 Local gallery uploads live in `public/images/photos/uploads/` and are cataloged in `src/content/photography.ts`, separate from the generated Instagram import. Original aspect ratios are preserved; unknown capture dates are omitted.
 
