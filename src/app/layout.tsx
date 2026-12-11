@@ -11,7 +11,7 @@ import type { ReactNode } from "react";
 
 const portfolioFont = IBM_Plex_Sans({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
+  style: 'normal',
   variable: '--font-portfolio',
 });
 

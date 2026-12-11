@@ -298,7 +298,7 @@ const waitForServer = async (server) => {
 try {
   await acquireLock();
   await rm(distPath, { recursive: true, force: true });
-  await run(nextBin, ['build', '--webpack']);
+  await run(nextBin, ['build']);
   await assertPortAvailable();
   const server = spawnTracked(nextBin, ['start', '--hostname', host, '--port', String(port)]);
   auditServerSpawned = true;

@@ -9,7 +9,7 @@ const run = (args) => new Promise((resolve, reject) => {
   child.on('exit', (code) => code === 0 ? resolve() : reject(new Error(`next ${args[0]} exited with ${code}`)));
 });
 
-await run(['build', '--webpack']);
+await run(['build']);
 
 const child = spawn(nextBin, ['start', '--hostname', '127.0.0.1', '--port', '3101'], { env, stdio: 'inherit' });
 
