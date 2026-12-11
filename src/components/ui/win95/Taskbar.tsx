@@ -5,14 +5,14 @@ import { APP_CONFIG } from '@/constants';
 import { StartMenu } from './StartMenu';
 import { Win95Icon } from './Win95Icon';
 import type { WindowState } from '@/types';
+import type { DesktopAppId } from '@/features/desktop/types';
 
 interface TaskbarProps {
   activeProgram?: string;
   windowState?: WindowState;
   onTaskbarClick?: () => void;
   onShutDown?: () => void;
-  onNavigate?: (sectionId: string) => void;
-  onRouteNavigate?: (path: string, sectionId?: string) => void;
+  onNavigate: (id: DesktopAppId) => void;
   isInert?: boolean;
 }
 
@@ -22,7 +22,6 @@ export const Taskbar: React.FC<TaskbarProps> = ({
   onTaskbarClick,
   onShutDown,
   onNavigate,
-  onRouteNavigate,
   isInert = false,
 }) => {
   const [time, setTime] = useState('');
@@ -62,7 +61,6 @@ export const Taskbar: React.FC<TaskbarProps> = ({
         onClose={handleStartMenuClose}
         onShutDown={onShutDown}
         onNavigate={onNavigate}
-        onRouteNavigate={onRouteNavigate}
       />
 
       <div className="flex items-center gap-[4px] h-[28px]">

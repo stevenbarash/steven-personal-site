@@ -1,9 +1,5 @@
 import { desktopAppCatalog, getAppsForPlacement } from './app-catalog';
-import type {
-  DesktopAppDefinition,
-  DesktopAppId,
-  DesktopNavigationTarget,
-} from './types';
+import type { DesktopAppDefinition, DesktopAppId } from './types';
 
 export type StartMenuItem =
   | { type: 'app'; appId: DesktopAppId }
@@ -38,17 +34,3 @@ export const getAppByLegacyAppId = (legacyAppId: string | null | undefined): Des
 export const getAppByLegacySectionId = (legacySectionId: string | null | undefined): DesktopAppDefinition | undefined => (
   desktopAppCatalog.find((app) => app.legacySectionId === legacySectionId)
 );
-
-export const getAppByPathname = (pathname: string): DesktopAppDefinition | undefined => (
-  desktopAppCatalog.find((app) => new URL(app.href, 'https://desktop.invalid').pathname === pathname && pathname !== '/')
-);
-
-export const getNavigationTarget = (app: DesktopAppDefinition): DesktopNavigationTarget => {
-  const target = new URL(app.href, 'https://desktop.invalid');
-  if (target.pathname === '/desktop' && app.legacySectionId) {
-    return { path: target.pathname, sectionId: app.legacySectionId };
-  }
-  if (target.pathname !== '/') return { path: target.pathname };
-  if (app.legacySectionId) return { path: '/', sectionId: app.legacySectionId };
-  return { path: target.pathname };
-};

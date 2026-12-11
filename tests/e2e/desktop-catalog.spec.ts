@@ -7,17 +7,17 @@ import {
   START_MENU_ITEMS,
   getAppByLegacyAppId,
   getAppByLegacySectionId,
-  getNavigationTarget,
 } from '../../src/features/desktop/navigation';
 
 const expectedLegacyMatrix = [
-  ['profile', 'section-profile', 'profile', '/desktop?app=profile', { path: '/desktop', sectionId: 'section-profile' }],
-  ['projects', 'section-projects', 'projects', '/desktop?app=projects', { path: '/desktop', sectionId: 'section-projects' }],
-  ['explorer', 'section-explorer', 'contact', '/desktop?app=explorer', { path: '/desktop', sectionId: 'section-explorer' }],
-  ['terminal', 'section-terminal', 'terminal', '/desktop?app=terminal', { path: '/desktop', sectionId: 'section-terminal' }],
-  ['resume', 'section-resume', 'resume', '/desktop?app=resume', { path: '/desktop', sectionId: 'section-resume' }],
-  ['help', 'section-help', 'help', '/desktop?app=help', { path: '/desktop', sectionId: 'section-help' }],
-  ['about-site', 'section-about-site', 'about-site', '/desktop?app=about-site', { path: '/desktop', sectionId: 'section-about-site' }],
+  ['profile', 'section-profile', 'profile', '/desktop?app=profile'],
+  ['projects', 'section-projects', 'projects', '/desktop?app=projects'],
+  ['explorer', 'section-explorer', 'contact', '/desktop?app=explorer'],
+  ['terminal', 'section-terminal', 'terminal', '/desktop?app=terminal'],
+  ['resume', 'section-resume', 'resume', '/desktop?app=resume'],
+  ['photos', 'section-photos', 'photos', '/desktop?app=photos'],
+  ['help', 'section-help', 'help', '/desktop?app=help'],
+  ['about-site', 'section-about-site', 'about-site', '/desktop?app=about-site'],
 ] as const;
 
 test('desktop application catalog is serializable and has unique navigation identities', () => {
@@ -99,17 +99,15 @@ test('the retired speaking query canonicalizes to the desktop home', async ({ pa
 });
 
 test('every legacy app and section ID resolves to its Phase 2 destination', () => {
-  for (const [legacyAppId, sectionId, appId, href, navigationTarget] of expectedLegacyMatrix) {
+  for (const [legacyAppId, sectionId, appId, href] of expectedLegacyMatrix) {
     const fromApp = getAppByLegacyAppId(legacyAppId);
     const fromSection = getAppByLegacySectionId(sectionId);
     expect(fromApp?.id, legacyAppId).toBe(appId);
     expect(fromSection?.id, sectionId).toBe(appId);
     expect(fromApp?.href).toBe(href);
-    expect(getNavigationTarget(fromApp!)).toEqual(navigationTarget);
   }
 
-  expect(getNavigationTarget(desktopAppCatalog.find(({ id }) => id === 'home')!)).toEqual({ path: '/desktop' });
-  expect(getNavigationTarget(desktopAppCatalog.find(({ id }) => id === 'photos')!)).toEqual({ path: '/desktop', sectionId: 'section-photos' });
+  expect(desktopAppCatalog.find(({ id }) => id === 'home')?.href).toBe('/desktop');
   expect(getAppByLegacyAppId('not-a-real-program')).toBeUndefined();
   expect(getAppByLegacySectionId('section-not-real')).toBeUndefined();
 });

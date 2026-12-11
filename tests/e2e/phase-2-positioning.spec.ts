@@ -60,8 +60,15 @@ test('legacy Explorer redirects narrowly to Contact while preserving unrelated q
   expect(projects.status()).toBe(307);
   const projectsDestination = new URL(projects.headers().location, 'http://127.0.0.1:3101');
   expect(`${projectsDestination.pathname}${projectsDestination.search}`).toBe('/projects?source=legacy');
-  const unknown = await request.get('/?source=legacy&app=unknown', { maxRedirects: 0 });
-  expect(unknown.status()).toBe(200);
+  const photos = await request.get('/?source=legacy&app=photos', { maxRedirects: 0 });
+  expect(photos.status()).toBe(307);
+  expect(new URL(photos.headers().location, photos.url()).pathname).toBe('/desktop');
+  expect(new URL(photos.headers().location, photos.url()).search).toBe('?source=legacy&app=photos');
+
+  for (const app of ['unknown', 'constructor', '__proto__']) {
+    const unknown = await request.get(`/?source=legacy&app=${app}`, { maxRedirects: 0 });
+    expect(unknown.status()).toBe(200);
+  }
 });
 
 test('legacy Explorer hash canonicalizes to Contact without adding an extra history entry', async ({ page }) => {

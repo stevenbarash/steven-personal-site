@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { featuredPhotoIds } from '../src/content/featured-photo-ids.ts';
 
 const APP_ID = '936619743392459';
 const DEFAULT_LIMIT = 36;
@@ -104,7 +105,7 @@ function makeHeaders(username) {
 }
 
 async function runCurlJson(url, headers) {
-  const args = ['-sS', url];
+  const args = ['-fsS', '--max-time', '30', url];
   for (const header of headers) {
     args.push('-H', header);
   }
@@ -182,17 +183,20 @@ function pickDimensions(item) {
 }
 
 async function downloadImage(url, destinationPath) {
-  await execFileAsync('curl', [
-    '-sS',
-    '-L',
-    '-o',
-    destinationPath,
+  const { stdout: image } = await execFileAsync('curl', [
+    '-fsSL', '--max-time', '60',
+    '--proto', '=https',
     '-H',
     'user-agent: Mozilla/5.0',
     '-H',
-    'accept: image/*',
-    url,
-  ]);
+    'accept: image/jpeg',
+    '--', url,
+  ], { encoding: 'buffer', maxBuffer: 32 * 1024 * 1024 });
+  // A CDN can return a login page with HTTP 200 or a truncated image.
+  if (image.length < 5 || image.readUIntBE(0, 3) !== 0xffd8ff || image.readUInt16BE(image.length - 2) !== 0xffd9) {
+    throw new Error(`Expected a JPEG for ${path.basename(destinationPath)}.`);
+  }
+  await fs.writeFile(destinationPath, image);
 }
 
 async function collectItems(username, limit, headers) {
@@ -274,29 +278,18 @@ async function main() {
   const dataFilePath = path.join(rootDir, 'src', 'data', 'photos.ts');
   const headers = makeHeaders(username);
 
-  await fs.mkdir(outputDir, { recursive: true });
-
   const timelineItems = await collectItems(username, limit, headers);
-
-  if (!timelineItems.length) {
-    throw new Error(`No timeline media found for @${username}.`);
-  }
 
   const selected = timelineItems
     .map((item) => ({ item, imageUrl: pickImageUrl(item) }))
     .filter((entry) => entry.imageUrl)
     .slice(0, limit);
 
-  const photoItems = [];
+  if (!selected.length) throw new Error(`No usable images found for @${username}.`);
 
-  for (let i = 0; i < selected.length; i += 1) {
-    const { item, imageUrl } = selected[i];
-    const shortcode = item.code || item.pk || `${i + 1}`;
-    const filename = `${shortcode}.jpg`;
-    const relativeSrc = `/images/photos/instagram/${filename}`;
-    const destinationPath = path.join(outputDir, filename);
-
-    await downloadImage(imageUrl, destinationPath);
+  const photoItems = selected.map(({ item }, i) => {
+    const shortcode = item.code || item.pk;
+    if (!shortcode || !/^[A-Za-z0-9_-]+$/.test(shortcode)) throw new Error('Invalid photo shortcode.');
 
     const caption = item?.caption?.text ?? '';
     const title = sanitizeTitle(caption, `Instagram Photo ${i + 1}`);
@@ -307,20 +300,39 @@ async function main() {
       console.warn(`No accessibility caption for ig-${shortcode}; add descriptive alt text in src/content/photography.ts.`);
     }
 
-    photoItems.push({
+    return {
       id: `ig-${shortcode}`,
       title,
-      src: relativeSrc,
+      src: `/images/photos/instagram/${shortcode}.jpg`,
       alt: alt || title,
       takenAt: formatDate(item?.taken_at),
       location,
       width: dimensions.width,
       height: dimensions.height,
-    });
-  }
+    };
+  });
 
-  const fileContents = buildDataFile(photoItems);
-  await fs.writeFile(dataFilePath, fileContents, 'utf8');
+  const ids = new Set(photoItems.map(({ id }) => id));
+  const missing = featuredPhotoIds.filter((id) => !ids.has(id));
+  if (missing.length) throw new Error(`Import would remove featured photos: ${missing.join(', ')}`);
+
+  // Finish every download before replacing any image referenced by the live catalog.
+  const stage = await fs.mkdtemp(path.join(rootDir, '.instagram-'));
+  try {
+    for (const [index, photo] of photoItems.entries()) {
+      await downloadImage(selected[index].imageUrl, path.join(stage, path.basename(photo.src)));
+    }
+    const catalog = path.join(stage, 'photos.ts');
+    await fs.writeFile(catalog, buildDataFile(photoItems), 'utf8');
+    await fs.mkdir(outputDir, { recursive: true });
+    for (const photo of photoItems) {
+      const filename = path.basename(photo.src);
+      await fs.rename(path.join(stage, filename), path.join(outputDir, filename));
+    }
+    await fs.rename(catalog, dataFilePath);
+  } finally {
+    await fs.rm(stage, { recursive: true, force: true });
+  }
 
   console.log(`Imported ${photoItems.length} photos from @${username}`);
   console.log(`Saved images to ${path.relative(rootDir, outputDir)}`);

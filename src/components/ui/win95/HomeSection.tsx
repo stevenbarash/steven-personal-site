@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { getAppsForPlacement } from '@/features/desktop/app-catalog';
+import type { DesktopAppId } from '@/features/desktop/types';
 import { profileContent } from '@/content/profile';
 
 import { siteConfig } from '@/constants/site';
@@ -11,7 +12,9 @@ const homeApps = getAppsForPlacement('home');
 const primaryApps = homeApps.filter(({ placement }) => placement.group === 0);
 const supportingApps = homeApps.filter(({ placement }) => placement.group === 1);
 
-const LauncherList = ({ apps, label }: { apps: typeof homeApps; label: string }) => (
+type HomeSectionProps = { statusText: Record<DesktopAppId, string> };
+
+const LauncherList = ({ apps, label, statusText }: HomeSectionProps & { apps: typeof homeApps; label: string }) => (
   <ul className="win95-home-file-list" aria-label={label}>
     {apps.map((app) => (
       <li key={app.id}>
@@ -19,7 +22,7 @@ const LauncherList = ({ apps, label }: { apps: typeof homeApps; label: string })
           <Win95Icon name={app.icon} size={32} />
           <span>
             <strong>{app.placement.label}</strong>
-            <small className="win95-metadata">{app.chrome.statusText}</small>
+            <small className="win95-metadata">{statusText[app.id]}</small>
           </span>
         </AppLink>
       </li>
@@ -27,7 +30,7 @@ const LauncherList = ({ apps, label }: { apps: typeof homeApps; label: string })
   </ul>
 );
 
-export function HomeSection() {
+export function HomeSection({ statusText }: HomeSectionProps) {
   return (
     <section className="win95-home-section" aria-labelledby="home-headline">
       <div className="win95-well win95-home-summary">
@@ -48,7 +51,7 @@ export function HomeSection() {
       </div>
 
       <div className="win95-home-actions" aria-label="Primary actions">
-        <AppLink href="/desktop?app=resume" className="win95-button win95-content-action" data-focus-launcher="resume">Open Resume</AppLink>
+        <AppLink href="/desktop?app=resume" className="win95-button win95-content-action">Open Resume</AppLink>
         <DecodedEmailLink displayEmail={siteConfig.emailDisplay} className="win95-button win95-content-action">Email Steven</DecodedEmailLink>
         <a href={siteConfig.linkedinUrl} className="win95-button win95-content-action" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn</a>
         <a href={siteConfig.githubUrl} className="win95-button win95-content-action" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub</a>
@@ -58,9 +61,9 @@ export function HomeSection() {
       <div className="win95-group-box win95-home-programs">
         <h2 className="win95-group-box-label">Programs and Files</h2>
         <div className="win95-well">
-          <LauncherList apps={primaryApps} label="Programs and Files" />
+          <LauncherList apps={primaryApps} label="Programs and Files" statusText={statusText} />
           <div className="win95-separator" />
-          <LauncherList apps={supportingApps} label="Supporting programs" />
+          <LauncherList apps={supportingApps} label="Supporting programs" statusText={statusText} />
         </div>
       </div>
 

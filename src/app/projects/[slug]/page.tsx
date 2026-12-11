@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { PortfolioLayout } from '@/components/layout/PortfolioLayout';
 import { PortfolioProjectDetail } from '@/components/projects/PortfolioProjectDetail';
 import { publishedProjects } from '@/content/projects';
-import { createTwitterMetadata, siteConfig } from '@/constants/site';
+import { createPageMetadata, siteConfig } from '@/constants/site';
 
 interface ProjectPageProps {
   params: Promise<{ slug: string }>;
@@ -30,20 +30,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
     };
   }
 
-  const path = `/projects/${project.slug}`;
-  const title = `${project.name} Project`;
-  const socialTitle = `${title} | ${siteConfig.siteName}`;
-  return {
-    title,
-    description: project.oneLiner,
-    alternates: { canonical: path },
-    openGraph: {
-      url: path,
-      title: socialTitle,
-      description: project.oneLiner,
-    },
-    twitter: createTwitterMetadata(socialTitle, project.oneLiner),
-  };
+  return createPageMetadata(`/projects/${project.slug}`, `${project.name} Project`, project.oneLiner);
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
@@ -60,7 +47,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     url: new URL(path, `${siteConfig.canonicalOrigin}/`).href,
     author: { '@id': `${siteConfig.canonicalOrigin}/#person` },
     codeRepository: project.sourceUrl,
-    programmingLanguage: project.technologies,
     sameAs: [project.sourceUrl, project.liveUrl].filter(Boolean),
     creativeWorkStatus: project.status,
   };

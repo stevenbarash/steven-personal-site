@@ -48,13 +48,14 @@ export const classifyDeployableFile = (relativePath) => {
   // Next's Vercel adapter emits pages and payloads under <distDir>/output.
   if (/^(?:server\/app|output\/static)\/.*\.(?:html|body)$/.test(relativePath)
     || /^output\/functions\/.*\.prerender-fallback\.(?:html|body)$/.test(relativePath)) {
-    return 'rendered HTML';
+    return relativePath.endsWith('.html') ? 'rendered HTML' : 'route body';
   }
   if (/^(?:server\/app|output\/static)\/.*\.rsc$/.test(relativePath)
     || /^output\/functions\/.*\.prerender-fallback\.rsc$/.test(relativePath)) {
     return 'rendered route payload';
   }
-  if (/^(?:server\/app|static\/chunks|output\/static\/_next\/static\/chunks)\/.*\.js$/.test(relativePath)) {
+  if (/^server\/app\/.*\.js$/.test(relativePath)) return 'server JavaScript';
+  if (/^(?:static\/chunks|output\/static\/_next\/static\/chunks)\/.*\.js$/.test(relativePath)) {
     return 'first-party JavaScript';
   }
   return undefined;
@@ -68,18 +69,20 @@ export const findBuiltOutputViolations = (relativePath, contents) => forbiddenPa
 
 export const checkBuiltOutput = async (buildDirectory) => {
   const root = resolve(buildDirectory);
-  const candidates = (await walk(root))
-    .map((path) => ({ path, relativePath: normalizedRelativePath(root, path) }))
-    .map((file) => ({ ...file, kind: classifyDeployableFile(file.relativePath) }))
-    .filter((file) => file.kind);
-
   const counts = { 'rendered HTML': 0, 'rendered route payload': 0, 'first-party JavaScript': 0 };
   const violations = [];
-  for (const file of candidates) {
-    counts[file.kind] += 1;
-    const contents = await readFile(file.path, 'utf8');
-    for (const label of findBuiltOutputViolations(file.relativePath, contents)) {
-      violations.push(`${file.relativePath}: ${label}`);
+  let count = 0;
+  for (const path of await walk(root)) {
+    const relativePath = normalizedRelativePath(root, path);
+    const kind = classifyDeployableFile(relativePath);
+    if (!kind) continue;
+    // Server modules and arbitrary route bodies still need scanning, but neither
+    // proves that browser JavaScript or page HTML was generated.
+    if (Object.hasOwn(counts, kind)) counts[kind] += 1;
+    count += 1;
+    const contents = await readFile(path, 'utf8');
+    for (const label of findBuiltOutputViolations(relativePath, contents)) {
+      violations.push(`${relativePath}: ${label}`);
     }
   }
 
@@ -90,7 +93,7 @@ export const checkBuiltOutput = async (buildDirectory) => {
     throw new Error(`Built-output integrity failed:\n${violations.join('\n')}`);
   }
 
-  return { count: candidates.length, counts };
+  return { count, counts };
 };
 
 const isCli = process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href;

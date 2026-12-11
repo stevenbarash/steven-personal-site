@@ -103,7 +103,7 @@ async function scanFixture(files: Record<string, string>) {
 test('Vercel adapter output is scanned without requiring local server/app prerenders', async () => {
   const result = await scanFixture(vercelFiles);
   expect(result.status, result.stderr).toBe(0);
-  expect(result.stdout).toContain('2 rendered HTML, 3 rendered route payload, 2 first-party JavaScript');
+  expect(result.stdout).toContain('2 rendered HTML, 3 rendered route payload, 1 first-party JavaScript');
 });
 
 for (const path of [
@@ -120,6 +120,21 @@ for (const path of [
     expect(result.stderr).toContain(`${path}: private marker`);
   });
 }
+
+test('route bodies and server modules cannot stand in for page HTML or browser chunks', async () => {
+  const files = {
+    'server/app/opengraph-image.body': 'image',
+    'server/app/page.js': 'server',
+    'server/app/index.rsc': 'payload',
+  };
+  const noHtml = await scanFixture({ ...files, 'static/chunks/app.js': 'client' });
+  expect(noHtml.status).toBe(1);
+  expect(noHtml.stderr).toContain('"rendered HTML":0');
+
+  const noClient = await scanFixture({ ...files, 'server/app/index.html': '<main>Home</main>' });
+  expect(noClient.status).toBe(1);
+  expect(noClient.stderr).toContain('"first-party JavaScript":0');
+});
 
 test('Vercel output missing route payloads still fails integrity validation', async () => {
   const result = await scanFixture({

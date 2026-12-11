@@ -122,6 +122,12 @@ test('photos emits matching canonical and Open Graph URL and resolves the title 
   await expect(page).toHaveTitle(new RegExp(`^Photography.*${siteConfig.siteName}`));
 });
 
+test('the shared social image is a reachable PNG', async ({ request }) => {
+  const response = await request.get('/opengraph-image');
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toContain('image/png');
+});
+
 test('global JSON-LD contains exactly one canonical Person entity', async ({ page }) => {
   await page.goto('/');
 

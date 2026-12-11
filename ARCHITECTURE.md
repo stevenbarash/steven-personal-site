@@ -45,11 +45,11 @@ Update these shared sources rather than adding interface-specific biographies or
 
 JSON-LD is serialized with `<` escaped before insertion. Project pages emit `SoftwareSourceCode` entities that reference the one global Person by `@id`; they do not create duplicate Person entities.
 
-The sitemap contains only the homepage, Resume, Projects, four published project details, Photos, and Contact. Robots points to `https://barash.me/sitemap.xml`. `/desktop` and `/credits` each remain canonical to themselves with `noindex, follow` and are absent from the sitemap.
+The sitemap contains only the homepage, Resume, Projects, all published project details, Photos, and Contact. Robots points to `https://barash.me/sitemap.xml`. `/desktop` and `/credits` each remain canonical to themselves with `noindex, follow` and are absent from the sitemap.
 
 ## Project route and clean 404 behavior
 
-`generateStaticParams()` returns only the four published project slugs. `dynamicParams = true` is intentional in Next 16: unmatched and draft slugs reach the catalog guard, which calls `notFound()` and returns a clean 404 instead of producing an internal `NoFallbackError` log. Published routes still prerender.
+`generateStaticParams()` returns only published project slugs. `dynamicParams = true` is intentional in Next 16: unmatched and draft slugs reach the catalog guard, which calls `notFound()` and returns a clean 404 instead of producing an internal `NoFallbackError` log. Published routes still prerender.
 
 ## Legacy redirects
 

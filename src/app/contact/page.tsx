@@ -4,19 +4,10 @@ import { PortfolioLayout } from '@/components/layout/PortfolioLayout';
 import { SocialIcon } from '@/components/ui/SocialIcon';
 import { contactContent } from '@/content/contact';
 import { decodeEmailHref } from '@/lib/email';
-import { createTwitterMetadata } from '@/constants/site';
+import { createPageMetadata } from '@/constants/site';
 import styles from './contact.module.css';
 
-const description = contactContent.description;
-const socialTitle = 'Contact | Steven Barash';
-
-export const metadata: Metadata = {
-  title: 'Contact',
-  description,
-  alternates: { canonical: '/contact' },
-  openGraph: { url: '/contact', title: socialTitle, description },
-  twitter: createTwitterMetadata(socialTitle, description),
-};
+export const metadata: Metadata = createPageMetadata('/contact', 'Contact', contactContent.description);
 
 export default function ContactPage() {
   return (

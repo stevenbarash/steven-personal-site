@@ -3,23 +3,16 @@ import { Button, Heading, MasonryGrid, Text } from '@once-ui-system/core';
 import { PortfolioLayout } from '@/components/layout/PortfolioLayout';
 import { PhotoMedia } from '@/components/photos/PhotoMedia';
 import { PhotoDetails } from '@/components/photos/PhotoDetails';
-import { createTwitterMetadata, siteConfig } from '@/constants/site';
+import { createPageMetadata, siteConfig } from '@/constants/site';
 import { archivePhotos, featuredPhotos, photographyContent } from '@/content/photography';
 import type { PhotoItem } from '@/types';
 import styles from './photos.module.css';
 
 const description = 'Photography by Steven Barash, with street, travel, and everyday scenes.';
-const socialTitle = 'Photography | Steven Barash';
 const galleryPhotos = [...featuredPhotos, ...archivePhotos];
 const photoSizes = '(max-width: 768px) calc(100vw - 32px), (max-width: 1008px) calc(50vw - 36px), 468px';
 
-export const metadata: Metadata = {
-  title: 'Photography',
-  description,
-  alternates: { canonical: '/photos' },
-  openGraph: { url: '/photos', title: socialTitle, description },
-  twitter: createTwitterMetadata(socialTitle, description),
-};
+export const metadata: Metadata = createPageMetadata('/photos', 'Photography', description);
 
 function PhotoFigure({ photo, eager = false }: { photo: PhotoItem; eager?: boolean }) {
   return (

@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
-import { DesktopEnvironment, type DesktopAppContentDefinition } from '@/components/layout/DesktopEnvironment';
+import { DesktopEnvironment } from '@/components/layout/DesktopEnvironment';
+import { publishedProjects } from '@/content/projects';
+import { getAppsForPlacement } from '@/features/desktop/app-catalog';
+import type { DesktopAppId } from '@/features/desktop/types';
 import { AboutSiteSection, HelpSection } from '@/components/ui/win95/HelpSection';
 import { HomeSection } from '@/components/ui/win95/HomeSection';
 import { ContactSection } from '@/components/ui/win95/ContactSection';
@@ -11,39 +14,41 @@ import { Terminal } from '@/components/ui/win95/Terminal';
 import { photographs } from '@/content/photography';
 import { profileData, terminalCommands } from '@/data/profile';
 import { resumeData } from '@/data/resume';
-import { createTwitterMetadata } from '@/constants/site';
+import { createPageMetadata } from '@/constants/site';
 
 export const metadata: Metadata = {
-  title: 'Windows 95 Version',
-  description: 'A functional Windows 95 version of Steven Barash’s personal site.',
-  alternates: { canonical: '/desktop' },
+  ...createPageMetadata('/desktop', 'Windows 95 Version', 'A functional Windows 95 version of Steven Barash’s personal site.'),
   robots: { index: false, follow: true },
-  openGraph: {
-    url: '/desktop',
-    title: 'Windows 95 Version | Steven Barash',
-    description: 'A functional Windows 95 version of Steven Barash’s personal site.',
-  },
-  twitter: createTwitterMetadata(
-    'Windows 95 Version | Steven Barash',
-    'A functional Windows 95 version of Steven Barash’s personal site.',
-  ),
+};
+
+// Compute counts on the server without sending the project catalog to the client.
+const statusText: Record<DesktopAppId, string> = {
+  home: `${getAppsForPlacement('home').length} objects`,
+  profile: 'Profile ready',
+  projects: `${publishedProjects.length} projects`,
+  contact: 'Contact options ready',
+  photos: 'Ready to browse photos',
+  terminal: 'Command prompt ready',
+  resume: 'Resume ready',
+  help: 'Help topics ready',
+  'about-site': 'Site information ready',
 };
 
 export default function DesktopPage() {
-  const desktopApps: DesktopAppContentDefinition[] = [
-    { id: 'profile', content: <ProfileSection profile={profileData} /> },
-    { id: 'projects', content: <ProjectIndex /> },
-    { id: 'contact', content: <ContactSection /> },
-    { id: 'photos', content: <PhotographySection photos={photographs} /> },
-    { id: 'terminal', content: <Terminal commands={terminalCommands} /> },
-    { id: 'resume', content: <ResumeSection resume={resumeData} /> },
-    { id: 'help', content: <HelpSection /> },
-    { id: 'about-site', content: <AboutSiteSection /> },
-  ];
-
   return (
-    <DesktopEnvironment desktopApps={desktopApps} defaultStatusText="7 objects">
-      <HomeSection />
-    </DesktopEnvironment>
+    <DesktopEnvironment
+      statusText={statusText}
+      apps={{
+        home: <HomeSection statusText={statusText} />,
+        profile: <ProfileSection profile={profileData} />,
+        projects: <ProjectIndex />,
+        contact: <ContactSection />,
+        photos: <PhotographySection photos={photographs} />,
+        terminal: <Terminal commands={terminalCommands} />,
+        resume: <ResumeSection resume={resumeData} />,
+        help: <HelpSection />,
+        'about-site': <AboutSiteSection />,
+      }}
+    />
   );
 }

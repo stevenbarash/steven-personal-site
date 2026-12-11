@@ -1,4 +1,10 @@
 import { NextResponse, type NextRequest } from 'next/server';
+import { getAppByLegacyAppId } from '@/features/desktop/navigation';
+
+const publicRoutes: Partial<Record<string, string>> = {
+  explorer: '/contact',
+  projects: '/projects',
+};
 
 export function proxy(request: NextRequest) {
   if (request.nextUrl.pathname !== '/') {
@@ -6,15 +12,8 @@ export function proxy(request: NextRequest) {
   }
 
   const legacyApp = request.nextUrl.searchParams.get('app');
-  const pathnameByLegacyApp: Record<string, string> = {
-    explorer: '/contact',
-    projects: '/projects',
-  };
-  const pathname = legacyApp ? pathnameByLegacyApp[legacyApp] : undefined;
-  if (!legacyApp) return NextResponse.next();
-
-  const embeddedDesktopApps = new Set(['profile', 'resume', 'terminal', 'help', 'about-site']);
-  if (!pathname && !embeddedDesktopApps.has(legacyApp)) return NextResponse.next();
+  if (!legacyApp || !getAppByLegacyAppId(legacyApp)) return NextResponse.next();
+  const pathname = publicRoutes[legacyApp];
 
   const destination = request.nextUrl.clone();
   if (pathname) {

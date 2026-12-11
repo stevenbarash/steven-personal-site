@@ -123,6 +123,22 @@ for (const interruption of ['cancel', 'lost capture', 'blur', 'maximize', 'mobil
   });
 }
 
+test('shrinking the desktop keeps a dragged window above the taskbar and within reach', async ({ page }) => {
+  const { frame, handle } = await openWindow(page);
+  const start = await handlePoint(handle);
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.mouse.move(1198, 898);
+  await page.mouse.up();
+  await page.setViewportSize({ width: 900, height: 540 });
+  await expect.poll(async () => {
+    const box = (await frame.boundingBox())!;
+    return box.x + box.width <= 900 && box.y + box.height <= 500;
+  }).toBe(true);
+  await page.getByRole('button', { name: 'Close window' }).click();
+  await expect(page).toHaveURL('/desktop');
+});
+
 test('additional touch contacts do not take over an active drag', async ({ page, context }) => {
   const { frame, handle } = await openWindow(page);
   const session = await context.newCDPSession(page);
@@ -184,6 +200,7 @@ test('mobile windows remain pinned when the title is touched and moved', async (
   await page.goto('/desktop?app=help');
   const frame = page.getByTestId('application-window');
   const handle = frame.locator('.win95-title-bar > div').first();
+  await expect(frame).toHaveAttribute('aria-label', 'HELP - Using This Site application window');
   await expect(handle).toHaveCSS('touch-action', 'auto');
   const initial = (await frame.boundingBox())!;
   const start = await handlePoint(handle);

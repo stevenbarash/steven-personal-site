@@ -5,19 +5,11 @@ import { PortfolioLayout } from '@/components/layout/PortfolioLayout';
 import { profileContent } from '@/content/profile';
 import { resumeData, resumeSkillGroups } from '@/data/resume';
 import { decodeEmailHref } from '@/lib/email';
-import { createTwitterMetadata } from '@/constants/site';
+import { createPageMetadata } from '@/constants/site';
 import styles from './resume.module.css';
 
 const description = 'Experience, education, skills, languages, and honors for Steven Barash, Senior Solutions Engineer at Descope.';
-const socialTitle = 'Experience | Steven Barash';
-
-export const metadata: Metadata = {
-  title: 'Experience',
-  description,
-  alternates: { canonical: '/resume' },
-  openGraph: { url: '/resume', title: socialTitle, description },
-  twitter: createTwitterMetadata(socialTitle, description),
-};
+export const metadata: Metadata = createPageMetadata('/resume', 'Experience', description);
 
 const recentExperience = resumeData.experience.slice(0, 3);
 const earlierExperience = resumeData.experience.slice(3);

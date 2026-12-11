@@ -2,22 +2,17 @@
 
 import { useState } from 'react';
 import { getAppsForPlacement } from '@/features/desktop/app-catalog';
-import { getNavigationTarget } from '@/features/desktop/navigation';
+import type { DesktopAppId } from '@/features/desktop/types';
 import { Win95Icon } from './Win95Icon';
 
 interface DesktopShortcutsProps {
-  onRouteNavigate: (path: string, sectionId?: string) => void;
+  onNavigate: (id: DesktopAppId) => void;
 }
 
 const desktopApps = getAppsForPlacement('desktop');
 
-export const DesktopShortcuts: React.FC<DesktopShortcutsProps> = ({ onRouteNavigate }) => {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-
-  const openShortcut = (app: (typeof desktopApps)[number]) => {
-    const target = getNavigationTarget(app);
-    onRouteNavigate(target.path, target.sectionId);
-  };
+export const DesktopShortcuts: React.FC<DesktopShortcutsProps> = ({ onNavigate }) => {
+  const [selectedId, setSelectedId] = useState<DesktopAppId | null>(null);
 
   return (
     <nav className="win95-desktop-shortcuts" aria-label="Desktop shortcuts">
@@ -29,17 +24,17 @@ export const DesktopShortcuts: React.FC<DesktopShortcutsProps> = ({ onRouteNavig
           aria-label={`Open ${app.placement.label}`}
           aria-pressed={selectedId === app.id}
           onClick={() => setSelectedId(app.id)}
-          onDoubleClick={() => openShortcut(app)}
+          onDoubleClick={() => onNavigate(app.id)}
           onPointerUp={(event) => {
             if (event.pointerType !== 'mouse') {
               event.preventDefault();
-              openShortcut(app);
+              onNavigate(app.id);
             }
           }}
           onKeyDown={(event) => {
             if (event.key === 'Enter' || event.key === ' ') {
               event.preventDefault();
-              openShortcut(app);
+              onNavigate(app.id);
             }
           }}
         >

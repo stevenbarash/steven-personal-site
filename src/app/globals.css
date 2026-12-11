@@ -1458,7 +1458,7 @@ a,
   }
 }
 
-/* Stable project explorer and README case-study documents. */
+/* Project Explorer */
 .win95-project-readme {
   padding: 10px 12px;
 }
@@ -1469,8 +1469,7 @@ a,
   font-weight: 700;
 }
 
-.win95-project-explorer,
-.win95-project-detail-layout {
+.win95-project-explorer {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 190px;
   gap: 8px;
@@ -1524,22 +1523,17 @@ a,
   margin-top: -32px;
 }
 
-.win95-project-file-link,
-.win95-project-breadcrumb a {
+.win95-project-file-link {
   color: var(--win95-text);
   text-decoration: underline;
 }
 
-.win95-project-file-link:focus-visible,
-.win95-project-breadcrumb a:focus-visible,
-.win95-project-evidence-links a:focus-visible {
+.win95-project-file-link:focus-visible {
   outline: 1px dotted var(--win95-text);
   outline-offset: 2px;
 }
 
-.win95-project-row-actions,
-.win95-project-evidence-links,
-.win95-technology-list {
+.win95-project-row-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -1553,43 +1547,8 @@ a,
   overflow-wrap: anywhere;
 }
 
-.win95-project-breadcrumb {
-  margin-bottom: 6px;
-  padding: 3px 6px;
-  background: var(--win95-bg);
-  box-shadow: inset -1px -1px var(--win95-light), inset 1px 1px var(--win95-shadow);
-}
-
-.win95-project-readme-section {
-  padding-block: 10px;
-  border-top: 1px solid var(--win95-bg);
-}
-
-.win95-project-readme-section h2 {
-  margin-bottom: 4px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.win95-project-readme-section ul:not(.win95-technology-list) {
-  margin: 0;
-  padding-left: 20px;
-  list-style: square;
-}
-
-.win95-project-readme-section li {
-  margin-block: 3px;
-}
-
-.win95-technology-list {
-  margin-bottom: 0;
-  padding: 0;
-  list-style: none;
-}
-
 @media (max-width: 767px) {
-  .win95-project-explorer,
-  .win95-project-detail-layout {
+  .win95-project-explorer {
     grid-template-columns: 1fr;
   }
 
@@ -1617,10 +1576,6 @@ a,
     grid-column: 2;
     justify-self: start;
     align-self: center;
-  }
-
-  .win95-project-readme-section h2 {
-    font-size: var(--win95-reading-size);
   }
 }
 

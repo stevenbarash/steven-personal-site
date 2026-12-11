@@ -8,7 +8,7 @@ export function ProjectIndex() {
       <div className="win95-well win95-project-readme">
         <p className="win95-metadata">README.TXT</p>
         <h1 id="projects-title">Project Explorer</h1>
-        <p className="win95-reading-copy">Four software projects covering native device control, editor tooling, a cycling CLI, and this site. Each folder opens a project page with design notes, current status, and links to the code.</p>
+        <p className="win95-reading-copy">{publishedProjects.length} software projects covering native apps, device control, editor tooling, a cycling CLI, and this site. Each folder opens a project page with design notes, current status, and links to the code.</p>
       </div>
 
       <div className="win95-project-explorer" aria-label="Project files">
@@ -44,7 +44,7 @@ export function ProjectIndex() {
         <aside className="win95-group-box win95-project-properties" aria-labelledby="project-index-properties">
           <h2 id="project-index-properties" className="win95-group-box-label">Properties</h2>
           <div className="win95-well win95-properties-list">
-            <p><strong>Location:</strong> C:\\STEVEN\\PROJECTS\\</p>
+            <p><strong>Location:</strong> C:\STEVEN\PROJECTS\</p>
             <p><strong>Projects:</strong> {publishedProjects.length}</p>
             <p><strong>Code:</strong> Public on GitHub</p>
           </div>

@@ -6,7 +6,7 @@ import { createContext, useContext, useSyncExternalStore, type ReactNode } from 
 type Theme = 'dark' | 'light';
 const ThemeContext = createContext<{ toggle: () => void } | null>(null);
 const storageKey = 'portfolio-theme';
-let inMemoryTheme: Theme = 'dark';
+let unsavedTheme: Theme | undefined;
 
 // Run while HTML is parsed, before portfolio content can paint or React hydrates.
 // Keep the mutation on this script's parent; opt out of Rocket Loader deferral.
@@ -20,20 +20,26 @@ const initialThemeScript = `
 `;
 
 function readTheme(): Theme {
+  if (unsavedTheme) return unsavedTheme;
   try {
     const saved = localStorage.getItem(storageKey);
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {
     // Storage can be unavailable; keep the interactive preference in memory.
   }
-  return inMemoryTheme;
+  return 'dark';
 }
 
 function subscribeToTheme(onChange: () => void) {
-  window.addEventListener('storage', onChange);
+  function onStorage(event: StorageEvent) {
+    if (event.key !== storageKey && event.key !== null) return;
+    unsavedTheme = undefined;
+    onChange();
+  }
+  window.addEventListener('storage', onStorage);
   window.addEventListener(storageKey, onChange);
   return () => {
-    window.removeEventListener('storage', onChange);
+    window.removeEventListener('storage', onStorage);
     window.removeEventListener(storageKey, onChange);
   };
 }
@@ -45,11 +51,12 @@ export function PortfolioProviders({ children }: { children: ReactNode }) {
 
   function toggle() {
     const next = theme === 'dark' ? 'light' : 'dark';
-    inMemoryTheme = next;
     try {
       localStorage.setItem(storageKey, next);
+      unsavedTheme = undefined;
     } catch {
-      // Persistence is optional; the current page keeps the selected theme.
+      // A readable but full store can still contain the previous theme.
+      unsavedTheme = next;
     }
     window.dispatchEvent(new Event(storageKey));
   }

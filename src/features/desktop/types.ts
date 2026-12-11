@@ -16,7 +16,6 @@ export type DesktopPlacement = 'desktop' | 'start' | 'home' | 'view-menu' | 'hel
 export interface DesktopAppChrome {
   title: string;
   programLabel: string;
-  statusText: string;
   pathLabel: string;
 }
 
@@ -39,9 +38,4 @@ export interface DesktopAppDefinition {
 
 export interface PlacedDesktopApp extends DesktopAppDefinition {
   placement: DesktopPlacementDefinition;
-}
-
-export interface DesktopNavigationTarget {
-  path: string;
-  sectionId?: string;
 }

@@ -5,7 +5,7 @@ import { PortfolioLayout } from '@/components/layout/PortfolioLayout';
 import { SocialIcon } from '@/components/ui/SocialIcon';
 import { profileContent } from '@/content/profile';
 import { publishedProjects } from '@/content/projects';
-import { createTwitterMetadata, siteConfig } from '@/constants/site';
+import { siteConfig } from '@/constants/site';
 import styles from './page.module.css';
 
 const headline = profileContent.headline;
@@ -16,8 +16,6 @@ export const metadata: Metadata = {
   title: { absolute: socialTitle },
   description: profileContent.publicDescription,
   alternates: { canonical: '/' },
-  openGraph: { url: '/', title: socialTitle, description: profileContent.publicDescription },
-  twitter: createTwitterMetadata(socialTitle, profileContent.publicDescription),
 };
 
 // Homepage composition adapted from Once UI's Magic Portfolio (CC BY-NC 4.0).

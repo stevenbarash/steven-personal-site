@@ -216,6 +216,22 @@ for (const theme of ['light', 'dark'] as const) {
   });
 }
 
+test('a saved theme can still be changed when storage becomes read-only', async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem('portfolio-theme', 'light');
+    const write = Storage.prototype.setItem;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === 'portfolio-theme') throw new DOMException('Full', 'QuotaExceededError');
+      write.call(this, key, value);
+    };
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await expect(page.locator('.portfolio-site')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await expect(page.locator('.portfolio-site')).toHaveAttribute('data-theme', 'light');
+});
+
 test('theme changes persist across navigation and reload without changing the desktop', async ({ page }) => {
   await page.goto('/desktop');
   await expect(page.getByRole('button', { name: 'Start menu' })).toBeVisible();

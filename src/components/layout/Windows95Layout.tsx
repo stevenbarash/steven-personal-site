@@ -5,6 +5,7 @@ import { useRef, useState, useCallback, useEffect } from 'react';
 import { MenuBar } from '@/components/ui/win95/MenuBar';
 import { WindowTitleBar } from '@/components/ui/win95/WindowTitleBar';
 import { APP_CONFIG } from '@/constants';
+import type { DesktopAppId } from '@/features/desktop/types';
 
 const TASKBAR_HEIGHT = 40;
 const INITIAL_WINDOW_POSITION = { x: 96, y: 8 };
@@ -18,7 +19,7 @@ interface Windows95LayoutProps {
   isMaximized?: boolean;
   isDesktop?: boolean;
   className?: string;
-  onRouteNavigate?: (path: string, sectionId?: string) => void;
+  onNavigate: (id: DesktopAppId) => void;
   onShutDown?: () => void;
   statusText?: string;
   statusPaneLabel?: string;
@@ -34,7 +35,7 @@ export const Windows95Layout: React.FC<Windows95LayoutProps> = ({
   isMaximized = false,
   isDesktop = false,
   className = "",
-  onRouteNavigate,
+  onNavigate,
   onShutDown,
   statusText = 'Ready',
   statusPaneLabel = 'My Computer',
@@ -42,7 +43,6 @@ export const Windows95Layout: React.FC<Windows95LayoutProps> = ({
 }) => {
   const windowRef = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState(INITIAL_WINDOW_POSITION);
-  const [isFloatingViewport, setIsFloatingViewport] = useState(false);
   const dragRef = useRef<{
     pointerId: number;
     handle: HTMLDivElement;
@@ -54,7 +54,7 @@ export const Windows95Layout: React.FC<Windows95LayoutProps> = ({
     height: number;
   } | null>(null);
 
-  const canDrag = isDesktop && !isMaximized && isFloatingViewport;
+  const canDrag = isDesktop && !isMaximized;
 
   const stopDrag = useCallback(() => {
     const drag = dragRef.current;
@@ -65,22 +65,30 @@ export const Windows95Layout: React.FC<Windows95LayoutProps> = ({
   }, []);
 
   useEffect(() => {
-    const viewport = window.matchMedia('(min-width: 768px)');
-    const updateViewport = () => setIsFloatingViewport(viewport.matches);
-    updateViewport();
-    viewport.addEventListener('change', updateViewport);
+    if (!canDrag) return;
+    const clampToViewport = () => {
+      const frame = windowRef.current;
+      if (!frame) return;
+      const maxX = Math.max(0, window.innerWidth - frame.offsetWidth);
+      const maxY = Math.max(0, window.innerHeight - TASKBAR_HEIGHT - frame.offsetHeight);
+      setPosition(current => current.x <= maxX && current.y <= maxY
+        ? current
+        : { x: Math.min(current.x, maxX), y: Math.min(current.y, maxY) });
+    };
+    const onResize = () => {
+      stopDrag();
+      clampToViewport();
+    };
+    const observer = new ResizeObserver(clampToViewport);
+    observer.observe(windowRef.current!);
     window.addEventListener('blur', stopDrag);
-    window.addEventListener('resize', stopDrag);
+    window.addEventListener('resize', onResize);
     return () => {
-      viewport.removeEventListener('change', updateViewport);
+      observer.disconnect();
       window.removeEventListener('blur', stopDrag);
-      window.removeEventListener('resize', stopDrag);
+      window.removeEventListener('resize', onResize);
       stopDrag();
     };
-  }, [stopDrag]);
-
-  useEffect(() => {
-    if (!canDrag) stopDrag();
   }, [canDrag, stopDrag]);
 
   useEffect(() => {
@@ -156,7 +164,7 @@ export const Windows95Layout: React.FC<Windows95LayoutProps> = ({
         />
 
         <MenuBar
-          onRouteNavigate={onRouteNavigate}
+          onNavigate={onNavigate}
           onCloseWindow={onClose}
           onShutDown={onShutDown}
         />

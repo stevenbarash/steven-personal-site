@@ -1,31 +1,23 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { getAppById, getNavigationTarget, START_MENU_ITEMS, type StartMenuItem } from '@/features/desktop/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { getAppById, START_MENU_ITEMS, type StartMenuItem } from '@/features/desktop/navigation';
+import type { DesktopAppId } from '@/features/desktop/types';
 import { Win95Icon } from './Win95Icon';
 
 interface StartMenuProps {
   isOpen: boolean;
   onClose: (restoreStartFocus?: boolean) => void;
   onShutDown?: () => void;
-  onNavigate?: (sectionId: string) => void;
-  onRouteNavigate?: (path: string, sectionId?: string) => void;
+  onNavigate: (id: DesktopAppId) => void;
 }
 
-const getItemLabel = (item: StartMenuItem) => {
-  if (item.type === 'shutdown') return 'Shut Down...';
-  if (item.type === 'app') return getAppById(item.appId)?.placements.start?.label ?? '';
-  return '';
-};
+const actionableIndexes = START_MENU_ITEMS.flatMap((item, index) => item.type === 'separator' ? [] : [index]);
 
-export const StartMenu: React.FC<StartMenuProps> = ({ isOpen, onClose, onShutDown, onNavigate, onRouteNavigate }) => {
+export const StartMenu: React.FC<StartMenuProps> = ({ isOpen, onClose, onShutDown, onNavigate }) => {
   const menuRef = useRef<HTMLDivElement>(null);
   const itemRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const [highlightedIndex, setHighlightedIndex] = useState<number>(-1);
-  const actionableIndexes = useMemo(
-    () => START_MENU_ITEMS.map((item, index) => (item.type === 'separator' ? -1 : index)).filter(index => index >= 0),
-    []
-  );
+  const [highlightedIndex, setHighlightedIndex] = useState(-1);
 
   const focusItemAt = (index: number) => {
     setHighlightedIndex(index);
@@ -45,42 +37,22 @@ export const StartMenu: React.FC<StartMenuProps> = ({ isOpen, onClose, onShutDow
       if (e.key === 'Escape') onClose(true);
     };
 
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-      document.addEventListener('keydown', handleEscape);
-      const firstIndex = actionableIndexes[0] ?? -1;
-      setTimeout(() => {
-        if (firstIndex >= 0) itemRefs.current[firstIndex]?.focus();
-      }, 0);
-    }
+    if (!isOpen) return;
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    itemRefs.current[actionableIndexes[0]]?.focus();
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleEscape);
     };
-  }, [actionableIndexes, isOpen, onClose]);
+  }, [isOpen, onClose]);
 
   const handleItemClick = (item: StartMenuItem) => {
     if (item.type === 'separator') return;
 
-    if (item.type === 'shutdown') {
-      onShutDown?.();
-      onClose();
-      return;
-    }
-
-    const app = getAppById(item.appId);
-    if (!app) return;
-    const target = getNavigationTarget(app);
-
-    if (onRouteNavigate) {
-      onRouteNavigate(target.path, target.sectionId);
-    } else if (target.sectionId && onNavigate) {
-      onNavigate(target.sectionId);
-    } else if (target.sectionId) {
-      const el = document.getElementById(target.sectionId);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (item.type === 'shutdown') onShutDown?.();
+    else onNavigate(item.appId);
     onClose();
   };
 
@@ -137,7 +109,7 @@ export const StartMenu: React.FC<StartMenuProps> = ({ isOpen, onClose, onShutDow
             return <div key={`sep-${index}`} className="win95-start-menu-separator" />;
           }
           const app = item.type === 'app' ? getAppById(item.appId) : undefined;
-          const label = getItemLabel(item);
+          const label = item.type === 'shutdown' ? 'Shut Down...' : app?.placements.start?.label;
           return (
             <button
               key={item.type === 'app' ? item.appId : item.type}

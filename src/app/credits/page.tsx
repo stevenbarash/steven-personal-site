@@ -1,18 +1,12 @@
 import type { Metadata } from 'next';
 import { Column, Heading, Row, SmartLink, Text } from '@once-ui-system/core';
 import { PortfolioLayout } from '@/components/layout/PortfolioLayout';
-import { createTwitterMetadata } from '@/constants/site';
+import { createPageMetadata } from '@/constants/site';
 
 const description = 'Design attribution and template license for Steven Barash’s personal site.';
-const socialTitle = 'Credits | Steven Barash';
-
 export const metadata: Metadata = {
-  title: 'Credits',
-  description,
-  alternates: { canonical: '/credits' },
+  ...createPageMetadata('/credits', 'Credits', description),
   robots: { index: false, follow: true },
-  openGraph: { url: '/credits', title: socialTitle, description },
-  twitter: createTwitterMetadata(socialTitle, description),
 };
 
 export default function CreditsPage() {

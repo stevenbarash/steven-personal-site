@@ -108,6 +108,28 @@ test('an unknown app query falls back to My Computer', async ({ page }) => {
   await expect(page.getByText(projectsTitle, { exact: true })).not.toBeVisible();
 });
 
+test('desktop launch, history and close preserve focus and repeated query values without storage', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', {
+      get() { throw new DOMException('Storage blocked', 'SecurityError'); },
+    });
+  });
+  const home = '/desktop?tag=a&tag=b';
+  await page.goto(home);
+  const launcher = page.locator('[data-launcher-for="projects"]');
+  await expect(launcher).toHaveAttribute('href', `${home}&app=projects`);
+  await launcher.click();
+  await expect(page).toHaveURL(`${home}&app=projects`);
+  await expect(page.getByTestId('application-window')).toBeFocused();
+  await page.goBack();
+  await expect(launcher).toBeFocused();
+  await page.goForward();
+  await expect(page.getByText(projectsTitle, { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Close window' }).click();
+  await expect(page).toHaveURL(home);
+  await expect(launcher).toBeFocused();
+});
+
 test('desktop double-click and Enter open the intended isolated app', async ({ page }) => {
   await page.goto('/desktop');
   const projectsShortcut = page.getByLabel('Open Projects');

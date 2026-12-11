@@ -9,11 +9,11 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
 import { getAppsForPlacement } from '@/features/desktop/app-catalog';
-import { getAppById, getNavigationTarget, HELP_MENU_APP_IDS } from '@/features/desktop/navigation';
+import { getAppById, HELP_MENU_APP_IDS } from '@/features/desktop/navigation';
 import type { DesktopAppId } from '@/features/desktop/types';
 
 interface MenuBarProps {
-  onRouteNavigate?: (path: string, sectionId?: string) => void;
+  onNavigate: (id: DesktopAppId) => void;
   onCloseWindow?: () => void;
   onShutDown?: () => void;
 }
@@ -39,7 +39,7 @@ interface TopLevelMenu {
 type MenuEdge = 'first' | 'last';
 
 export const MenuBar: React.FC<MenuBarProps> = ({
-  onRouteNavigate,
+  onNavigate,
   onCloseWindow,
   onShutDown,
 }) => {
@@ -50,19 +50,12 @@ export const MenuBar: React.FC<MenuBarProps> = ({
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const commandRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const navigateToApp = useCallback((appId: DesktopAppId) => {
-    const app = getAppById(appId);
-    if (!app) return;
-    const target = getNavigationTarget(app);
-    onRouteNavigate?.(target.path, target.sectionId);
-  }, [onRouteNavigate]);
-
   const menus: TopLevelMenu[] = useMemo(() => [
     {
       label: 'File',
       mnemonic: 'f',
       items: [
-        { type: 'command', label: 'Home', onSelect: () => navigateToApp('home') },
+        { type: 'command', label: 'Home', onSelect: () => onNavigate('home') },
         { type: 'command', label: 'Close Window', onSelect: () => onCloseWindow?.() },
         { type: 'separator' },
         { type: 'command', label: 'Shut Down...', onSelect: () => onShutDown?.() },
@@ -74,7 +67,7 @@ export const MenuBar: React.FC<MenuBarProps> = ({
       items: getAppsForPlacement('view-menu').map((app) => ({
         type: 'command' as const,
         label: app.placement.label,
-        onSelect: () => navigateToApp(app.id),
+        onSelect: () => onNavigate(app.id),
       })),
     },
     {
@@ -85,11 +78,11 @@ export const MenuBar: React.FC<MenuBarProps> = ({
         return {
           type: 'command' as const,
           label: app.placements['help-menu']!.label,
-          onSelect: () => navigateToApp(app.id),
+          onSelect: () => onNavigate(app.id),
         };
       }),
     },
-  ], [navigateToApp, onCloseWindow, onShutDown]);
+  ], [onNavigate, onCloseWindow, onShutDown]);
 
   const getCommandIndexes = useCallback((menuIndex: number) => (
     menus[menuIndex].items

@@ -41,21 +41,9 @@ export function AppLink({ href, onClick, ...props }: AppLinkProps) {
     const target = new URL(resolvedHref, current.origin);
     if (target.origin !== current.origin) return;
 
-    const currentParams = new URLSearchParams(current.search);
-    const targetParams = new URLSearchParams(target.search);
-
-    if (!targetParams.has('app')) {
-      currentParams.delete('app');
-    }
-    targetParams.forEach((value, key) => currentParams.set(key, value));
-    target.search = currentParams.toString();
-
-    const launcherId = event.currentTarget.dataset.focusLauncher ?? event.currentTarget.dataset.launcherFor;
-    if (launcherId) sessionStorage.setItem('win95.pendingLauncherFocus', launcherId);
-
     event.preventDefault();
     if (target.pathname === current.pathname) {
-      window.history.pushState(null, '', `${target.pathname}${target.search}`);
+      window.history.pushState(null, '', target);
       window.dispatchEvent(new PopStateEvent('popstate'));
       return;
     }

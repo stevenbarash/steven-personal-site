@@ -1,4 +1,5 @@
 import { photoLibrary } from '@/data/photos';
+import { featuredPhotoIds } from './featured-photo-ids';
 import type { PhotoItem } from '@/types';
 
 export const photographyContent = {
@@ -97,14 +98,6 @@ export const photographs: PhotoItem[] = [
   }),
   ...localPhotos,
 ];
-
-export const featuredPhotoIds = [
-  'ig-DTM8x-XjH87',
-  'ig-DC4r__8xPDU',
-  'ig-Cz83QsPOSTh',
-  'ig-CoQuyVsOJJA',
-  'ig-Cn-S9S4O_Of',
-] as const;
 
 export const featuredPhotos = featuredPhotoIds.map((id) => {
   const photo = photographs.find((candidate) => candidate.id === id);

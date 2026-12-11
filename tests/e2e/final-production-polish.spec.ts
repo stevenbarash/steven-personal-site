@@ -1,14 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { siteConfig } from '../../src/constants/site';
+import { publishedProjects } from '../../src/content/projects';
 
 const stableRoutes = [
   '/',
   '/resume',
   '/projects',
-  '/projects/pult',
-  '/projects/uptick',
-  '/projects/bike-cli',
-  '/projects/personal-site',
+  ...publishedProjects.map(({ slug }) => `/projects/${slug}`),
   '/photos',
   '/contact',
 ] as const;
@@ -54,6 +52,10 @@ test('all stable routes have unique complete canonical, Open Graph, and Twitter 
     expect(await meta(page, 'meta[name="twitter:title"]')).toBe(title);
     expect(await meta(page, 'meta[name="twitter:description"]')).toBe(description);
     expect(await meta(page, 'meta[name="twitter:card"]')).toBe('summary_large_image');
+    const image = await meta(page, 'meta[property="og:image"]');
+    expect(image?.split('?')[0]).toBe(canonicalUrl('/opengraph-image'));
+    expect(await meta(page, 'meta[name="twitter:image"]')).toBe(image);
+    expect(await meta(page, 'meta[property="og:type"]')).toBe('website');
     titles.add(title);
     descriptions.add(description!);
   }

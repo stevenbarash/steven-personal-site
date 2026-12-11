@@ -154,6 +154,7 @@ for (const project of expectedProjects) {
     await expect(routeScript).toHaveCount(1);
     const jsonLd = JSON.parse(await routeScript.textContent() ?? '{}');
     expect(jsonLd['@type']).toBe('SoftwareSourceCode');
+    expect(jsonLd.programmingLanguage ?? []).not.toContain('Next.js');
     expect(jsonLd.url).toBe(canonicalUrl(path));
     expect(jsonLd.author).toEqual({ '@id': `${siteConfig.canonicalOrigin}/#person` });
     if (project.slug === 'localizr') {
@@ -219,5 +220,8 @@ test('Windows 95 Project Explorer remains available only on the desktop route', 
   await expect(page).toHaveURL('/desktop?app=projects');
   await expect(page.locator('.win95-title-bar').getByText('PROJECTS - Project Explorer', { exact: true })).toBeVisible();
   await expect(page.locator('.win95-project-index')).toBeVisible();
+  await expect(page.locator('.win95-project-file-row')).toHaveCount(expectedProjects.length);
+  await expect(page.locator('.win95-status-bar')).toContainText(`${expectedProjects.length} projects`);
+  await expect(page.locator('.win95-project-readme')).toContainText(`${expectedProjects.length} software projects`);
   await expect(page.locator('.win95-project-index')).not.toContainText(governanceVocabulary);
 });
