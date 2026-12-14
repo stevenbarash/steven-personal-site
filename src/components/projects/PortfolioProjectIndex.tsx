@@ -1,4 +1,4 @@
-import { Button, Heading, SmartLink, Text } from '@once-ui-system/core';
+import { Heading, SmartLink, Text } from '@once-ui-system/core';
 import { ProjectArtifact } from '@/components/projects/artifacts/ProjectArtifact';
 import { projectsIntroduction, publishedProjects } from '@/content/projects';
 import styles from './Projects.module.css';
@@ -21,8 +21,8 @@ export function PortfolioProjectIndex() {
             <article className={styles.projectPreview} aria-labelledby={`project-${project.slug}`}>
               <div className={styles.previewContent}>
                 <Heading as="h2" variant="heading-strong-l" id={`project-${project.slug}`}>
-                  <SmartLink unstyled className={styles.titleLink} href={`/projects/${project.slug}`}>
-                    {project.name}
+                  <SmartLink unstyled suffixIcon="arrowRight" className={styles.titleLink} href={`/projects/${project.slug}`}>
+                    <span>{project.name}</span>
                   </SmartLink>
                 </Heading>
                 <Text as="p" variant="body-default-l">{project.oneLiner}</Text>
@@ -32,9 +32,6 @@ export function PortfolioProjectIndex() {
                 </dl>
               </div>
               <ProjectArtifact slug={project.slug} variant="preview" />
-              <Button href={`/projects/${project.slug}`} variant="secondary" size="l" id={`read-${project.slug}`} arrowIcon>
-                Read the design notes
-              </Button>
             </article>
           </li>
         ))}

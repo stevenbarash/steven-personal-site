@@ -30,8 +30,8 @@ export default function Home() {
           </Column>
           <Column gap="12" s={{ gap: '8' }} horizontal="center">
             <Column gap="4" horizontal="center">
-              <Text as="p" variant="body-default-s">{homeIntro.introduction}</Text>
-              <Text as="p" variant="body-default-s" onBackground="neutral-weak">{homeIntro.context}</Text>
+              <Text as="p" className={styles.role}>{homeIntro.introduction}</Text>
+              <Text as="p" className={styles.context} variant="body-default-s" onBackground="neutral-weak">{homeIntro.context}</Text>
             </Column>
             <Row as="nav" className={styles.socials} gap="8" horizontal="center" aria-label="Social profiles">
               <Button href={siteConfig.linkedinUrl} size="l" rounded variant="tertiary" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
@@ -46,7 +46,7 @@ export default function Home() {
             </Row>
           </Column>
           <Row className={styles.primaryActions} gap="12" wrap horizontal="center" aria-label="Primary actions">
-            <Button href="/resume" size="l" rounded arrowIcon>Experience</Button>
+            <Button href="/resume" size="l" rounded arrowIcon>Resume</Button>
             <Button href="/contact" size="l" rounded variant="secondary">Contact</Button>
           </Row>
         </Column>
@@ -68,7 +68,7 @@ export default function Home() {
           {homepageProjects.map((project) => (
             <Column as="article" gap="12" key={project.slug} aria-labelledby={`home-${project.slug}`}>
               <Heading as="h3" id={`home-${project.slug}`} variant="heading-strong-l">{project.name}</Heading>
-              <Text as="p" onBackground="neutral-weak">{project.oneLiner}</Text>
+              <Text as="p" onBackground="neutral-weak">{project.homepageSummary}</Text>
               <SmartLink href={`/projects/${project.slug}`} suffixIcon="arrowRight" className={styles.textLink}>How {project.name} works</SmartLink>
             </Column>
           ))}
@@ -79,7 +79,7 @@ export default function Home() {
           <Heading as="h2" id="about-heading" variant="display-strong-xs">Outside of work</Heading>
           <Text as="p" onBackground="neutral-weak">{profileContent.personal}</Text>
           <Text as="p" onBackground="neutral-weak">{profileContent.languages}</Text>
-          <SmartLink href="/photos" suffixIcon="arrowRight" className={styles.textLink}>View photography</SmartLink>
+          <SmartLink href="/photos" suffixIcon="arrowRight" className={styles.textLink}>View photos</SmartLink>
         </Column>
 
         <Column as="section" className={styles.contact} gap="20" horizontal="center" align="center" background="surface" radius="l" border padding="40" aria-labelledby="home-contact-heading" data-home-contact>

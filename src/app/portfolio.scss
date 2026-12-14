@@ -75,6 +75,7 @@ html:has(> body.photo-viewer-host) {
 }
 
 .portfolio-site :is(h1, h2, h3, h4, section[id]) { scroll-margin-top: 104px; }
+.portfolio-site :is(main, footer) :is(a, button, summary, [tabindex]) { scroll-margin-block: 104px 12px; }
 .portfolio-site p { margin: 0; }
 .portfolio-site a { overflow-wrap: anywhere; }
 
@@ -120,6 +121,7 @@ html:has(> body.photo-viewer-host) {
   font-size: 14px;
   font-weight: 600;
 }
+.portfolio-name:hover { text-decoration: underline; text-underline-offset: 4px; }
 .portfolio-navigation {
   box-shadow: 0 8px 32px -12px var(--neutral-alpha-medium);
 }
@@ -143,7 +145,7 @@ html:has(> body.photo-viewer-host) {
   white-space: nowrap;
   border: 0;
 }
-.portfolio-nav-mobile-label { display: none; }
+.portfolio-home-label { display: none; }
 .portfolio-mobile-theme { display: none; }
 .portfolio-nav-divider {
   align-self: center;
@@ -285,17 +287,20 @@ html:has(.portfolio-site[data-theme="light"]) {
     background: var(--neutral-background-medium);
     color: var(--neutral-on-background-strong);
   }
-  .portfolio-nav-link[aria-current="page"] .portfolio-nav-mobile-label { font-weight: 600; }
+  .portfolio-nav-link[aria-current="page"] .portfolio-nav-label { font-weight: 600; }
   .portfolio-site .portfolio-nav-link:active {
     background: var(--neutral-background-strong);
     color: var(--neutral-on-background-strong);
   }
   .portfolio-site .portfolio-nav-link:focus-visible { outline-offset: -2px; }
-  .portfolio-nav-mobile-label { display: block; font-size: 12px; line-height: 14px; }
-  .portfolio-nav-label, .portfolio-nav-divider { display: none; }
+  .portfolio-nav-label { display: block; font-size: 12px; line-height: 14px; }
+  .portfolio-nav-divider { display: none; }
   .portfolio-main { padding: 16px 16px 48px; }
   .portfolio-footer { width: calc(100% - 32px); padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .portfolio-site :is(h1, h2, h3, h4, section[id]) { scroll-margin-top: 24px; }
+  .portfolio-site :is(main, footer) :is(a, button, summary, [tabindex]) {
+    scroll-margin-block: 16px calc(64px + env(safe-area-inset-bottom));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -474,7 +479,7 @@ figure[data-variant="preview"].bike-cli-specimen code {
   left: calc(100% + 12px);
   width: 14px;
   content: "→";
-  transform: translateY(-50%);
+  transform: translate(-50%, -50%);
 }
 
 .pult-protocol-flow li span {
@@ -517,10 +522,9 @@ figure[data-variant="preview"].bike-cli-specimen code {
   }
 
   .pult-protocol-flow li:not(:last-child)::after {
-    top: calc(100% + 8px);
+    top: calc(100% + 12px);
     left: 50%;
     content: "↓";
-    transform: translateX(-50%);
   }
   }
 }

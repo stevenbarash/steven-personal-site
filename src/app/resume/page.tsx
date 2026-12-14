@@ -76,7 +76,6 @@ export default function ResumePage() {
         <div className={styles.content}>
           <header className={styles.hero}>
             <Heading as="h1" className={styles.pageHeading}>Experience</Heading>
-            <Text as="p" className={styles.currentRole}>{profileContent.role} at {profileContent.company}</Text>
             <Text as="p" className={styles.summary}>{resumeData.summary}</Text>
           </header>
 

@@ -32,12 +32,12 @@ const email = link(contactContent.emailDisplay, decodeEmailHref(contactContent.e
 function home() {
   return blocks(
     `# ${profile.name}`, profile.headline, homeIntro.introduction, homeIntro.context,
-    link('Experience', '/resume'),
+    link('Resume', '/resume'),
     '## Identity & developer platforms', profile.background, profile.protocols,
     '## What I’m interested in', profile.interests,
-    '## Projects', list(homepageProjects.map(({ name, slug, oneLiner }) => `${link(name, `/projects/${slug}`)}: ${oneLiner}`)),
+    '## Projects', list(homepageProjects.map(({ name, slug, homepageSummary }) => `${link(name, `/projects/${slug}`)}: ${homepageSummary}`)),
     link('All projects', '/projects'),
-    '## Outside of work', profile.personal, profile.languages, link('Photography', '/photos'),
+    '## Outside of work', profile.personal, profile.languages, link('View photos', '/photos'),
     '## Contact', email, contactContent.socialLinks.map(({ label, url }) => link(label, url)).join(' · '),
     link('More ways to reach me', '/contact'),
   );
@@ -46,7 +46,7 @@ function home() {
 function resume() {
   const { contact, summary, experience, education, languages, honors } = resumeData;
   return blocks(
-    `# Experience: ${profile.name}`, `${profile.role} at ${profile.company} · ${profile.location}`,
+    `# Experience: ${profile.name}`, profile.location,
     `${email} · ${link('LinkedIn', contact.linkedin)} · ${link('Website', contact.website)}`, summary,
     '## Career',
     ...experience.map(job => blocks(

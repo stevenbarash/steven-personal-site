@@ -12,6 +12,7 @@ export interface ProjectCaseStudy {
   slug: string;
   name: string;
   oneLiner: string;
+  homepageSummary?: string;
   problem: string;
   motivationAudience: string;
   role: string;
@@ -40,6 +41,7 @@ export const projectCatalog: ProjectCaseStudy[] = [
     slug: 'localizr',
     name: 'Localizr',
     oneLiner: 'AI translation tuned to a place, dialect, and tone, not just a language.',
+    homepageSummary: 'I built a translator that accounts for region, dialect, and tone. It checks for a cached translation first, so a repeat request can skip the model call.',
     problem: 'A language name alone leaves a lot unspecified: where it is spoken, which expressions feel natural, and how formal the text should sound. Localizr makes those choices explicit.',
     motivationAudience: 'Choose a language, country, dialect, and tone, then translate with your own model provider.',
     role: 'Creator and developer',
@@ -69,6 +71,7 @@ export const projectCatalog: ProjectCaseStudy[] = [
     slug: 'hisense-canvas-art-import',
     name: 'Hisense Canvas Art Uploader',
     oneLiner: 'Bring your own artwork to Hisense CanvasTV without replacing native Art Mode.',
+    homepageSummary: 'I used my CanvasTV’s own QR-code uploader to add artwork to Art Mode without rooting the TV or changing its settings.',
     problem: 'I wanted my own art collection on the TV while keeping the native Art Mode experience. This project packages the import workflow as an agent skill, with an optional local image helper.',
     motivationAudience: 'It guides a local AI agent, or a person following the same steps, through preparing images and importing them through the TV’s own uploader.',
     role: 'Creator and developer',
@@ -261,5 +264,5 @@ export const projectCatalog: ProjectCaseStudy[] = [
 /** Only explicitly published entries are eligible for generated surfaces. */
 export const publishedProjects = selectPublished(projectCatalog);
 
-export const projectsIntroduction = 'Independent software I’ve built, with notes on how each piece works and where it stands.';
-export const homepageProjects = publishedProjects.filter(({ slug }) => ['localizr', 'hisense-canvas-art-import'].includes(slug));
+export const projectsIntroduction = 'How my independent projects work and where they stand.';
+export const homepageProjects = publishedProjects.filter(({ homepageSummary }) => homepageSummary);

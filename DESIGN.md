@@ -7,50 +7,70 @@ colors:
   dark-support: "oklch(0.7636 0 0)"
   dark-link: "oklch(0.8962 0.1030 203.93)"
   dark-border: "oklch(0.1957 0 0)"
-  light-page: "#ffffff"
+  light-page: "oklch(0.9821 0 0)"
   light-ink: "oklch(0.1448 0 0)"
-  light-support: "oklch(0.4640 0 0)"
+  light-support: "oklch(0.3677 0 0)"
+  light-link: "oklch(0.4627 0.1273 249.48)"
+  light-focus: "oklch(0.1391 0.0196 259.66)"
   light-border: "oklch(0.9461 0 0)"
   cyan-wash: "oklch(0.6640 0.1467 238.08 / 0.15)"
+  black: "#000000"
   desktop-teal: "#008080"
   system-silver: "#c0c0c0"
   active-navy: "#000080"
 typography:
   display:
-    fontFamily: "var(--font-portfolio), sans-serif"
+    fontFamily: "IBM Plex Sans, sans-serif"
     fontSize: "clamp(42px, 5.6vw, 68px)"
     fontWeight: 600
     lineHeight: 1.08
     letterSpacing: "-0.025em"
   introduction:
-    fontFamily: "var(--font-portfolio), sans-serif"
+    fontFamily: "IBM Plex Sans, sans-serif"
     fontSize: "clamp(20px, 2.5vw, 26px)"
     fontWeight: 400
     lineHeight: 1.4
+    letterSpacing: "-0.01em"
   section:
-    fontFamily: "var(--font-portfolio), sans-serif"
+    fontFamily: "IBM Plex Sans, sans-serif"
     fontSize: "30px"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.015em"
   body:
-    fontFamily: "var(--font-portfolio), sans-serif"
+    fontFamily: "IBM Plex Sans, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.6
-  supporting:
-    fontFamily: "var(--font-portfolio), sans-serif"
-    fontSize: "17px"
+  reading:
+    fontFamily: "IBM Plex Sans, sans-serif"
+    fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.65
+    lineHeight: 1.7
+  supporting:
+    fontFamily: "IBM Plex Sans, sans-serif"
+    fontSize: "14px"
+    fontWeight: 300
+    lineHeight: 1.5
   desktop-interface:
-    fontFamily: "Tahoma, Segoe UI, Arial, sans-serif"
+    fontFamily: "Tahoma, Segoe UI, MS Sans Serif, Microsoft Sans Serif, Arial, sans-serif"
     fontSize: "11px"
     fontWeight: 400
-    lineHeight: 1.5
+  desktop-mobile-reading:
+    fontFamily: "Tahoma, Segoe UI, MS Sans Serif, Microsoft Sans Serif, Arial, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.45
+  desktop-mobile-metadata:
+    fontFamily: "Tahoma, Segoe UI, MS Sans Serif, Microsoft Sans Serif, Arial, sans-serif"
+    fontSize: "13px"
+    fontWeight: 400
 rounded:
   surface: "16px"
-  navigation: "28px"
+  navigation: "24px"
+  nav-item: "20px"
+  dock-item: "12px"
+  diagram-node: "8px"
   portrait: "50%"
   desktop: "0px"
 spacing:
@@ -59,19 +79,49 @@ spacing:
   gutter: "24px"
   mobile-gutter: "16px"
   section: "104px"
+  small-section: "64px"
   group: "24px"
   touch-target: "44px"
+  large-action: "48px"
 components:
   primary-action:
     backgroundColor: "{colors.dark-ink}"
-    textColor: "{colors.dark-page}"
+    textColor: "{colors.black}"
+    rounded: "{rounded.navigation}"
+    height: "{spacing.large-action}"
+    padding: "12px 20px"
+  primary-action-light:
+    backgroundColor: "{colors.black}"
+    textColor: "{colors.dark-ink}"
+  secondary-action:
+    rounded: "{rounded.navigation}"
+    height: "{spacing.large-action}"
+    padding: "12px 20px"
+  social-action:
+    size: "{spacing.large-action}"
     rounded: "{rounded.navigation}"
   navigation:
     backgroundColor: "{colors.dark-page}"
     rounded: "{rounded.navigation}"
+    padding: "4px"
+  dock-item:
+    rounded: "{rounded.dock-item}"
     height: "{spacing.touch-target}"
+  email-close:
+    rounded: "{rounded.surface}"
+    padding: "40px"
+  contact-service:
+    rounded: "{rounded.surface}"
+    padding: "12px 16px"
+  project-diagram:
+    rounded: "{rounded.surface}"
   photography:
     rounded: "{rounded.surface}"
+  start-face:
+    backgroundColor: "{colors.system-silver}"
+    textColor: "{colors.black}"
+    rounded: "{rounded.desktop}"
+    height: "23px"
 ---
 
 # Design System: Steven Barash Personal Site
@@ -80,122 +130,110 @@ components:
 
 **Creative North Star: "Magic Portfolio"**
 
-The public site adapts Once UI's Magic Portfolio, selected by Steven to replace the flat Quiet Studio direction. A centered personal introduction, floating navigation, rounded controls, soft cyan atmosphere, and theme-aware surfaces make the site feel like a professional home rather than an application dashboard. Existing factual content and real photography remain the subject.
+Steven’s portrait and introduction lead the public site. A soft cyan wash draws attention to the greeting. Below it, plain reading sections give his experience, independent projects and photography room to speak for themselves.
+
+Start opens a working Windows 95 desktop. It shares the portfolio’s content, but uses its own type, palette, windows and navigation.
 
 **Key Characteristics:**
 
-- Self-hosted IBM Plex Sans and a clear display-to-body hierarchy.
-- Dark by default, with a persistent light-theme control.
-- Cyan for links, focus, and atmosphere.
-- Rounded photographs and selective surfaces, balanced with bare reading sections.
-- A desktop navigation pill that becomes a persistent mobile bottom dock.
-- A completely separate Windows 95 experience at `/desktop`.
-
-**The Two-World Rule.** Public styling and theme state stay inside the portfolio boundary. Never apply Once UI's element resets or theme attributes to the Windows 95 desktop.
+- A centered introduction followed by left-aligned reading sections.
+- Dark by default, with a saved light theme.
+- A floating navigation bar on wide screens and a labeled bottom dock on phones.
+- Real photographs at their original proportions and diagrams built around each project.
 
 ## Colors
 
-Once UI's gray neutral and cyan brand schemes supply the palette. The frontmatter records observed theme values; component CSS consumes semantic variables rather than copying those values. The configuration uses contrast solids, playful borders, and translucent surfaces. Primary actions invert with the theme instead of becoming cyan blocks.
+Use Once UI’s gray neutrals, cyan brand and accent, contrast solids and translucent surfaces. Apply semantic variables in components. The tokens above describe the base colors before the ambient layer.
 
-### Primary
+- **Page and text:** Use `--page-background` and `--neutral-on-background-strong`. In light mode, map the weak foreground to the medium neutral to preserve contrast over cyan. Resolve `--default-border` inside the themed boundary.
+- **Actions:** Primary fills invert between white and black. Use `--brand-on-background-medium` for links and `--brand-on-background-strong` for standard focus rings (white in dark mode, deep blue in light mode).
+- **Windows 95:** Teal workspace, silver controls, navy active titles and hard white-to-black bevels. The public theme never changes these colors.
 
-Cyan links and focus come from `--brand-on-background-medium` and `--brand-on-background-strong`. The subtle atmosphere uses brand alpha tokens. Light-theme supporting copy rebinds `--neutral-on-background-weak` to the stronger neutral medium token so it stays readable over the cyan atmosphere, not just pure white.
-
-### Neutral
-
-Page, foreground, supporting copy, and boundaries use `--page-background`, `--neutral-on-background-strong`, `--neutral-on-background-weak`, and `--neutral-border-weak`. Rebind `--default-border` on the portfolio boundary: a root alias cannot resolve variables defined only on a descendant theme element.
-
-The web manifest and generated share image follow the default dark palette. Windows 95 retains its existing teal, silver, navy, white, black, and bevel-edge palette.
+**The Two-World Rule.** Scope Once UI styles and theme attributes to the portfolio. Only the open photo viewer may temporarily mirror its theme on the body. Restore the previous attributes on close.
 
 ## Typography
 
-Public headings, body, labels, and navigation use IBM Plex Sans from `next/font/google` through `--font-portfolio`. The portfolio boundary assigns that face to Once UI's heading, body, and label variables. Hierarchy comes from size and weight within the single family; tracking tightens with size (-0.025em display, -0.015em section). The homepage headline is capped at 760px so it holds one line in Plex's wider metrics, and "Identity & developer platforms" sets `wrap="pretty"` because Once UI's default balance splits it after the ampersand. Only the latin subset loads; the two Cyrillic strings in body copy and a photo caption fall back to the system sans, as they did under Geist. Desktop system type remains independent.
+Use self-hosted IBM Plex Sans through `--font-portfolio` for public headings, copy and controls. The Latin subset falls back to system sans for Cyrillic. Keep the greeting within 760px. Balance the current role at body weight within 65ch. Reserve the lighter supporting style for prior employers and location. Allow 65–75ch for long-form project text.
 
-The homepage uses the frontmatter display and introduction scales. Background and personal sections use 16px reading copy. Document headings and body use Once UI primitives with route-local responsive scales. Reading measures generally stay within 65–75 characters.
+At 767px and below, the greeting uses `clamp(32px, 8.5vw, 42px)`, the introduction uses 18px/1.5 and section headings use 26px. Windows 95 keeps its small Tahoma controls while increasing reading and metadata sizes on phones.
 
 ## Layout
 
-The shared main is capped at 1008px including 24px horizontal padding, leaving 960px of content. The homepage is capped at 800px. Mobile gutters are 16px. Homepage sections are separated by 104px on desktop and 64px on small screens.
+The public main is 1008px including gutters. Center the narrower homepage inside it. Separate identity, career and actions by 32px, with 16px within the identity group. At the Once UI small breakpoint these gaps shrink to 12px and 8px.
 
-The homepage hero has three groups: profile photograph/greeting/introduction, career context with a centered social strip below it, and the experience/contact actions. Desktop identity elements use 16px gaps and the three groups use 32px gaps; small screens use 8px and 12px respectively. The portrait, heading, introduction, career paragraphs, social strip, and action group share one centerline. Mobile headings scale from 32px with a 1.08 line height, and introductory copy uses 18px. Below 375px, primary actions stack at full width; wider phones use a balanced two-button row. Social icons use an 8px gap. Longer background copy follows below the hero.
+Breakpoints are inclusive maximum widths. They belong to individual components:
 
-Secondary career copy uses 14px type with 1.5 line height. Homepage paragraphs use pretty wrapping where supported, without changing their factual copy.
-
-The homepage moves directly from the hero to technical background. The Descope presales lead paragraph and all three work-example rows were removed at Steven's request; career details remain on the résumé.
-
-The personal section is a single column headed “Outside of work,” with interests, languages, and a photography link. The Windows 95 promotional aside was removed; the persistent Start shortcut remains the dedicated entry.
-
-The shared footer contains Steven's name and Credits only. The redundant Windows 95 text link was removed; Start remains available on every public page.
-
-The homepage email close contains “Contact,” the email address, and a link to the full contact page.
-
-The public header contains Steven's name and navigation, without a location label. Desktop navigation stays centered using balanced outer grid tracks; at 1024px and below, the header uses two tracks and 24px horizontal padding. At 767px and below, the theme toggle moves to the top-right header and five destinations occupy the opaque bottom bar beside Start. Home, Resume, Projects, Photos, and Contact use visible 12px labels; accessible names derive from the visible destination text. Each control has a 44px minimum target. A subtle vertical divider separates Start from site navigation. The bar follows safe-area insets, and footer padding reserves its space. Mobile main padding is 16px at the top; route-local padding avoids repeated desktop-sized gaps.
-
-The experience page pairs a compact profile sidebar with a full career column and stacks on mobile. Photography uses one Once UI `MasonryGrid` with two columns, 24px gutters, and a single column at the framework's 768px small breakpoint. Every photograph keeps its original proportions and its caption; there is no separate featured-layout or archive-layout treatment. Projects is promoted in primary navigation and a bare homepage section featuring Localizr. Its short writeup inherits the existing project document typography, with a live-app link and no private repository link.
+| Width | Change |
+| --- | --- |
+| 1024px | Header switches from three balanced tracks to two. |
+| 850px | Résumé sidebar narrows from 208px to 180px. Skills stack. |
+| 768px | Gallery and homepage background columns stack. Homepage section gaps shrink. Desktop navigation still fits at exactly 768px. |
+| 767px | Dock replaces sticky navigation. Theme switch moves to the header. Use mobile gutters, smaller type and pinned Windows 95 windows. |
+| 640px | Résumé profile moves above the chronology. Contact links stack. |
+| 639px | Diagram explanation moves below the drawing. |
+| 500px | Windows 95 Home and Contact lists become single-column. |
+| 374px | Stack the two full-width hero actions instead of sharing a row. |
 
 ## Elevation & Depth
 
-Depth comes from a subtle cyan ambient layer, tonal contrast, curved controls, and selective surfaces. Desktop navigation carries a diffuse offset shadow (`0 8px 32px -12px` with neutral alpha); the mobile bottom bar is opaque and shadow-free. Resume chronology and supporting reading sections remain largely bare.
+- **Navigation:** `0 8px 32px -12px var(--neutral-alpha-medium)` lifts the desktop bar. The opaque dock has no shadow.
+- **Reading sections:** Use space and thin separators. Reserve bordered surfaces for contact links, the email close and diagrams.
+- **Windows 95:** Use two inset bevel steps. Reverse the edges and offset the face when pressed.
 
-The homepage introduction animates once over 650ms with a small upward settle and blur release; content is visible from the start. Reduced-motion preferences remove animation, transitions, and smooth scrolling inside the public boundary.
+The visible hero settles upward by 8px over 360ms without blurring the text. Diagram paths animate twice. Reduced motion removes these effects, transitions and smooth scrolling.
 
 ## Shapes
 
-Photography, contact service links, and the email close use 16px corners. Navigation and rounded primary actions use pill geometry; the profile photograph is circular. Contact destinations pair brand glyphs with service names and descriptions in bordered rows. Desktop chrome keeps its authentic square beveled grammar.
-
-The favicon is a white, rounded-stroke S on a near-black rounded square, designed to remain legible at 16px. `src/app/icon.svg` is the vector source; `favicon.ico` includes 16px, 32px, 48px, and 256px variants. The matching 180px Apple touch icon uses an opaque background, and the web manifest references the vector S instead of the larger SB artwork.
+Use the navigation radius for the wide bar and large rounded actions. The mobile bar has square edges and individually rounded targets. Use the surface radius for photos, contact rows and diagram panels. Only the portrait gets a circular crop. Keep Windows 95 chrome square and the rounded S from `src/app/icon.svg` legible at favicon size.
 
 ## Components
 
-### Navigation
+### Navigation and theme
 
-Once UI `ToggleButton` links identify Home, Experience, Projects, Photography, and Contact on desktop; mobile uses Home, Resume, Projects, Photos, and Contact. The selected destination has `aria-current="page"`. Mobile selection uses a 12px-radius rectangular fill with a stronger icon and semibold label. Pressed states increase contrast immediately, and an inset keyboard-focus outline stays within the bottom bar. All navigation controls have a 44px minimum size. The theme `IconButton` names the theme it will select and remains in the desktop navigation or mobile header, with only one visible at a time. Navigation is sticky on desktop and fixed at the bottom on mobile.
+Keep the skip link and mark the selected destination with `aria-current="page"`. Use Home, Resume, Projects, Photos and Contact at all widths. Home is an icon on desktop. The dock shows all five 12px labels, a filled current item and inset focus. Keep focused content clear of the sticky header, dock and Start.
 
-### Actions
+Apply `portfolio-theme` on `.portfolio-site` before paint. Keep `data-cfasync="false"` on the bootstrap script. Default to dark if storage fails and allow in-memory switching. Show one toggle whose icon and accessible name describe the next theme.
 
-Once UI `Button` owns primary, secondary, and tertiary actions; `SmartLink` owns text links. High-contrast primary actions invert by theme. Public controls receive a visible two-pixel theme-aware focus outline with four-pixel offset. Contact email remains a real mailto destination.
+### Homepage and actions
 
-LinkedIn, GitHub, and X profile links form a compact centered row beneath the career details in the homepage hero. Each has an unframed 24px glyph inside a 48px square target, an accessible label announcing its new-tab behavior, and the canonical URL from `siteConfig`. Their inline brand glyphs come from [Simple Icons](https://github.com/simple-icons/simple-icons), licensed under [CC0](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md); no additional icon package or remote image request is needed.
+Center the eager 72px portrait, greeting, introduction and career context. Follow with LinkedIn, GitHub and X (24px glyphs, 48px targets, 8px gaps), then Resume and Contact. Use Once UI Button for actions and SmartLink for inline links. Give keyboard focus a 2px outline with a 4px offset unless the component needs inset focus.
 
-The contact page keeps its email action prominent and places LinkedIn, GitHub, Instagram, and X in descriptive bordered links beneath it. Each service pairs a brand glyph with its visible name and supporting description, plus an accessible name announcing its new-tab behavior. `SocialIcon` shares the Simple Icons glyphs with the homepage; canonical destinations remain in the contact catalog. Links have a 64px minimum height, 16px corners, theme-aware hover/pressed states, and visible keyboard focus. The two-column grid becomes one column at 640px.
+Technical background leads into one engineering choice each for Localizr and Hisense Canvas Art Uploader, links to their writeups, then All projects. Outside of work includes View photos. End with Contact, a real mailto link and More ways to reach me. Keep customer work-example rows and desktop promotions out of this sequence.
 
-The shared Start shortcut is an intentional, isolated exception to the public control style: the existing Windows 95 flag, square silver `win95-button` bevel, bold 11px system type, and a 23px face inside a 44px minimum touch target. It stays fixed at the bottom-left on every public page, including not-found pages, outside the animated hero. Its visible face matches the desktop Start button exactly: 2px from the left and 4.5px from the bottom with zero safe-area insets, using the desktop's max(2px, safe-area inset) padding and 23px face centered within a 28px row. Mobile navigation sits alongside it in the same bottom bar, with separate touch targets. It depresses while pressed and links to `/desktop` without prefetching the separate desktop experience. The native photography dialog sits in the browser's top layer, covering and making Start and navigation inert until dismissed. `/desktop` retains its own real Start menu without a duplicate public control.
+### Experience and contact
+
+Pair a sticky profile with three recent employers and expandable earlier roles. On Contact, lead with email. Pair each service name with a shared Simple Icons glyph and a description. Give the bordered links at least 64px height, a subtle hover fill and a stronger pressed fill. Announce new tabs on external profile links.
+
+### Project diagrams
+
+On the index, the title and arrow form one link above each static preview. Keep status and technology labels beside their values on phones. Each of the six writeups has a four-stage diagram on a dotted canvas. Preserve branches and labeled edges, including Localizr’s cache hit. Selecting a stage by pointer or keyboard updates its tinted outline and the polite, atomic explanation. Keep dashed keyboard focus distinct from selection.
 
 ### Photography
 
-`PhotoMedia` renders button thumbnails and a shared fullscreen Once UI viewer. Images preserve original proportions and use optimized sources. The first thumbnail loads eagerly; others are lazy. Click, touch, Enter, or Space opens the viewer. Swipe or use arrows to browse. Escape, the 44px close control, a desktop backdrop click, or a downward swipe dismisses it. Focus stays in the viewer and returns to the current photograph's thumbnail. Background content is inert and page scrolling is locked until close. The modal uses theme-aware surfaces and foregrounds and sits above all navigation without shared z-index workarounds. Visual review must scroll through and decode the complete gallery before taking full-page evidence.
+Use one masonry grid with a 24px gap. Keep each image’s alt text, title and verified location and camera details. Load the first image eagerly and the rest lazily. Each thumbnail is a button that opens the shared Once UI PhotoViewer, including by Enter or Space.
 
-The homepage portrait uses a 72px `next/image` with a 72px responsive size hint, eager loading, circular crop, and theme-aware border. The original shared photograph remains at `public/images/profile-photo.png`; it is not downloaded at full resolution for the homepage avatar.
+Support direct links such as `/photos?photo=amsterdam`, browser history, arrows and swipes. Keep focus inside the viewer and lock background scrolling. Escape, the 44px close button, a desktop backdrop click or a downward swipe dismisses it. Restore focus to the current thumbnail, even after changing photos.
 
-The Windows 95 title handle uses captured Pointer Events for mouse, touch, and pen on floating layouts. Only the draggable handle suppresses native touch gestures. Pointer release, cancellation, lost capture, blur, viewport changes, and maximize stop dragging. Controls retain their own hit areas, and phone windows stay pinned.
+### Start and Windows 95
 
-### Theme Boundary
-
-`PortfolioProviders` subscribes to the browser's `portfolio-theme` preference, with a deterministic dark server snapshot and an in-memory fallback when storage is unavailable. A synchronous inline script at the start of `.portfolio-site` applies a valid saved preference while the HTML is parsed, before content paints or React hydrates, avoiding a dark flash for light-mode visitors. Only that boundary's intentional theme-attribute difference is exempt from hydration warnings; React then adopts the stored preference. Storage failures retain the dark default. Theme and scheme attributes stay on `.portfolio-site`, not `html`, so the Windows 95 desktop remains isolated. Browser color scheme and scrollbar styling are conditional on the presence of that boundary.
-
-The theme bootstrap script carries `data-cfasync="false"` so Cloudflare Rocket Loader cannot defer it. Without that exclusion, production can paint the dark server default even though local hydration checks pass. Theme regression coverage models the CDN's script deferral before asserting the saved theme.
-
-The theme toggle server-renders both Once UI glyphs and their visually hidden action labels. Scoped CSS selects the sun and “Switch to light theme” in dark mode, or the moon and “Switch to dark theme” in light mode, directly from the restored boundary attribute. The inactive variant is hidden from both the page and accessibility tree. Icon and accessible name therefore remain correct before and through hydration, without a separate JavaScript initialization step.
+Keep Start fixed at bottom left on every public route, including errors. Its flag and bold beveled face sit inside a separate touch target beside the dock. Link to `/desktop` without prefetching. There, Start opens the real menu. Floating windows drag only by their title handles. End capture on release, cancellation, lost capture, blur, resize or maximize. Keep 44px coarse-pointer targets, keyboard access and taskbar restore.
 
 ### Attribution
 
-The footer uses a small, muted, underlined 12px Credits link beside Steven's name, with a 44px touch target. `/credits` identifies the adaptation of Magic Portfolio by Once UI and links its source and CC BY-NC 4.0 license. Keep that attribution publicly accessible while using the free template license. Start remains the shared entry to the separate desktop.
+The footer pairs Steven’s name with an underlined Credits link. Keep `/credits` publicly reachable with the Magic Portfolio source, Once UI attribution and CC BY-NC 4.0 license.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** use Once UI primitives and semantic theme variables for public components.
-- **Do** preserve factual content, deep links, metadata, and the full photography library.
-- **Do** maintain readable contrast in both themes, including tinted surfaces.
-- **Do** keep the photography library on `/photos`; the small shared profile photograph is the homepage's only photographic asset.
-- **Do** keep LinkedIn, GitHub, and X profile links prominent in the homepage hero, with accessible icon-only controls.
-- **Do** keep the Windows 95 desktop functional and stylistically isolated.
+- **Do** keep navigation and Start targets at least 44px and focus visible in both themes.
+- **Do** keep the full library on /photos and the portrait as the only homepage photograph.
+- **Do** preserve public writeup links, photo deep links, metadata and accessible names.
+- **Do** keep shared content consistent between the portfolio and Windows 95.
 
 ### Don't:
 
-- **Don't** restore the obsolete flat-only Quiet Studio restrictions.
-- **Don't** turn the site into a dashboard or add template demo content, a blog, or a newsletter without a content requirement.
-- **Don't** add repository promotion or project showcases to the resume; homepage project links should point to public writeups rather than private repositories.
-- **Don't** invent professional claims, testimonials, customers, or outcomes.
-- **Don't** set shared root theme attributes or import unscoped Once UI element resets.
+- **Don't** add project showcases or GitHub links to the résumé, or expose private repository links on the homepage.
+- **Don't** invent customers, claims, testimonials or outcomes.
+- **Don't** restore Quiet Studio restrictions or add dashboard cards, template filler, a blog or a newsletter without a content need.
+- **Don't** apply global Once UI resets or set a shared root theme.

@@ -1,248 +1,325 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-24T12:20:04.577Z",
+  "generatedAt": "2026-12-14T17:41:55.779Z",
   "title": "Design System: Steven Barash Personal Site",
   "extensions": {
     "colorMeta": {
       "dark-page": {
-        "role": "neutral",
-        "displayName": "Dark Page",
+        "role": "surface",
+        "displayName": "Dark page",
         "canonical": "oklch(0.1448 0 0)",
         "tonalRamp": [
-          "oklch(15% 0.0000 0.00)",
-          "oklch(26% 0.0000 0.00)",
-          "oklch(37% 0.0000 0.00)",
-          "oklch(48% 0.0000 0.00)",
-          "oklch(59% 0.0000 0.00)",
-          "oklch(70% 0.0000 0.00)",
-          "oklch(82% 0.0000 0.00)",
-          "oklch(95% 0.0000 0.00)"
+          "oklch(0.1448 0 0)",
+          "oklch(0.1957 0 0)",
+          "oklch(0.3677 0 0)",
+          "oklch(0.4640 0 0)",
+          "oklch(0.5624 0 0)",
+          "oklch(0.6698 0 0)",
+          "oklch(0.7636 0 0)",
+          "oklch(0.9461 0 0)"
         ]
       },
       "dark-ink": {
         "role": "neutral",
-        "displayName": "Dark Ink",
+        "displayName": "Dark foreground",
         "canonical": "#ffffff",
         "tonalRamp": [
-          "oklch(15% 0.0000 0.00)",
-          "oklch(26% 0.0000 0.00)",
-          "oklch(37% 0.0000 0.00)",
-          "oklch(48% 0.0000 0.00)",
-          "oklch(59% 0.0000 0.00)",
-          "oklch(70% 0.0000 0.00)",
-          "oklch(82% 0.0000 0.00)",
-          "oklch(95% 0.0000 0.00)"
+          "oklch(0.1448 0 0)",
+          "oklch(0.1957 0 0)",
+          "oklch(0.3677 0 0)",
+          "oklch(0.4640 0 0)",
+          "oklch(0.5624 0 0)",
+          "oklch(0.6698 0 0)",
+          "oklch(0.7636 0 0)",
+          "oklch(0.9461 0 0)"
         ]
       },
       "dark-support": {
-        "role": "neutral",
-        "displayName": "Dark Support",
+        "role": "secondary",
+        "displayName": "Dark supporting text",
         "canonical": "oklch(0.7636 0 0)",
         "tonalRamp": [
-          "oklch(15% 0.0000 0.00)",
-          "oklch(26% 0.0000 0.00)",
-          "oklch(37% 0.0000 0.00)",
-          "oklch(48% 0.0000 0.00)",
-          "oklch(59% 0.0000 0.00)",
-          "oklch(70% 0.0000 0.00)",
-          "oklch(82% 0.0000 0.00)",
-          "oklch(95% 0.0000 0.00)"
+          "oklch(0.1448 0 0)",
+          "oklch(0.1957 0 0)",
+          "oklch(0.3677 0 0)",
+          "oklch(0.4640 0 0)",
+          "oklch(0.5624 0 0)",
+          "oklch(0.6698 0 0)",
+          "oklch(0.7636 0 0)",
+          "oklch(0.9461 0 0)"
         ]
       },
       "dark-link": {
         "role": "primary",
-        "displayName": "Dark Link",
+        "displayName": "Dark link",
         "canonical": "oklch(0.8962 0.1030 203.93)",
         "tonalRamp": [
-          "oklch(15% 0.1030 203.93)",
-          "oklch(26% 0.1030 203.93)",
-          "oklch(37% 0.1030 203.93)",
-          "oklch(48% 0.1030 203.93)",
-          "oklch(59% 0.1030 203.93)",
-          "oklch(70% 0.1030 203.93)",
-          "oklch(82% 0.1030 203.93)",
-          "oklch(95% 0.1030 203.93)"
+          "oklch(0.1391 0.0196 259.66)",
+          "oklch(0.1947 0.0363 257.71)",
+          "oklch(0.3689 0.1039 252.38)",
+          "oklch(0.4627 0.1273 249.48)",
+          "oklch(0.5561 0.1386 244.71)",
+          "oklch(0.6640 0.1467 238.08)",
+          "oklch(0.8962 0.1030 203.93)",
+          "oklch(0.9391 0.0701 198.23)"
         ]
       },
       "dark-border": {
         "role": "neutral",
-        "displayName": "Dark Border",
+        "displayName": "Dark hairline",
         "canonical": "oklch(0.1957 0 0)",
         "tonalRamp": [
-          "oklch(15% 0.0000 0.00)",
-          "oklch(26% 0.0000 0.00)",
-          "oklch(37% 0.0000 0.00)",
-          "oklch(48% 0.0000 0.00)",
-          "oklch(59% 0.0000 0.00)",
-          "oklch(70% 0.0000 0.00)",
-          "oklch(82% 0.0000 0.00)",
-          "oklch(95% 0.0000 0.00)"
+          "oklch(0.1448 0 0)",
+          "oklch(0.1957 0 0)",
+          "oklch(0.3677 0 0)",
+          "oklch(0.4640 0 0)",
+          "oklch(0.5624 0 0)",
+          "oklch(0.6698 0 0)",
+          "oklch(0.7636 0 0)",
+          "oklch(0.9461 0 0)"
         ]
       },
       "light-page": {
-        "role": "neutral",
-        "displayName": "Light Page",
-        "canonical": "#ffffff",
+        "role": "surface",
+        "displayName": "Light page",
+        "canonical": "oklch(0.9821 0 0)",
         "tonalRamp": [
-          "oklch(15% 0.0000 0.00)",
-          "oklch(26% 0.0000 0.00)",
-          "oklch(37% 0.0000 0.00)",
-          "oklch(48% 0.0000 0.00)",
-          "oklch(59% 0.0000 0.00)",
-          "oklch(70% 0.0000 0.00)",
-          "oklch(82% 0.0000 0.00)",
-          "oklch(95% 0.0000 0.00)"
+          "oklch(0.1448 0 0)",
+          "oklch(0.1957 0 0)",
+          "oklch(0.3677 0 0)",
+          "oklch(0.4640 0 0)",
+          "oklch(0.5624 0 0)",
+          "oklch(0.6698 0 0)",
+          "oklch(0.7636 0 0)",
+          "oklch(0.9461 0 0)"
         ]
       },
       "light-ink": {
         "role": "neutral",
-        "displayName": "Light Ink",
+        "displayName": "Light foreground",
         "canonical": "oklch(0.1448 0 0)",
         "tonalRamp": [
-          "oklch(15% 0.0000 0.00)",
-          "oklch(26% 0.0000 0.00)",
-          "oklch(37% 0.0000 0.00)",
-          "oklch(48% 0.0000 0.00)",
-          "oklch(59% 0.0000 0.00)",
-          "oklch(70% 0.0000 0.00)",
-          "oklch(82% 0.0000 0.00)",
-          "oklch(95% 0.0000 0.00)"
+          "oklch(0.1448 0 0)",
+          "oklch(0.1957 0 0)",
+          "oklch(0.3677 0 0)",
+          "oklch(0.4640 0 0)",
+          "oklch(0.5624 0 0)",
+          "oklch(0.6698 0 0)",
+          "oklch(0.7636 0 0)",
+          "oklch(0.9461 0 0)"
         ]
       },
       "light-support": {
-        "role": "neutral",
-        "displayName": "Light Support",
-        "canonical": "oklch(0.4640 0 0)",
+        "role": "secondary",
+        "displayName": "Light supporting text",
+        "canonical": "oklch(0.3677 0 0)",
         "tonalRamp": [
-          "oklch(15% 0.0000 0.00)",
-          "oklch(26% 0.0000 0.00)",
-          "oklch(37% 0.0000 0.00)",
-          "oklch(48% 0.0000 0.00)",
-          "oklch(59% 0.0000 0.00)",
-          "oklch(70% 0.0000 0.00)",
-          "oklch(82% 0.0000 0.00)",
-          "oklch(95% 0.0000 0.00)"
+          "oklch(0.1448 0 0)",
+          "oklch(0.1957 0 0)",
+          "oklch(0.3677 0 0)",
+          "oklch(0.4640 0 0)",
+          "oklch(0.5624 0 0)",
+          "oklch(0.6698 0 0)",
+          "oklch(0.7636 0 0)",
+          "oklch(0.9461 0 0)"
+        ]
+      },
+      "light-link": {
+        "role": "primary",
+        "displayName": "Light link",
+        "canonical": "oklch(0.4627 0.1273 249.48)",
+        "tonalRamp": [
+          "oklch(0.1391 0.0196 259.66)",
+          "oklch(0.1947 0.0363 257.71)",
+          "oklch(0.3689 0.1039 252.38)",
+          "oklch(0.4627 0.1273 249.48)",
+          "oklch(0.5561 0.1386 244.71)",
+          "oklch(0.6640 0.1467 238.08)",
+          "oklch(0.8962 0.1030 203.93)",
+          "oklch(0.9391 0.0701 198.23)"
+        ]
+      },
+      "light-focus": {
+        "role": "interaction",
+        "displayName": "Light focus ring",
+        "canonical": "oklch(0.1391 0.0196 259.66)",
+        "tonalRamp": [
+          "oklch(0.1391 0.0196 259.66)",
+          "oklch(0.1947 0.0363 257.71)",
+          "oklch(0.3689 0.1039 252.38)",
+          "oklch(0.4627 0.1273 249.48)",
+          "oklch(0.5561 0.1386 244.71)",
+          "oklch(0.6640 0.1467 238.08)",
+          "oklch(0.8962 0.1030 203.93)",
+          "oklch(0.9391 0.0701 198.23)"
         ]
       },
       "light-border": {
         "role": "neutral",
-        "displayName": "Light Border",
+        "displayName": "Light hairline",
         "canonical": "oklch(0.9461 0 0)",
         "tonalRamp": [
-          "oklch(15% 0.0000 0.00)",
-          "oklch(26% 0.0000 0.00)",
-          "oklch(37% 0.0000 0.00)",
-          "oklch(48% 0.0000 0.00)",
-          "oklch(59% 0.0000 0.00)",
-          "oklch(70% 0.0000 0.00)",
-          "oklch(82% 0.0000 0.00)",
-          "oklch(95% 0.0000 0.00)"
+          "oklch(0.1448 0 0)",
+          "oklch(0.1957 0 0)",
+          "oklch(0.3677 0 0)",
+          "oklch(0.4640 0 0)",
+          "oklch(0.5624 0 0)",
+          "oklch(0.6698 0 0)",
+          "oklch(0.7636 0 0)",
+          "oklch(0.9461 0 0)"
         ]
       },
       "cyan-wash": {
-        "role": "primary",
-        "displayName": "Cyan Wash",
+        "role": "accent",
+        "displayName": "Cyan atmosphere",
         "canonical": "oklch(0.6640 0.1467 238.08 / 0.15)",
         "tonalRamp": [
-          "oklch(15% 0.1467 238.08 / 0.15)",
-          "oklch(26% 0.1467 238.08 / 0.15)",
-          "oklch(37% 0.1467 238.08 / 0.15)",
-          "oklch(48% 0.1467 238.08 / 0.15)",
-          "oklch(59% 0.1467 238.08 / 0.15)",
-          "oklch(70% 0.1467 238.08 / 0.15)",
-          "oklch(82% 0.1467 238.08 / 0.15)",
-          "oklch(95% 0.1467 238.08 / 0.15)"
+          "oklch(0.1391 0.0196 259.66 / 0.15)",
+          "oklch(0.1947 0.0363 257.71 / 0.15)",
+          "oklch(0.3689 0.1039 252.38 / 0.15)",
+          "oklch(0.4627 0.1273 249.48 / 0.15)",
+          "oklch(0.5561 0.1386 244.71 / 0.15)",
+          "oklch(0.6640 0.1467 238.08 / 0.15)",
+          "oklch(0.8962 0.1030 203.93 / 0.15)",
+          "oklch(0.9391 0.0701 198.23 / 0.15)"
+        ]
+      },
+      "black": {
+        "role": "neutral",
+        "displayName": "Contrast black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "oklch(0.1448 0 0)",
+          "oklch(0.1957 0 0)",
+          "oklch(0.3677 0 0)",
+          "oklch(0.4640 0 0)",
+          "oklch(0.5624 0 0)",
+          "oklch(0.6698 0 0)",
+          "oklch(0.7636 0 0)",
+          "oklch(0.9461 0 0)"
         ]
       },
       "desktop-teal": {
-        "role": "neutral",
-        "displayName": "Desktop Teal",
+        "role": "surface",
+        "displayName": "Desktop teal",
         "canonical": "#008080",
         "tonalRamp": [
-          "oklch(15% 0.0927 194.77)",
-          "oklch(26% 0.0927 194.77)",
-          "oklch(37% 0.0927 194.77)",
-          "oklch(48% 0.0927 194.77)",
-          "oklch(59% 0.0927 194.77)",
-          "oklch(70% 0.0927 194.77)",
-          "oklch(82% 0.0927 194.77)",
-          "oklch(95% 0.0927 194.77)"
+          "#001311",
+          "#002c2a",
+          "#004846",
+          "#006364",
+          "#008080",
+          "#48a19f",
+          "#92ceca",
+          "#dcf5f2"
         ]
       },
       "system-silver": {
         "role": "neutral",
-        "displayName": "System Silver",
+        "displayName": "System silver",
         "canonical": "#c0c0c0",
         "tonalRamp": [
-          "oklch(15% 0.0000 0.00)",
-          "oklch(26% 0.0000 0.00)",
-          "oklch(37% 0.0000 0.00)",
-          "oklch(48% 0.0000 0.00)",
-          "oklch(59% 0.0000 0.00)",
-          "oklch(70% 0.0000 0.00)",
-          "oklch(82% 0.0000 0.00)",
-          "oklch(95% 0.0000 0.00)"
+          "oklch(0.1448 0 0)",
+          "oklch(0.1957 0 0)",
+          "oklch(0.3677 0 0)",
+          "oklch(0.4640 0 0)",
+          "oklch(0.5624 0 0)",
+          "oklch(0.6698 0 0)",
+          "oklch(0.7636 0 0)",
+          "oklch(0.9461 0 0)"
         ]
       },
       "active-navy": {
-        "role": "neutral",
-        "displayName": "Active Navy",
+        "role": "state",
+        "displayName": "Active title bar",
         "canonical": "#000080",
         "tonalRamp": [
-          "oklch(15% 0.1879 264.05)",
-          "oklch(26% 0.1879 264.05)",
-          "oklch(37% 0.1879 264.05)",
-          "oklch(48% 0.1879 264.05)",
-          "oklch(59% 0.1879 264.05)",
-          "oklch(70% 0.1879 264.05)",
-          "oklch(82% 0.1879 264.05)",
-          "oklch(95% 0.1879 264.05)"
+          "#05072b",
+          "#000055",
+          "#000080",
+          "#263da6",
+          "#4b66c1",
+          "#7d95d9",
+          "#adbfee",
+          "#e8edfc"
         ]
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Personal Display",
-        "purpose": "Centered homepage introduction."
+        "displayName": "Greeting",
+        "purpose": "Centered homepage title. On phones use clamp(32px, 8.5vw, 42px)."
       },
       "introduction": {
         "displayName": "Introduction",
-        "purpose": "Centered solutions-engineer introduction beneath the homepage greeting."
+        "purpose": "Statement below the greeting. At 767px and below use 18px with 1.5 line height."
       },
       "section": {
-        "displayName": "Section Heading",
-        "purpose": "Public background and personal-interest section headings."
+        "displayName": "Section heading",
+        "purpose": "Background, Projects and Outside of work. Use 26px on phones."
       },
       "body": {
-        "displayName": "Public Body",
-        "purpose": "Reading content in both public themes."
+        "displayName": "Public body",
+        "purpose": "Default public copy, including the current role at up to 65ch, and controls."
+      },
+      "reading": {
+        "displayName": "Reading copy",
+        "purpose": "Homepage background, project and personal paragraphs, up to 70ch."
       },
       "supporting": {
-        "displayName": "Supporting Copy",
-        "purpose": "Career context and secondary public reading content."
+        "displayName": "Career context",
+        "purpose": "Prior employers and location below the role."
       },
       "desktop-interface": {
-        "displayName": "Desktop Interface",
-        "purpose": "Independent Windows 95 system typography."
+        "displayName": "Windows 95 interface",
+        "purpose": "Window controls, menus and taskbar. The Start label is bold."
+      },
+      "desktop-mobile-reading": {
+        "displayName": "Windows 95 phone text",
+        "purpose": "Reading copy in pinned phone windows."
+      },
+      "desktop-mobile-metadata": {
+        "displayName": "Windows 95 phone metadata",
+        "purpose": "Secondary details in pinned phone windows."
       }
     },
     "shadows": [
       {
         "name": "navigation",
-        "value": "0 8px 32px -12px var(--neutral-alpha-medium)",
-        "purpose": "Diffuse shadow under desktop public navigation; the opaque mobile bottom bar is shadow-free."
+        "value": "0 8px 32px -12px oklch(0.6698 0 0 / 0.3)",
+        "purpose": "Dark desktop navigation. Use the current neutral alpha in either theme. The dock is flat."
+      },
+      {
+        "name": "raised-bevel",
+        "value": "inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf",
+        "purpose": "Start and raised Windows 95 controls."
+      },
+      {
+        "name": "pressed-bevel",
+        "value": "inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080",
+        "purpose": "Reverse the bevel while pressing Start or a standard system button."
       }
     ],
     "motion": [
       {
         "name": "introduce",
-        "value": "650ms cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Visible-at-rest blur release and 8px settle on the homepage hero."
+        "value": "360ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Settle the visible hero upward 8px once, keeping the text sharp."
+      },
+      {
+        "name": "contact-service",
+        "value": "160ms ease",
+        "purpose": "Change the service link foreground and background."
+      },
+      {
+        "name": "diagram-flow",
+        "value": "2",
+        "purpose": "Animate schematic paths for two iterations."
       },
       {
         "name": "reduced-motion",
         "value": "none",
-        "purpose": "Remove public animation, transitions and smooth scrolling."
+        "purpose": "Disable the hero settle, animated connectors, transitions and smooth scrolling."
       }
     ],
     "breakpoints": [
@@ -251,82 +328,136 @@
         "value": "1024px"
       },
       {
-        "name": "mobile-dock",
+        "name": "narrow-resume-sidebar",
+        "value": "850px"
+      },
+      {
+        "name": "single-column-gallery-and-background",
+        "value": "768px"
+      },
+      {
+        "name": "mobile-dock-and-pinned-windows",
         "value": "767px"
+      },
+      {
+        "name": "stack-resume-and-contact",
+        "value": "640px"
+      },
+      {
+        "name": "stack-diagram-inspector",
+        "value": "639px"
+      },
+      {
+        "name": "stack-windows-home-and-contact",
+        "value": "500px"
+      },
+      {
+        "name": "stack-hero-actions",
+        "value": "374px"
       }
     ]
   },
   "components": [
     {
-      "name": "Primary Action",
+      "name": "Resume",
       "kind": "button",
       "refersTo": "primary-action",
-      "description": "Theme-inverting rounded main action.",
-      "html": "<a class=\"ds-primary\" href=\"/resume\">Experience</a>",
-      "css": ".ds-primary {display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--neutral-solid-strong,#fff);color:var(--neutral-on-solid-strong,#0b0b0b);border-radius:28px;font:600 16px/1.4 var(--font-portfolio,sans-serif);text-decoration:none}.ds-primary:hover {filter:brightness(.9)}.ds-primary:focus-visible {outline:2px solid var(--brand-on-background-strong,#8ce7f6);outline-offset:4px}.ds-primary:active {filter:brightness(.8)}"
+      "description": "Primary homepage action, shown in the default dark theme.",
+      "html": "<div class=\"ds-example\"><a class=\"ds-primary\" href=\"/resume\">Resume<svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M5.25 12L17.75 12M12.5 5.75L18.75 12L12.5 18.25\"/></svg></a></div>",
+      "css": ":host{display:block;box-sizing:border-box;width:100%;min-width:0;container-type:inline-size;font:400 16px/1.6 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);color:#fff;background:oklch(0.1448 0 0);text-align:left}.ds-example{display:flex;justify-content:center;padding:12px}.ds-primary{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;max-width:100%;min-height:48px;padding:12px 20px;gap:8px;border-radius:24px;font:600 16px/1.4 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);text-decoration:none;background:#fff;color:#000}.ds-primary:hover{background:oklch(0.9461 0 0)}.ds-primary:focus-visible{outline:2px solid #fff;outline-offset:4px}.ds-primary:active{background:oklch(0.9067 0 0)}"
     },
     {
-      "name": "Secondary Action",
+      "name": "Contact",
       "kind": "button",
-      "description": "Quiet outlined action alongside the primary.",
-      "html": "<a class=\"ds-secondary\" href=\"/contact\">Contact</a>",
-      "css": ".ds-secondary {display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid var(--neutral-border-medium,#303030);background:var(--page-background,#0b0b0b);color:var(--neutral-on-background-strong,#fff);border-radius:28px;font:600 16px/1.4 var(--font-portfolio,sans-serif);text-decoration:none}.ds-secondary:hover {background:var(--neutral-background-medium,#242424)}.ds-secondary:focus-visible {outline:2px solid var(--brand-on-background-strong,#8ce7f6);outline-offset:4px}.ds-secondary:active {background:var(--neutral-background-strong,#303030)}"
+      "refersTo": "secondary-action",
+      "description": "Secondary action beside Resume.",
+      "html": "<div class=\"ds-example\"><a class=\"ds-secondary\" href=\"/contact\">Contact</a></div>",
+      "css": ":host{display:block;box-sizing:border-box;width:100%;min-width:0;container-type:inline-size;font:400 16px/1.6 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);color:#fff;background:oklch(0.1448 0 0);text-align:left}.ds-example{display:flex;justify-content:center;padding:12px}.ds-secondary{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;max-width:100%;min-height:48px;padding:12px 20px;gap:8px;border-radius:24px;font:600 16px/1.4 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);text-decoration:none;border:1px solid oklch(0.6698 0 0 / 0.15);color:#fff}.ds-secondary:hover{background:oklch(0.6698 0 0 / 0.15)}.ds-secondary:focus-visible{outline:2px solid #fff;outline-offset:4px}.ds-secondary:active{background:oklch(0.6698 0 0 / 0.3)}"
     },
     {
-      "name": "Navigation",
+      "name": "Social profile",
+      "kind": "button",
+      "refersTo": "social-action",
+      "description": "Tertiary homepage link. The 24px glyph sits inside a 48px target.",
+      "html": "<div class=\"ds-example\"><a class=\"ds-social\" href=\"https://www.linkedin.com/in/stevenbarash\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"LinkedIn (opens in a new tab)\"><svg aria-hidden=\"true\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z\"/></svg></a></div>",
+      "css": ":host{display:block;box-sizing:border-box;width:100%;min-width:0;container-type:inline-size;font:400 16px/1.6 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);color:#fff;background:oklch(0.1448 0 0);text-align:left}.ds-example{display:flex;justify-content:center;padding:12px}.ds-social{display:grid;place-items:center;box-sizing:border-box;width:48px;height:48px;border:1px solid transparent;border-radius:24px;color:inherit}.ds-social:hover{border-color:oklch(0.3677 0 0)}.ds-social:focus-visible{outline:2px solid #fff;outline-offset:4px}.ds-social:active{background:oklch(0.6698 0 0 / 0.3)}"
+    },
+    {
+      "name": "Navigation and theme",
       "kind": "nav",
       "refersTo": "navigation",
-      "description": "Desktop floating pill; at 767px and below, an opaque bottom dock with visible destination labels and 44px targets.",
-      "html": "<nav class=\"ds-nav\" aria-label=\"Primary navigation\"><a href=\"/resume\" aria-current=\"page\">Experience</a><a href=\"/photos\">Photography</a><a href=\"/contact\">Contact</a></nav>",
-      "css": ".ds-nav {display:flex;gap:4px;padding:4px;border:1px solid #161616;border-radius:28px;background:#0b0b0b;box-shadow:0 8px 32px -12px rgba(128,128,128,.3);font:400 14px/1.4 var(--font-portfolio, sans-serif)}.ds-nav a {display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:24px;color:#fff;text-decoration:none}.ds-nav a[aria-current],.ds-nav a:hover {background:#303030}.ds-nav a:focus-visible {outline:2px solid #8ce7f6;outline-offset:4px}.ds-nav a:active {background:#404040}@media(max-width:767px){.ds-nav{border-radius:0;box-shadow:none;padding-bottom:max(4px,env(safe-area-inset-bottom));justify-content:space-around}.ds-nav a{border-radius:12px;font-size:12px}.ds-nav a[aria-current]{font-weight:600}}"
+      "description": "Home, Resume, Projects, Photos and Contact. In the dock, label Home and move the theme switch above the links. Start has a separate target.",
+      "html": "<div class=\"ds-shell\"><div class=\"ds-bar\"><nav aria-label=\"Primary navigation\"><a href=\"/\" aria-current=\"page\" aria-label=\"Home\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M3.25 10.75L12 3.75L20.75 10.75M5.75 9L5.75 19.05A1.2 1.2 0 0 0 6.95 20.25L17.05 20.25A1.2 1.2 0 0 0 18.25 19.05L18.25 9M10 20.25L10 15.72A0.72 0.72 0 0 1 10.72 15L13.28 15A0.72 0.72 0 0 1 14 15.72L14 20.25\"/></svg><span class=\"ds-home\">Home</span></a><a href=\"/resume\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M8.25 7.75a3.75 3.75 0 1 0 7.5 0a3.75 3.75 0 1 0 -7.5 0ZM4.75 20.25c0-3.6 3.25-5.75 7.25-5.75s7.25 2.15 7.25 5.75Z\"/></svg><span>Resume</span></a><a href=\"/projects\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M5.4 3.75L8.6 3.75A1.65 1.65 0 0 1 10.25 5.4L10.25 8.6A1.65 1.65 0 0 1 8.6 10.25L5.4 10.25A1.65 1.65 0 0 1 3.75 8.6L3.75 5.4A1.65 1.65 0 0 1 5.4 3.75ZM15.4 3.75L18.6 3.75A1.65 1.65 0 0 1 20.25 5.4L20.25 8.6A1.65 1.65 0 0 1 18.6 10.25L15.4 10.25A1.65 1.65 0 0 1 13.75 8.6L13.75 5.4A1.65 1.65 0 0 1 15.4 3.75ZM5.4 13.75L8.6 13.75A1.65 1.65 0 0 1 10.25 15.4L10.25 18.6A1.65 1.65 0 0 1 8.6 20.25L5.4 20.25A1.65 1.65 0 0 1 3.75 18.6L3.75 15.4A1.65 1.65 0 0 1 5.4 13.75ZM15.4 13.75L18.6 13.75A1.65 1.65 0 0 1 20.25 15.4L20.25 18.6A1.65 1.65 0 0 1 18.6 20.25L15.4 20.25A1.65 1.65 0 0 1 13.75 18.6L13.75 15.4A1.65 1.65 0 0 1 15.4 13.75Z\"/></svg><span>Projects</span></a><a href=\"/photos\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M6 4.25L18 4.25A2.75 2.75 0 0 1 20.75 7L20.75 17A2.75 2.75 0 0 1 18 19.75L6 19.75A2.75 2.75 0 0 1 3.25 17L3.25 7A2.75 2.75 0 0 1 6 4.25ZM4.25 16.04L8.49 11.99A0.72 0.72 0 0 1 9.5 12L12.99 15.49A0.72 0.72 0 0 0 14.01 15.49L15.5 14A0.72 0.72 0 0 1 16.51 13.98L19.75 17.06M14 9a1.75 1.75 0 1 0 3.5 0a1.75 1.75 0 1 0 -3.5 0Z\"/></svg><span>Photos</span></a><a href=\"/contact\"><svg aria-hidden=\"true\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M6 5.5L18 5.5A2.75 2.75 0 0 1 20.75 8.25L20.75 15.75A2.75 2.75 0 0 1 18 18.5L6 18.5A2.75 2.75 0 0 1 3.25 15.75L3.25 8.25A2.75 2.75 0 0 1 6 5.5ZM4 8.72L11.49 13.43A0.96 0.96 0 0 0 12.51 13.43L20 8.72\"/></svg><span>Contact</span></a></nav><label class=\"ds-theme\"><input type=\"checkbox\" role=\"switch\" aria-label=\"Light theme\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0\"/></svg><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M20.7 14.4A9 9 0 0 1 9.6 3.3 9 9 0 1 0 20.7 14.4Z\"/></svg></label></div></div>",
+      "css": ":host{display:block;box-sizing:border-box;width:100%;min-width:0;container-type:inline-size;font:400 16px/1.6 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);color:#fff;background:oklch(0.1448 0 0);text-align:left}.ds-shell{--page:oklch(0.1448 0 0);--ink:#fff;--muted:oklch(0.7636 0 0);--line:oklch(0.1957 0 0);--over:oklch(0.6698 0 0 / 0.15);--chosen:oklch(0.6698 0 0 / 0.3);--fill:oklch(0.1957 0 0);--down:oklch(0.3677 0 0);--focus:#fff;color:var(--ink);background:var(--page);padding:18px 0}.ds-shell:has(:checked){--page:oklch(0.9821 0 0);--ink:oklch(0.1448 0 0);--muted:oklch(0.3677 0 0);--line:oklch(0.9461 0 0);--over:oklch(0.464 0 0 / 0.15);--chosen:oklch(0.464 0 0 / 0.3);--fill:var(--line);--down:oklch(0.8638 0 0);--focus:oklch(0.1391 0.0196 259.66)}.ds-bar,nav,nav a,.ds-theme{display:flex;align-items:center;gap:4px}.ds-bar{width:fit-content;margin:auto;padding:4px;border-radius:24px;border:1px solid var(--line);box-shadow:0 8px 32px -12px var(--chosen)}nav a,.ds-theme{position:relative;justify-content:center;color:inherit;box-sizing:border-box;min-width:44px;min-height:44px;padding:4px 8px;gap:8px;border-radius:20px;font-size:14px;text-decoration:none;cursor:pointer}nav a[aria-current]{background:var(--chosen)}nav a:hover,.ds-theme:hover{background:var(--over)}nav a:focus-visible,.ds-theme:has(:focus-visible){outline:2px solid var(--focus);outline-offset:-2px}nav a:active,.ds-theme:active{background:var(--down)}.ds-theme input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.ds-theme input:checked+svg,.ds-theme input:not(:checked)~svg:last-child,.ds-home{display:none}@container (max-width:767px){.ds-shell{padding:0}.ds-bar{width:100%;flex-direction:column-reverse;align-items:end;border:0;border-radius:0;box-shadow:none;padding:0}nav{width:100%;gap:0;flex-wrap:wrap;border-top:1px solid var(--over);padding:4px 0}nav a{flex:1;flex-direction:column;gap:2px;padding:2px;border-radius:12px;font:400 12px/14px var(--font-portfolio, \"IBM Plex Sans\", sans-serif);color:var(--muted)}nav a[aria-current]{background:var(--fill);color:var(--ink);font-weight:600}nav a:active{background:var(--down);color:var(--ink)}.ds-home{display:block}}"
     },
     {
-      "name": "Email Close",
+      "name": "Email close",
       "kind": "card",
-      "description": "Rounded, direct mailto close with factual contact information.",
-      "html": "<section class=\"ds-close\"><h2>Contact</h2><a href=\"mailto:steven@barash.me\">steven@barash.me</a></section>",
-      "css": ".ds-close {padding:40px;border:1px solid var(--neutral-border-weak,#161616);border-radius:16px;background:var(--surface-background,#101010);color:var(--neutral-on-background-strong,#fff);text-align:center;font:400 16px/1.6 var(--font-portfolio,sans-serif)}.ds-close h2 {margin:0 0 20px;font-size:36px}.ds-close a {display:inline-flex;min-height:48px;align-items:center;color:var(--brand-on-background-strong,#8ce7f6);font-size:28px}.ds-close a:hover {color:var(--neutral-on-background-strong,#fff)}.ds-close a:focus-visible {outline:2px solid var(--brand-on-background-strong,#8ce7f6);outline-offset:4px}"
+      "refersTo": "email-close",
+      "description": "The homepage closes with a direct email link and a secondary route to Contact.",
+      "html": "<section class=\"ds-close\"><h2>Contact</h2><a class=\"ds-email\" href=\"mailto:steven@barash.me\">steven@barash.me</a><a class=\"ds-secondary\" href=\"/contact\">More ways to reach me</a></section>",
+      "css": ":host{display:block;box-sizing:border-box;width:100%;min-width:0;container-type:inline-size;font:400 16px/1.6 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);color:#fff;background:oklch(0.1448 0 0);text-align:left}.ds-close{display:flex;flex-direction:column;align-items:center;gap:20px;padding:40px;border:1px solid oklch(0.1957 0 0);border-radius:16px;background:#0000004d;text-align:center}.ds-close h2{margin:0;font:600 40px/1.2 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);letter-spacing:-.02em}.ds-email{max-width:100%;display:flex;align-items:center;min-height:48px;overflow-wrap:anywhere;font-size:clamp(22px,3.5cqi,34px);letter-spacing:-.025em;color:oklch(0.8962 0.1030 203.93);text-decoration:none}.ds-email:hover{color:#fff;text-decoration:underline}.ds-email:focus-visible{outline:2px solid #fff;outline-offset:4px}.ds-email:active{color:oklch(0.7636 0 0)}.ds-secondary{display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;max-width:100%;min-height:48px;padding:12px 20px;gap:8px;border-radius:24px;font:600 16px/1.4 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);text-decoration:none;border:1px solid oklch(0.6698 0 0 / 0.15);color:#fff}.ds-secondary:hover{background:oklch(0.6698 0 0 / 0.15)}.ds-secondary:focus-visible{outline:2px solid #fff;outline-offset:4px}.ds-secondary:active{background:oklch(0.6698 0 0 / 0.3)}@container (max-width:767px){.ds-close{padding:32px 20px}.ds-close h2{font-size:32px}}"
     },
     {
-      "name": "Contact Service",
+      "name": "Contact service",
       "kind": "custom",
-      "description": "Descriptive bordered social link, paired in columns on desktop and stacked on phones.",
-      "html": "<a class=\"ds-contact\" href=\"https://www.linkedin.com/in/stevenbarash\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"LinkedIn (opens in a new tab)\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z\"/></svg><span><strong>LinkedIn</strong><small>Work history and updates</small></span></a>",
-      "css": ".ds-contact {display:flex;align-items:center;gap:14px;min-height:64px;padding:12px 16px;border:1px solid var(--neutral-alpha-medium,#303030);border-radius:16px;color:var(--neutral-on-background-strong,#fff);background:var(--page-background,#0b0b0b);text-decoration:none;font:400 16px/1.3 var(--font-portfolio,sans-serif)}.ds-contact svg {flex-shrink:0}.ds-contact span {display:grid;gap:2px;min-width:0}.ds-contact strong {font-size:16px}.ds-contact small {color:var(--neutral-on-background-weak,#b2b2b2);font-size:13px;line-height:1.4}.ds-contact:hover {background:var(--neutral-alpha-weak,#242424);color:var(--brand-on-background-strong,#8ce7f6)}.ds-contact:active {background:var(--neutral-alpha-medium,#303030)}.ds-contact:focus-visible {outline:2px solid var(--brand-on-background-strong,#8ce7f6);outline-offset:4px}"
+      "refersTo": "contact-service",
+      "description": "Light theme. Name, description and brand mark share one link and an announced new-tab action.",
+      "html": "<div class=\"ds-contact\"><a href=\"https://www.linkedin.com/in/stevenbarash\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"LinkedIn, Work history and updates (opens in a new tab)\"><svg aria-hidden=\"true\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><path d=\"M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z\"/></svg><span><strong>LinkedIn</strong><small>Work history and updates</small></span></a></div>",
+      "css": ":host{display:block;box-sizing:border-box;width:100%;min-width:0;container-type:inline-size;font:400 16px/1.6 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);color:#fff;background:oklch(0.1448 0 0);text-align:left}.ds-contact{padding:8px;background:oklch(0.9821 0 0)}.ds-contact a{display:flex;align-items:center;min-height:64px;box-sizing:border-box;gap:14px;padding:12px 16px;border-radius:16px;border:1px solid oklch(.464 0 0 / .3);color:oklch(0.1448 0 0);text-decoration:none}.ds-contact svg{flex:none}.ds-contact span{display:grid;gap:2px}.ds-contact strong{font:600 16px/1.3 var(--font-portfolio, \"IBM Plex Sans\", sans-serif)}.ds-contact small{color:oklch(0.3677 0 0);font:400 13px/1.4 var(--font-portfolio, \"IBM Plex Sans\", sans-serif)}.ds-contact a:hover{background:oklch(.464 0 0 / .15);color:oklch(0.1391 0.0196 259.66)}.ds-contact a:focus-visible{outline:2px solid oklch(0.1391 0.0196 259.66);outline-offset:4px}.ds-contact a:active{background:oklch(.464 0 0 / .3)}@media (prefers-reduced-motion:no-preference){.ds-contact a{transition:background-color 160ms ease,color 160ms ease}}"
+    },
+    {
+      "name": "Localizr stage inspector",
+      "kind": "custom",
+      "refersTo": "project-diagram",
+      "description": "The index uses static previews. In this detail sample choose a stage with the arrow keys or a pointer to read its explanation.",
+      "html": "<figure class=\"ds-figure\"><figcaption>From translation request to local history</figcaption><div class=\"ds-panel\"><div class=\"ds-canvas\"><div class=\"ds-nodes\" role=\"radiogroup\" aria-label=\"Translation stages\"><svg class=\"ds-edges\" viewBox=\"0 0 300 200\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><defs><marker id=\"ds-next\" orient=\"auto\" markerWidth=\"7\" markerHeight=\"7\" refX=\"6\" refY=\"3.5\"><path fill=\"currentColor\" d=\"M0 0L7 3.5L0 7Z\"/></marker></defs><g stroke=\"currentColor\" stroke-dasharray=\"3 3\" fill=\"none\" marker-end=\"url(#ds-next)\"><path d=\"M129 37H170\"/><path d=\"M235 74V125\"/><path d=\"M171 163H130\"/><path d=\"M209 74L92 125\"/></g></svg><span class=\"ds-cache\">Cache hit</span><label class=\"ds-stage\"><input type=\"radio\" name=\"ds-stage\" value=\"1\" checked>Choose a dialect<small>Browser</small></label><label class=\"ds-stage\"><input type=\"radio\" name=\"ds-stage\" value=\"2\">Check request<small>Localizr API</small></label><label class=\"ds-stage\"><input type=\"radio\" name=\"ds-stage\" value=\"3\">Translate<small>Model provider</small></label><label class=\"ds-stage\"><input type=\"radio\" name=\"ds-stage\" value=\"4\">Save to history<small>Browser</small></label></div></div><div class=\"ds-description\" aria-live=\"polite\" aria-atomic=\"true\"><div><strong>Choose a dialect</strong><p>Sign in with Descope, choose a model provider, then enter the text and select a language, country, dialect, and tone.</p></div><div><strong>Check request</strong><p>The API verifies the session and checks the selected dialect against the language catalog. If it finds a cached translation, it returns that result without calling the model.</p></div><div><strong>Translate</strong><p>Localizr builds a regional prompt and streams the provider’s reply back through the API. If the translation contains non-Latin letters, a second request adds a phonetic reading.</p></div><div><strong>Save to history</strong><p>The browser keeps up to ten completed translations, replacing repeat entries. If local storage is unavailable, the list stays in memory.</p></div></div></div></figure>",
+      "css": ":host{display:block;box-sizing:border-box;width:100%;min-width:0;container-type:inline-size;font:400 16px/1.6 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);color:#fff;background:oklch(0.1448 0 0);text-align:left}.ds-figure{margin:0;padding:8px}figcaption{font:600 20px/1.25 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);margin-bottom:12px}.ds-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.7fr);overflow:hidden;border:1px solid oklch(0.6698 0 0 / 0.3);border-radius:16px}.ds-canvas{display:grid;place-items:center;padding:12px 6px;background:radial-gradient(oklch(0.6698 0 0 / 0.3) 1px,transparent 1px) center/16px 16px}.ds-nodes{display:grid;position:relative;grid-template-columns:43% 43%;grid-template-rows:37% 37%;justify-content:space-between;align-content:space-between;width:100%;max-width:450px;height:clamp(208px,40cqi,296px)}.ds-edges{position:absolute;inset:0;width:100%;height:100%;color:oklch(0.8962 0.1030 203.93);pointer-events:none}.ds-cache{position:absolute;top:50%;left:36%;transform:translate(-50%,-50%);padding:0 2px;font-size:12px;background:oklch(0.1448 0 0)}.ds-stage{display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;box-sizing:border-box;padding:4px;cursor:pointer;text-align:center;border:1px solid oklch(0.6698 0 0 / 0.3);border-radius:8px;background:oklch(0.1448 0 0);font:600 clamp(13px,3cqi,16px)/1.2 var(--font-portfolio, \"IBM Plex Sans\", sans-serif)}.ds-stage:nth-of-type(3){grid-area:2/2}.ds-stage:nth-of-type(4){grid-area:2/1}.ds-stage small{font-weight:500;font-size:12px;color:oklch(0.7636 0 0);margin-top:3px}.ds-stage input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}.ds-stage:has(:checked){background:color-mix(in srgb,oklch(0.8962 0.1030 203.93) 12%,oklch(0.1448 0 0));border:2px solid #fff}.ds-stage:hover{border:2px solid oklch(0.8962 0.1030 203.93)}.ds-stage:has(:focus-visible){outline:3px dashed white;outline-offset:1px}.ds-stage:active{background:oklch(0.1957 0 0)}.ds-description{display:grid;align-content:center;padding:clamp(18px,3cqi,32px);border-left:1px solid oklch(0.6698 0 0 / 0.3)}.ds-description strong{font:600 19px/1.25 var(--font-portfolio, \"IBM Plex Sans\", sans-serif)}.ds-description p{margin:10px 0 0;color:oklch(0.7636 0 0);line-height:1.55}.ds-description>div{display:none}.ds-panel:has(input[value=\"1\"]:checked) .ds-description>div:nth-child(1),.ds-panel:has(input[value=\"2\"]:checked) .ds-description>div:nth-child(2),.ds-panel:has(input[value=\"3\"]:checked) .ds-description>div:nth-child(3),.ds-panel:has(input[value=\"4\"]:checked) .ds-description>div:nth-child(4){display:block}@container (max-width:639px){.ds-panel{grid-template-columns:100%}.ds-description{border-left:0;border-top:1px solid oklch(0.6698 0 0 / 0.3)}}"
+    },
+    {
+      "name": "Gallery photograph",
+      "kind": "custom",
+      "refersTo": "photography",
+      "description": "This sample links to the real fullscreen viewer. In the gallery a thumbnail button opens the same deep link and receives focus again on close.",
+      "html": "<figure class=\"ds-photo\"><a class=\"ds-thumb\" href=\"/photos?photo=amsterdam\" aria-label=\"Enlarge Side by side in Amsterdam\"><span role=\"img\" aria-label=\"Two cyclists ride side by side along a sunlit bike path, their long shadows stretching behind them.\"></span></a><figcaption>Side by side in Amsterdam<small>Amsterdam, Netherlands</small><small>Fujifilm X100VI · 23mm · f/11</small></figcaption></figure>",
+      "css": ":host{display:block;box-sizing:border-box;width:100%;min-width:0;container-type:inline-size;font:400 16px/1.6 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);color:#fff;background:oklch(0.1448 0 0);text-align:left}.ds-photo{max-width:252px;margin:auto;padding:10px}.ds-thumb{display:block;border-radius:16px;overflow:hidden;cursor:zoom-in}.ds-thumb span{display:block;aspect-ratio:3/2;background:url(data:image/webp;base64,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) center/contain no-repeat}.ds-thumb:hover{outline:1px solid oklch(0.6698 0 0 / 0.3)}.ds-thumb:focus-visible{outline:2px solid oklch(0.8962 0.1030 203.93);outline-offset:4px}.ds-thumb:active{opacity:.85}figcaption{margin-top:14px;padding-inline:2px}small{display:block;margin-top:6px;font:400 13px/1.5 var(--font-portfolio, \"IBM Plex Sans\", sans-serif);color:oklch(.9067 0 0)}"
+    },
+    {
+      "name": "Start shortcut",
+      "kind": "custom",
+      "refersTo": "start-face",
+      "description": "The public shortcut links to /desktop. Keep the small face inside a separate 44px target.",
+      "html": "<div class=\"ds-taskbar\"><a class=\"ds-start\" href=\"/desktop\" aria-label=\"Start the Windows 95 experience\"><span><svg aria-hidden=\"true\" width=\"16\" height=\"14\" viewBox=\"0 0 16 14\" shape-rendering=\"crispEdges\"><path fill=\"#000000\" d=\"M9 0h4v1H9zM7 1h8v1H7zM0 2h1v1H0zM6 2h3v1H6zM10 2h2v1H10zM13 2h3v1H13zM0 3h1v1H0zM2 3h1v1H2zM4 3h4v1H4zM10 3h2v1H10zM14 3h2v1H14zM2 4h6v1H2zM10 4h2v1H10zM14 4h2v1H14zM6 5h2v1H6zM9 5h4v1H9zM14 5h2v1H14zM6 6h10v1H6zM6 7h3v1H6zM10 7h2v1H10zM13 7h3v1H13zM6 8h2v1H6zM10 8h2v1H10zM14 8h2v1H14zM6 9h2v1H6zM10 9h2v1H10zM14 9h2v1H14zM6 10h2v1H6zM9 10h4v1H9zM14 10h2v1H14zM0 11h1v1H0zM6 11h10v1H6zM0 12h1v1H0zM2 12h1v1H2zM4 12h5v1H4zM13 12h3v1H13zM2 13h5v1H2zM15 13h1v1H15z\"/><path fill=\"#fe0000\" d=\"M9 2h1v1H9zM9 3h1v1H9zM8 4h2v1H8zM0 6h1v1H0zM2 6h1v1H2zM4 6h2v1H4zM3 7h1v1H3zM5 7h1v1H5z\"/><path fill=\"#00ff01\" d=\"M12 2h1v1H12zM13 3h1v1H13zM12 4h2v1H12zM13 5h1v1H13z\"/><path fill=\"#fd0000\" d=\"M8 3h1v1H8zM0 5h1v1H0zM8 5h1v1H8zM2 7h1v1H2zM4 7h1v1H4z\"/><path fill=\"#00ff00\" d=\"M12 3h1v1H12z\"/><path fill=\"#073863\" d=\"M9 7h1v1H9zM0 8h1v1H0zM8 8h2v1H8zM5 9h1v1H5zM9 9h1v1H9zM2 10h4v1H2zM8 10h1v1H8z\"/><path fill=\"#ffff00\" d=\"M12 7h1v1H12zM12 8h2v1H12zM12 9h2v1H12zM13 10h1v1H13z\"/><path fill=\"#063762\" d=\"M0 9h1v1H0zM2 9h1v1H2zM4 9h1v1H4zM8 9h1v1H8z\"/></svg>Start</span></a></div>",
+      "css": ".ds-taskbar{display:flex;background:oklch(0.1448 0 0);padding:2px}.ds-start{display:inline-flex;align-items:end;box-sizing:border-box;min-width:44px;min-height:44px;padding-bottom:2.5px;text-decoration:none;color:#000;font:700 11px/1.5 Tahoma,\"Segoe UI\",\"MS Sans Serif\",\"Microsoft Sans Serif\",Arial,sans-serif}.ds-start span{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:23px;box-sizing:border-box;padding:1px 6px;background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf}.ds-start:hover{cursor:pointer}.ds-start:focus-visible{outline:none}.ds-start:focus-visible span{outline:1px dotted #000;outline-offset:-4px}.ds-start:active span{box-shadow:inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;padding:2px 5px 0 7px}"
     }
   ],
   "narrative": {
     "northStar": "Magic Portfolio",
-    "overview": "The public site adapts Once UI's Magic Portfolio, selected by Steven to replace the flat Quiet Studio direction. A centered personal introduction, floating navigation, rounded controls, soft cyan atmosphere, and theme-aware surfaces make the site feel like a professional home rather than an application dashboard. Existing factual content and real photography remain the subject.",
+    "overview": "Steven’s portrait and introduction lead the public site. A soft cyan wash draws attention to the greeting. Below it, plain reading sections give his experience, independent projects and photography room to speak for themselves.\n\nStart opens a working Windows 95 desktop. It shares the portfolio’s content, but uses its own type, palette, windows and navigation.",
     "keyCharacteristics": [
-      "Self-hosted IBM Plex Sans and a clear display-to-body hierarchy.",
-      "Dark by default, with a persistent light-theme control.",
-      "Cyan for links, focus, and atmosphere.",
-      "Rounded photographs and selective surfaces, balanced with bare reading sections.",
-      "A desktop navigation pill that becomes a persistent mobile bottom dock.",
-      "A completely separate Windows 95 experience at `/desktop`."
+      "A centered introduction followed by left-aligned reading sections.",
+      "Dark by default, with a saved light theme.",
+      "A floating navigation bar on wide screens and a labeled bottom dock on phones.",
+      "Real photographs at their original proportions and diagrams built around each project."
     ],
     "rules": [
       {
         "name": "The Two-World Rule",
-        "body": "Public styling and theme state stay inside the portfolio boundary. Never apply Once UI's element resets or theme attributes to the Windows 95 desktop.",
+        "body": "Scope Once UI styles and theme attributes to the portfolio. Only the open photo viewer may temporarily mirror its theme on the body. Restore the previous attributes on close.",
         "section": "colors"
       }
     ],
     "dos": [
-      "Do use Once UI primitives and semantic theme variables for public components.",
-      "Do preserve factual content, deep links, metadata, and the full photography library.",
-      "Do maintain readable contrast in both themes, including tinted surfaces.",
-      "Do keep the photography library on `/photos`; the small shared profile photograph is the homepage's only photographic asset.",
-      "Do keep LinkedIn, GitHub, and X profile links prominent in the homepage hero, with accessible icon-only controls.",
-      "Do keep the Windows 95 desktop functional and stylistically isolated."
+      "Do keep navigation and Start targets at least 44px and focus visible in both themes.",
+      "Do keep the full library on /photos and the portrait as the only homepage photograph.",
+      "Do preserve public writeup links, photo deep links, metadata and accessible names.",
+      "Do keep shared content consistent between the portfolio and Windows 95."
     ],
     "donts": [
-      "Don't restore the obsolete flat-only Quiet Studio restrictions.",
-      "Don't turn the site into a dashboard or add template demo content, a blog, or a newsletter without a content requirement.",
-      "Don't promote repository projects on the homepage or resume, or add GitHub links to the resume.",
-      "Don't invent professional claims, testimonials, customers, or outcomes.",
-      "Don't set shared root theme attributes or import unscoped Once UI element resets."
+      "Don't add project showcases or GitHub links to the résumé, or expose private repository links on the homepage.",
+      "Don't invent customers, claims, testimonials or outcomes.",
+      "Don't restore Quiet Studio restrictions or add dashboard cards, template filler, a blog or a newsletter without a content need.",
+      "Don't apply global Once UI resets or set a shared root theme."
     ]
   }
 }

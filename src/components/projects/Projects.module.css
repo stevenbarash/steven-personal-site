@@ -13,6 +13,7 @@
   display: grid;
   gap: 16px;
   margin-bottom: 48px;
+  text-wrap: balance;
 }
 
 .lede {
@@ -48,23 +49,21 @@
 }
 
 .titleLink {
-  display: inline-flex;
-  align-items: center;
+  max-width: 100%;
   min-height: 44px;
   color: var(--neutral-on-background-strong);
-  text-decoration: none;
-  text-underline-offset: 6px;
+  text-wrap: balance;
+  text-underline-offset: 5px;
 }
 
-.titleLink:hover {
+.titleLink svg {
+  flex-shrink: 0;
+  color: var(--brand-on-background-medium);
+}
+
+.titleLink:is(:hover, :focus-visible, :active) > span:first-child {
   color: var(--brand-on-background-strong);
   text-decoration: underline;
-}
-
-.titleLink:focus-visible {
-  outline: 2px solid var(--brand-on-background-strong);
-  outline-offset: 6px;
-  border-radius: 4px;
 }
 
 .facts {
@@ -189,8 +188,26 @@
   }
 
   .projectList {
-    gap: 48px;
+    gap: 40px;
   }
+
+  .projectPreview { gap: 16px; }
+  .previewContent { gap: 12px; }
+
+  .previewContent .facts {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 16px;
+    margin: 0;
+  }
+
+  .previewContent .facts div {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+
+  .previewContent .facts dd { margin: 0; }
 
   .facts {
     flex-direction: column;

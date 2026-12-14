@@ -8,9 +8,9 @@ test('home has semantic navigation and working internal destinations', async ({ 
   const nav = page.getByRole('navigation', { name: 'Primary navigation' });
   for (const [label, href] of [
     ['Home', '/'],
-    ['Experience', '/resume'],
+    ['Resume', '/resume'],
     ['Projects', '/projects'],
-    ['Photography', '/photos'],
+    ['Photos', '/photos'],
     ['Contact', '/contact'],
   ]) {
     await expect(nav.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', href);
@@ -18,7 +18,7 @@ test('home has semantic navigation and working internal destinations', async ({ 
   }
 
   await expect(page.locator('[data-home-hero]').getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute('href', '/contact');
-  await expect(page.locator('[data-home-hero]').getByRole('link', { name: 'Experience', exact: true })).toHaveAttribute('href', '/resume');
+  await expect(page.locator('[data-home-hero]').getByRole('link', { name: 'Resume', exact: true })).toHaveAttribute('href', '/resume');
 
 });
 
@@ -28,8 +28,8 @@ test('primary navigation identifies only the current public section', async ({ p
     ['/projects', 'Projects'],
     ['/projects/localizr', 'Projects'],
     ['/projects/pult', 'Projects'],
-    ['/resume', 'Experience'],
-    ['/photos', 'Photography'],
+    ['/resume', 'Resume'],
+    ['/photos', 'Photos'],
     ['/contact', 'Contact'],
   ] as const;
 
@@ -135,7 +135,7 @@ test('home fits a 390px viewport with reachable 44px actions and navigation', as
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 
   for (const locator of [
-    page.locator('[data-home-hero]').getByRole('link', { name: 'Experience', exact: true }),
+    page.locator('[data-home-hero]').getByRole('link', { name: 'Resume', exact: true }),
     page.locator('[data-home-hero]').getByRole('link', { name: 'Contact', exact: true }),
     page.getByRole('navigation', { name: 'Social profiles' }).getByRole('link', { name: /^X\b/ }),
     page.getByRole('navigation', { name: 'Social profiles' }).getByRole('link', { name: /^GitHub\b/ }),
@@ -251,7 +251,7 @@ test('theme changes persist across navigation and reload without changing the de
   await page.getByRole('button', { name: 'Switch to light theme' }).click();
   await expect(page.getByRole('button', { name: 'Switch to dark theme' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).not.toHaveCSS('color', darkHeadingColor);
-  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Experience', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name: 'Resume', exact: true }).click();
   await expect(page).toHaveURL('/resume');
   await expect(page.getByRole('button', { name: 'Switch to dark theme' })).toBeVisible();
   await page.reload();

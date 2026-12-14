@@ -27,9 +27,9 @@ export const profileContent: ProfileContent = {
   company: 'Descope',
   scope: 'Enterprise CIAM presales across the U.S. East Coast and Europe',
   location: 'Brooklyn, New York',
-  background: 'For 6+ years, I’ve worked with startups, global enterprises, and government agencies to figure out how identity should work in their products. I help teams work through authentication and authorization decisions, then build prototypes so we can test the approach together.',
-  protocols: 'My background is in customer identity (CIAM), and I also work on identity for AI agents. I know my way around web and mobile apps, backend systems, and SDK development. I enjoy working through product questions too, especially how the technical decisions affect the people using what we build.',
-  interests: 'I’m drawn to developer tools that make hard problems easier to work through. Lately, that means identity for AI agents, agents that automate go-to-market work, and demos that help customers understand how something would work in their own environment.',
+  background: 'I’ve spent 6+ years helping startups, global enterprises, and government agencies design customer identity and access management (CIAM) systems.',
+  protocols: 'Before a team commits to an architecture, I build a prototype with them. We test how the pieces fit together across web and mobile apps, backend services, and SDKs.',
+  interests: 'My favorite demos answer a customer’s question: “Would this work in our environment?” I like building developer tools that let them try it for themselves. Lately, I’ve also been exploring how AI agents can automate parts of presales.',
   personal: 'Outside of work, I’m usually cycling somewhere unnecessarily far away, learning a language (the human spoken kind), or exploring a new place.',
   languages: 'I speak Russian professionally (I’ve delivered demos entirely in Russian), plus some Ukrainian and Spanish, and a little Korean.',
   portraitUrl: '/images/profile-photo.png',
@@ -37,6 +37,6 @@ export const profileContent: ProfileContent = {
 };
 
 export const homeIntro = {
-  introduction: `I’m a ${profileContent.role} at ${profileContent.company}, helping teams solve authentication and authorization for their users and AI agents, from early technical conversations to working prototypes.`,
-  context: `${profileContent.scope} · Previously ID.me and Okta · ${profileContent.location}`,
+  introduction: `I’m a ${profileContent.role} at ${profileContent.company}. I work with teams across the U.S. East Coast and Europe on sign-in and access for people and AI agents.`,
+  context: `Previously at ID.me and Okta. Based in ${profileContent.location}.`,
 };

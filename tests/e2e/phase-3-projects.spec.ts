@@ -45,7 +45,7 @@ test('project index exposes published case-study destinations and registered pre
     const row = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name: project.name, exact: true }) });
     const titleLink = row.getByRole('link', { name: project.name, exact: true });
     await expect(titleLink).toHaveAttribute('href', `/projects/${project.slug}`);
-    await expect(row.getByRole('link', { name: 'Read the design notes' })).toHaveAttribute('href', `/projects/${project.slug}`);
+    await expect(row.locator(`a[href="/projects/${project.slug}"]`)).toHaveCount(1);
   }
 
   for (const [slug, caption] of previewExpectations) {
@@ -64,7 +64,10 @@ test('mobile project title and breadcrumb links meet the 44px floor', async ({ p
     expect(box).not.toBeNull();
     expect(box!.height).toBeGreaterThanOrEqual(44);
   }
-  await page.goto('/projects/pult');
+  const first = page.getByRole('link', { name: 'Localizr', exact: true });
+  await expect(first).toBeInViewport({ ratio: 1 });
+  await first.click();
+  await expect(page).toHaveURL('/projects/localizr');
   const breadcrumb = page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Projects' });
   const box = await breadcrumb.boundingBox();
   expect(box).not.toBeNull();

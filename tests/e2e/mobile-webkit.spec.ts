@@ -91,7 +91,7 @@ test('small phones keep primary actions tappable and navigation clear of Start',
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
 
-  for (const name of ['Experience', 'Contact']) {
+  for (const name of ['Resume', 'Contact']) {
     const action = page.getByLabel('Primary actions').getByRole('link', { name, exact: true });
     await action.evaluate((element) => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect.poll(() => action.evaluate((element) => {
@@ -108,8 +108,8 @@ test('small phones keep primary actions tappable and navigation clear of Start',
   const start = page.getByRole('link', { name: 'Start the Windows 95 experience', exact: true });
   const startBox = await start.boundingBox();
   expect(startBox).not.toBeNull();
-  for (const path of ['/resume', '/photos', '/contact', '/']) {
-    const link = page.getByRole('navigation', { name: 'Primary navigation' }).locator(`a[href="${path}"]`);
+  for (const [path, name] of [['/resume', 'Resume'], ['/projects', 'Projects'], ['/photos', 'Photos'], ['/contact', 'Contact'], ['/', 'Home']]) {
+    const link = page.getByRole('navigation', { name: 'Primary navigation' }).getByRole('link', { name, exact: true });
     const box = await link.boundingBox();
     expect(box).not.toBeNull();
     expect(box!.width).toBeGreaterThanOrEqual(44);

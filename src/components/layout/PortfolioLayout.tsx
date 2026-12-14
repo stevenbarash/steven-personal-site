@@ -11,10 +11,10 @@ interface PortfolioLayoutProps {
 
 // Navigation and shell adapted from Once UI's Magic Portfolio (CC BY-NC 4.0).
 const navigation = [
-  { href: '/resume', label: 'Experience', mobileLabel: 'Resume', icon: 'person' },
-  { href: '/projects', label: 'Projects', mobileLabel: 'Projects', icon: 'grid' },
-  { href: '/photos', label: 'Photography', mobileLabel: 'Photos', icon: 'image' },
-  { href: '/contact', label: 'Contact', mobileLabel: 'Contact', icon: 'mail' },
+  { href: '/resume', label: 'Resume', icon: 'person' },
+  { href: '/projects', label: 'Projects', icon: 'grid' },
+  { href: '/photos', label: 'Photos', icon: 'image' },
+  { href: '/contact', label: 'Contact', icon: 'mail' },
 ] as const;
 
 export function PortfolioLayout({ children, activeHref }: PortfolioLayoutProps) {
@@ -34,7 +34,7 @@ export function PortfolioLayout({ children, activeHref }: PortfolioLayoutProps) 
         <div className="portfolio-mobile-theme"><PortfolioThemeToggle /></div>
         <Row as="nav" className="portfolio-navigation" aria-label="Primary navigation" gap="4" padding="4" radius="l" background="page" border data-border="rounded">
           <ToggleButton href="/" prefixIcon="home" selected={!activeHref} aria-current={!activeHref ? 'page' : undefined} aria-label="Home" className="portfolio-nav-link">
-            <span className="portfolio-nav-mobile-label">Home</span>
+            <span className="portfolio-nav-label portfolio-home-label">Home</span>
           </ToggleButton>
           <span className="portfolio-nav-divider" aria-hidden="true" />
           {navigation.map((item) => (
@@ -47,7 +47,6 @@ export function PortfolioLayout({ children, activeHref }: PortfolioLayoutProps) 
               className="portfolio-nav-link"
             >
               <span className="portfolio-nav-label">{item.label}</span>
-              <span className="portfolio-nav-mobile-label">{item.mobileLabel}</span>
             </ToggleButton>
           ))}
           <span className="portfolio-nav-divider" aria-hidden="true" />

@@ -67,17 +67,12 @@
   font-weight: 600;
 }
 
-.document .currentRole {
-  margin: 0 0 16px;
-  font-size: 18px;
-  line-height: 1.5;
-  font-weight: 500;
-}
-
 .document .summary {
+  max-width: 65ch;
   margin: 0;
   font-size: 17px;
   line-height: 1.7;
+  text-wrap: balance;
   color: var(--neutral-on-background-weak);
 }
 
@@ -145,6 +140,7 @@
 .dates { font-variant-numeric: tabular-nums; }
 
 .jobDetail ul { margin: 20px 0 0; padding-left: 20px; }
+.jobDetail li, .plainList li { text-wrap: pretty; }
 .jobDetail li + li { margin-top: 10px; }
 .jobDetail li::marker { color: var(--neutral-on-background-weak); }
 .earlier { margin-top: 24px; }

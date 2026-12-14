@@ -2,8 +2,8 @@ import { expect, test, type APIRequestContext } from '@playwright/test';
 import { siteConfig } from '../../src/constants/site';
 import { contactContent } from '../../src/content/contact';
 import { galleryPhotos } from '../../src/content/photography';
-import { profileContent } from '../../src/content/profile';
-import { publishedProjects } from '../../src/content/projects';
+import { homeIntro, profileContent } from '../../src/content/profile';
+import { homepageProjects, publishedProjects } from '../../src/content/projects';
 import { resumeData } from '../../src/data/resume';
 
 const headers = { Accept: 'text/markdown' };
@@ -32,6 +32,14 @@ test('the same URL serves clean Markdown and then a normal browser document', as
   expect(response?.headers().vary).toMatch(variesOnAccept);
   expect(response?.headers().vary).toMatch(/\brsc\b/i);
   await expect(page.getByRole('heading', { level: 1 })).toContainText(profileContent.name);
+  for (const paragraph of [homeIntro.introduction, homeIntro.context]) {
+    expect(body).toContain(paragraph);
+    await expect(page.locator('[data-home-hero]')).toContainText(paragraph);
+  }
+  for (const { name, slug } of homepageProjects) {
+    const story = await page.getByRole('article', { name, exact: true }).locator('p').innerText();
+    expect(body).toContain(`[${name}](${siteConfig.canonicalOrigin}/projects/${slug}): ${story}`);
+  }
   await page.getByRole('link', { name: 'How Localizr works' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Localizr');
 });

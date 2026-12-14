@@ -40,7 +40,7 @@ export const resumeSkillGroups = [
 
 export const resumeData: ResumeData = {
   summary:
-    'I’m a Senior Solutions Engineer with 6+ years in identity and developer platforms. I work directly with customers to understand their requirements, test architectures, and build working prototypes. My work spans customer identity and identity for AI agents, from early technical discovery to reference implementations and debugging integrations.',
+    'I joined Descope as its first Solutions Engineer. I’ve spent 6+ years helping customers evaluate and integrate identity and developer platforms. Today, that includes testing what AI agents can access on a user’s behalf.',
 
   contact: {
     email: siteConfig.emailDisplay,
