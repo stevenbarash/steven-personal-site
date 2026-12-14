@@ -1,5 +1,6 @@
 import Negotiator from 'negotiator';
 import { NextResponse, type NextRequest } from 'next/server';
+import { markdownUrl, siteConfig } from '@/constants/site';
 import { getAppByLegacyAppId } from '@/features/desktop/navigation';
 import { getMarkdownPage } from '@/lib/markdown';
 
@@ -40,21 +41,26 @@ export function proxy(request: NextRequest) {
   }
   if (request.method !== 'GET' && request.method !== 'HEAD') return NextResponse.next();
 
-  if (prefersMarkdown(request.headers.get('accept'))) {
-    const render = getMarkdownPage(pathname);
-    if (render) {
-      const response = new NextResponse(request.method === 'HEAD' ? null : `${render(searchParams)}\n`, {
-        headers: { 'Content-Type': markdownType, Vary: 'Accept', 'Cache-Control': 'no-store' },
-      });
-      if (pathname === '/desktop' || pathname === '/credits') {
-        response.headers.set('X-Robots-Tag', 'noindex, follow');
-      }
-      return response;
-    }
-  }
+  const direct = pathname.endsWith('.md');
+  const path = direct ? (pathname === '/index.md' ? '/' : pathname.slice(0, -3)) : pathname;
+  const render = getMarkdownPage(path);
+  if (!render) return NextResponse.next();
 
-  const response = NextResponse.next();
-  response.headers.append('Vary', 'Accept');
+  const response = direct || prefersMarkdown(request.headers.get('accept'))
+    ? new NextResponse(request.method === 'HEAD' ? null : `${render(searchParams)}\n`, {
+        headers: { 'Content-Type': markdownType, 'Cache-Control': 'no-store' },
+      })
+    : NextResponse.next();
+
+  if (direct) {
+    response.headers.set('Link', `<${siteConfig.canonicalOrigin}${path}>; rel="canonical"`);
+  } else {
+    response.headers.append('Vary', 'Accept');
+    response.headers.append('Link', `<${markdownUrl(path)}>; rel="alternate"; type="text/markdown"`);
+  }
+  if (direct || path === '/desktop' || path === '/credits') {
+    response.headers.set('X-Robots-Tag', 'noindex, follow');
+  }
   return response;
 }
 
@@ -63,6 +69,7 @@ export const config = {
   matcher: [
     { source: '/', has: [{ type: 'query', key: 'app' }] },
     { source: '/', missing: [{ type: 'header', key: 'rsc' }] },
+    { source: '/:page.md', missing: [{ type: 'header', key: 'rsc' }] },
     { source: '/:page(resume|projects|photos|contact|credits|desktop)', missing: [{ type: 'header', key: 'rsc' }] },
     { source: '/projects/:slug', missing: [{ type: 'header', key: 'rsc' }] },
   ],

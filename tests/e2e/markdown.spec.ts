@@ -36,6 +36,43 @@ test('the same URL serves clean Markdown and then a normal browser document', as
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Localizr');
 });
 
+test('each HTML document advertises a directly readable Markdown version', async ({ page, request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  const paths = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
+  for (const path of [...paths, '/desktop', '/credits']) {
+    const file = path === '/' ? '/index.md' : `${path}.md`;
+    const href = siteConfig.canonicalOrigin + file;
+    const html = await page.goto(path, { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('head link[rel="alternate"][type="text/markdown"]')).toHaveAttribute('href', href);
+    const alternate = `<${href}>; rel="alternate"; type="text/markdown"`;
+    expect(html?.headers().link, path).toContain(alternate);
+    expect((await request.head(path)).headers().link, path).toContain(alternate);
+
+    const direct = await request.get(file, { maxRedirects: 0 });
+    expect(direct.status(), file).toBe(200);
+    expect(direct.headers()['content-type'], file).toContain('text/markdown');
+    expect(direct.headers().link, file).toContain(`<${siteConfig.canonicalOrigin}${path}>; rel="canonical"`);
+    expect(direct.headers()['x-robots-tag'], file).toContain('noindex');
+    expect(await direct.text(), file).toBe(await markdown(request, path));
+  }
+});
+
+test('direct Markdown handles deep links and HEAD without creating new public pages', async ({ request }) => {
+  for (const path of ['/photos.md?photo=amsterdam', '/desktop.md?app=resume']) {
+    const file = await request.get(path, { headers: { Accept: 'text/html' } });
+    expect(await file.text()).toBe(await markdown(request, path.replace('.md', '')));
+  }
+  const head = await request.head('/projects/localizr.md');
+  expect(head.status()).toBe(200);
+  expect(head.headers()['content-type']).toContain('text/markdown');
+  expect(await head.text()).toBe('');
+  for (const path of ['/projects/future-case-study.md', '/projects/missing.md', '/resume.md.md', '/missing.md']) {
+    const missing = await request.get(path, { headers });
+    expect(missing.status(), path).toBe(404);
+    expect(missing.headers().link ?? '', path).not.toContain('text/markdown');
+  }
+});
+
 test('only an explicit, preferred Markdown range opts in', async ({ request }) => {
   for (const [accept, expected] of [
     ['*/*', 'text/html'],

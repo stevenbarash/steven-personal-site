@@ -12,13 +12,21 @@ export const siteConfig = {
   instagramUrl: 'https://www.instagram.com/steven.photography',
 } as const;
 
+export function markdownUrl(path: string) {
+  return `${siteConfig.canonicalOrigin}${path === '/' ? '/index' : path}.md`;
+}
+
+export function pageAlternates(path: string) {
+  return { canonical: path, types: { 'text/markdown': markdownUrl(path) } };
+}
+
 // Next replaces nested metadata on child routes, including the root share image.
 export function createPageMetadata(path: string, title: string, description: string): Metadata {
   const socialTitle = `${title} | ${siteConfig.siteName}`;
   return {
     title,
     description,
-    alternates: { canonical: path },
+    alternates: pageAlternates(path),
     openGraph: {
       type: 'website',
       locale: 'en_US',

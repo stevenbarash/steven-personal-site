@@ -73,6 +73,8 @@ curl -i -H 'Accept: text/markdown' http://localhost:3000/projects/localizr
 
 `GET` and `HEAD` support negotiation. Browsers and wildcard-only requests still get HTML. When both formats are listed, `Accept` quality weights determine the preference. Both representations vary on `Accept`; images, the sitemap, and other non-page resources keep their original types.
 
+Clients that cannot set headers can use `/index.md` for the homepage or append `.md` to a page path, for example `/resume.md`, `/projects/localizr.md`, or `/photos.md?photo=amsterdam`. Each HTML page advertises its Markdown URL with `rel="alternate"` and `type="text/markdown"` in both the document head and the HTTP `Link` header. Direct Markdown URLs point back to the canonical page and stay out of search results and the sitemap.
+
 ## Route split and compatibility
 
 Server-rendered portfolio documents are the primary public experience. The Windows 95 desktop and its focused application windows live only at `/desktop`.
