@@ -1,6 +1,6 @@
 import { Button, Heading, SmartLink, Text } from '@once-ui-system/core';
 import { ProjectArtifact } from '@/components/projects/artifacts/ProjectArtifact';
-import { publishedProjects } from '@/content/projects';
+import { projectsIntroduction, publishedProjects } from '@/content/projects';
 import styles from './Projects.module.css';
 
 const formatStatus = (status: string) => `${status.charAt(0).toUpperCase()}${status.slice(1)}`;
@@ -11,7 +11,7 @@ export function PortfolioProjectIndex() {
       <header className={styles.indexIntro}>
         <Heading as="h1" variant="display-strong-s" className={styles.title}>Projects</Heading>
         <Text as="p" variant="body-default-l" onBackground="neutral-weak" className={styles.lede}>
-          Independent software I’ve built, with notes on how each piece works and where it stands.
+          {projectsIntroduction}
         </Text>
       </header>
 

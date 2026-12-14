@@ -51,9 +51,13 @@ The sitemap contains only the homepage, Resume, Projects, all published project 
 
 `generateStaticParams()` returns only published project slugs. `dynamicParams = true` is intentional in Next 16: unmatched and draft slugs reach the catalog guard, which calls `notFound()` and returns a clean 404 instead of producing an internal `NoFallbackError` log. Published routes still prerender.
 
-## Legacy redirects
+## Page representations and legacy redirects
 
-`src/proxy.ts` handles only known legacy inputs. Old `?app=projects` and `?app=explorer` links redirect to `/projects` and `/contact`. Embedded desktop apps redirect to `/desktop?app=<id>`. Recognized old hash routes are normalized by the desktop controller. Redirect targets come from fixed mappings, so arbitrary external redirects are not accepted.
+`src/proxy.ts` resolves known legacy links before negotiating the page format. Old `?app=projects` and `?app=explorer` links redirect to `/projects` and `/contact`. Embedded desktop apps redirect to `/desktop?app=<id>`. Recognized old hash routes are normalized by the desktop controller. Redirect targets come from fixed mappings, so arbitrary external redirects are not accepted.
+
+HTML is the default. For explicit `Accept: text/markdown` requests, `src/lib/markdown.ts` renders the same public content and published project records with absolute links, without fetching or parsing HTML. Both formats vary on `Accept`. The desktop and credits Markdown responses carry the same `noindex, follow` policy as their HTML counterparts.
+
+Next 16.5.1 overwrites `Vary` from Proxy when serving App Router pages. The version-specific pnpm patch uses Next’s own header append logic instead, preserving both `Accept` and the router’s cache keys. When upgrading Next, remove the patch if the production negotiation tests pass without it.
 
 The code-side canonical cutover does not change DNS, Vercel settings, external redirects, or deployment configuration.
 

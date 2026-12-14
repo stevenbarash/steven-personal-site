@@ -4,11 +4,10 @@ import { NextAdapterProvider } from '@once-ui-system/core/next';
 import { PortfolioLayout } from '@/components/layout/PortfolioLayout';
 import { PhotoMedia } from '@/components/photos/PhotoMedia';
 import { createPageMetadata, siteConfig } from '@/constants/site';
-import { archivePhotos, featuredPhotos, photographyContent } from '@/content/photography';
+import { galleryPhotos, photographyContent } from '@/content/photography';
 import styles from './photos.module.css';
 
 const description = 'Photography by Steven Barash, with street, travel, and everyday scenes.';
-const galleryPhotos = [...featuredPhotos, ...archivePhotos];
 
 export const metadata: Metadata = createPageMetadata('/photos', 'Photography', description);
 

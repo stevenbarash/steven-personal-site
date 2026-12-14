@@ -63,6 +63,16 @@ The sitemap contains exactly those routes. `/desktop` and the `/credits` attribu
 
 Each published project has a preview on `/projects` and a dedicated 1200×630 sharing image at `/projects/<slug>/opengraph-image`. Open any project's design notes and select a diagram stage with a click, tap, or keyboard to read how it works.
 
+## Markdown for agents
+
+Request a page at its usual URL with `Accept: text/markdown` to get its text and links without the HTML layout. For example, with the local server running:
+
+```bash
+curl -i -H 'Accept: text/markdown' http://localhost:3000/projects/localizr
+```
+
+`GET` and `HEAD` support negotiation. Browsers and wildcard-only requests still get HTML. When both formats are listed, `Accept` quality weights determine the preference. Both representations vary on `Accept`; images, the sitemap, and other non-page resources keep their original types.
+
 ## Route split and compatibility
 
 Server-rendered portfolio documents are the primary public experience. The Windows 95 desktop and its focused application windows live only at `/desktop`.

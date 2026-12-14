@@ -35,3 +35,8 @@ export const profileContent: ProfileContent = {
   portraitUrl: '/images/profile-photo.png',
   websiteUrl: siteConfig.canonicalOrigin,
 };
+
+export const homeIntro = {
+  introduction: `I’m a ${profileContent.role} at ${profileContent.company}, helping teams solve authentication and authorization for their users and AI agents, from early technical conversations to working prototypes.`,
+  context: `${profileContent.scope} · Previously ID.me and Okta · ${profileContent.location}`,
+};

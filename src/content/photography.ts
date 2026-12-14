@@ -106,3 +106,4 @@ export const featuredPhotos = featuredPhotoIds.map((id) => {
 });
 
 export const archivePhotos = photographs.filter(({ id }) => !(featuredPhotoIds as readonly string[]).includes(id));
+export const galleryPhotos = [...featuredPhotos, ...archivePhotos];

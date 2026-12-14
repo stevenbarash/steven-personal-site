@@ -3,14 +3,13 @@ import Image from 'next/image';
 import { Button, Column, Heading, Row, SmartLink, Text } from '@once-ui-system/core';
 import { PortfolioLayout } from '@/components/layout/PortfolioLayout';
 import { SocialIcon } from '@/components/ui/SocialIcon';
-import { profileContent } from '@/content/profile';
-import { publishedProjects } from '@/content/projects';
+import { homeIntro, profileContent } from '@/content/profile';
+import { homepageProjects } from '@/content/projects';
 import { siteConfig } from '@/constants/site';
 import styles from './page.module.css';
 
 const headline = profileContent.headline;
 const socialTitle = `${profileContent.name} | ${profileContent.professionalLabel}`;
-const featuredProjects = publishedProjects.filter(({ slug }) => ['localizr', 'hisense-canvas-art-import'].includes(slug));
 
 export const metadata: Metadata = {
   title: { absolute: socialTitle },
@@ -31,8 +30,8 @@ export default function Home() {
           </Column>
           <Column gap="12" s={{ gap: '8' }} horizontal="center">
             <Column gap="4" horizontal="center">
-              <Text as="p" variant="body-default-s">I’m a {profileContent.role} at {profileContent.company}, helping teams solve authentication and authorization for their users and AI agents, from early technical conversations to working prototypes.</Text>
-              <Text as="p" variant="body-default-s" onBackground="neutral-weak">{profileContent.scope} · Previously ID.me and Okta · {profileContent.location}</Text>
+              <Text as="p" variant="body-default-s">{homeIntro.introduction}</Text>
+              <Text as="p" variant="body-default-s" onBackground="neutral-weak">{homeIntro.context}</Text>
             </Column>
             <Row as="nav" className={styles.socials} gap="8" horizontal="center" aria-label="Social profiles">
               <Button href={siteConfig.linkedinUrl} size="l" rounded variant="tertiary" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
@@ -66,7 +65,7 @@ export default function Home() {
 
         <Column as="section" gap="24" className={styles.projects} aria-labelledby="projects-heading">
           <Heading as="h2" id="projects-heading" variant="display-strong-xs">Projects</Heading>
-          {featuredProjects.map((project) => (
+          {homepageProjects.map((project) => (
             <Column as="article" gap="12" key={project.slug} aria-labelledby={`home-${project.slug}`}>
               <Heading as="h3" id={`home-${project.slug}`} variant="heading-strong-l">{project.name}</Heading>
               <Text as="p" onBackground="neutral-weak">{project.oneLiner}</Text>

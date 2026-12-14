@@ -260,3 +260,6 @@ export const projectCatalog: ProjectCaseStudy[] = [
 
 /** Only explicitly published entries are eligible for generated surfaces. */
 export const publishedProjects = selectPublished(projectCatalog);
+
+export const projectsIntroduction = 'Independent software I’ve built, with notes on how each piece works and where it stands.';
+export const homepageProjects = publishedProjects.filter(({ slug }) => ['localizr', 'hisense-canvas-art-import'].includes(slug));

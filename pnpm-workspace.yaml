@@ -8,3 +8,5 @@ allowBuilds:
   unrs-resolver@1.12.2: true
   '@parcel/watcher': false
 
+patchedDependencies:
+  next@16.5.1: patches/next@16.5.1.patch
