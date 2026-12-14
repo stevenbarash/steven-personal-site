@@ -57,7 +57,7 @@ The sitemap contains only the homepage, Resume, Projects, all published project 
 
 HTML is the default. For explicit `Accept: text/markdown` requests, `src/lib/markdown.ts` renders the same public content and published project records with absolute links, without fetching or parsing HTML. Both formats vary on `Accept`. The desktop and credits Markdown responses carry the same `noindex, follow` policy as their HTML counterparts.
 
-Next 16.5.1 overwrites `Vary` from Proxy when serving App Router pages. The version-specific pnpm patch uses Next’s own header append logic instead, preserving both `Accept` and the router’s cache keys. When upgrading Next, remove the patch if the production negotiation tests pass without it.
+Next 16.5.1 overwrites `Vary` from Proxy in two places. The pnpm patch preserves existing values in the page runtime and includes `Accept` in the prerendered page headers that Vercel serves without that runtime. When upgrading Next, check both `next start` and a Vercel deployment before removing the patch: HTML must vary on both `Accept` and `rsc`, including on a cache hit.
 
 The code-side canonical cutover does not change DNS, Vercel settings, external redirects, or deployment configuration.
 

@@ -1,3 +1,16 @@
+diff --git a/dist/build/adapter/build-complete.js b/dist/build/adapter/build-complete.js
+index 6dcc327641afeedf6175b830b7f77ae511bb39a8..3d0af948b9ee3719f269717efed57268712d9352 100644
+--- a/dist/build/adapter/build-complete.js
++++ b/dist/build/adapter/build-complete.js
+@@ -1011,7 +1011,7 @@ async function handleBuildComplete({ dir, config, appType, buildId, configOutDir
+                         initialStatus: initialStatus ?? meta.status ?? (isNotFoundTrue ? 404 : undefined),
+                         initialHeaders: {
+                             ...initialHeaders,
+-                            vary: varyHeader,
++                            vary: routeType === 'page' ? `${varyHeader}, Accept` : varyHeader,
+                             'content-type': _constants1.HTML_CONTENT_TYPE_HEADER,
+                             ...meta.headers
+                         },
 diff --git a/dist/build/templates/app-page-runtime.js b/dist/build/templates/app-page-runtime.js
 index e3dc38b3b9429e027d4c82afd2ae3f0cbe03b036..ae6c3bdf610b8a7c03d1b711f06f10a9b1604353 100644
 --- a/dist/build/templates/app-page-runtime.js
@@ -11,6 +24,19 @@ index e3dc38b3b9429e027d4c82afd2ae3f0cbe03b036..ae6c3bdf610b8a7c03d1b711f06f10a9
              const invokeRouteModule = async (span, context, renderOperation)=>{
                  const result = renderOperation === 'prerender' ? routeModule.prerender(context) : routeModule.render(new _node.NodeNextRequest(req), new _node.NodeNextResponse(res), context);
                  return result.finally(()=>{
+diff --git a/dist/esm/build/adapter/build-complete.js b/dist/esm/build/adapter/build-complete.js
+index bb9944ba75b9653f103bf5ebd3033b7d44c28e9d..49c4f45fa47030fc8367d6e4182ea1a6fae9efce 100644
+--- a/dist/esm/build/adapter/build-complete.js
++++ b/dist/esm/build/adapter/build-complete.js
+@@ -955,7 +955,7 @@ export async function handleBuildComplete({ dir, config, appType, buildId, confi
+                         initialStatus: initialStatus ?? meta.status ?? (isNotFoundTrue ? 404 : undefined),
+                         initialHeaders: {
+                             ...initialHeaders,
+-                            vary: varyHeader,
++                            vary: routeType === 'page' ? `${varyHeader}, Accept` : varyHeader,
+                             'content-type': HTML_CONTENT_TYPE_HEADER,
+                             ...meta.headers
+                         },
 diff --git a/dist/esm/build/templates/app-page-runtime.js b/dist/esm/build/templates/app-page-runtime.js
 index dec5b380964cbe01cdbe77342cbcdcbc1c71b5bc..d1c5e2bd43e05a3e70a422936f0c6a36952635ee 100644
 --- a/dist/esm/build/templates/app-page-runtime.js
