@@ -22,7 +22,7 @@ pnpm install --frozen-lockfile
 pnpm run dev
 ```
 
-Direct dependencies target stable releases, with exact resolutions in `pnpm-lock.yaml`. Keep Sass on 1.x while Next.js requires it. Use pnpm for installs and scripts; do not generate a second package-manager lockfile. Keep Next.js and `eslint-config-next`, React and React DOM, and the Tailwind packages aligned when upgrading. Preserve the TypeScript aliases: `@typescript/native` runs TypeScript 7 through its explicit `lib/tsc.js` entry point, while `typescript` supplies the TypeScript 6 compatibility API for tooling.
+Direct dependencies target stable releases, with exact resolutions in `pnpm-lock.yaml`. Sass 2.3.0 is pinned outside the Next.js 16.5.3 peer range. Verify the production build and portfolio and desktop styles with Playwright when upgrading. Use pnpm for installs and scripts; do not generate a second package-manager lockfile. Keep Next.js and `eslint-config-next`, React and React DOM, and the Tailwind packages aligned when upgrading. Preserve the TypeScript aliases: `@typescript/native` runs TypeScript 7 through its explicit `lib/tsc.js` entry point, while `typescript` supplies the TypeScript 6 compatibility API for tooling.
 
 `pnpm-workspace.yaml` applies the shared PostCSS override and install-script policy. Only `unrs-resolver@1.12.2` is approved to run dependency lifecycle scripts; `@parcel/watcher` is explicitly denied, and unlisted packages are not approved. Review version-specific approvals when upgrading rather than allowing all builds.
 
