@@ -1,5 +1,5 @@
 catalog:
-  postcss: ^8.5.34
+  postcss: ^8.5.35
 
 overrides:
   postcss: 'catalog:'
@@ -9,4 +9,4 @@ allowBuilds:
   '@parcel/watcher': false
 
 patchedDependencies:
-  next@16.5.1: patches/next@16.5.1.patch
+  next@16.5.3: patches/next@16.5.3.patch
