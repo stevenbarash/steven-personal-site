@@ -66,6 +66,49 @@ for (const slug of ['hisense-canvas-art-import', 'uptick', 'bike-cli', 'personal
   });
 }
 
+test('project rows without diagrams align titles, summaries and metadata', async ({ page }) => {
+  await page.goto('/projects');
+  await page.evaluate(() => document.fonts.ready);
+  const rows = page.locator('main article:not(:has(figure))');
+  await expect(rows).toHaveCount(4);
+
+  for (const width of [1440, 768, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const positions = await rows.evaluateAll(articles => articles.map(article => {
+      // An empty inline block sits on the text baseline, even across different font sizes.
+      function baseline(element: Element) {
+        const marker = document.createElement('span');
+        marker.style.display = 'inline-block';
+        element.prepend(marker);
+        const y = Math.round(marker.getBoundingClientRect().top);
+        marker.remove();
+        return y;
+      }
+
+      const labels = Array.from(article.querySelectorAll('dt'));
+      const values = Array.from(article.querySelectorAll('dd'));
+      return {
+        title: baseline(article.querySelector('h2 a span')!),
+        summary: baseline(article.querySelector('p')!),
+        columns: labels.map(label => label.getBoundingClientRect().left),
+        labels: labels.map(baseline),
+        values: values.map(baseline),
+      };
+    }));
+
+    for (const row of positions) {
+      if (width >= 768) {
+        expect(row.columns).toEqual(positions[0].columns);
+        expect(row.labels).toEqual([row.title, row.title]);
+        expect(row.values).toEqual([row.summary, row.summary]);
+      } else {
+        expect(row.labels[0]).toBeGreaterThan(row.summary);
+        expect(row.labels).toEqual(row.values);
+      }
+    }
+  }
+});
+
 test('mobile project title and breadcrumb links meet the 44px floor', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/projects');

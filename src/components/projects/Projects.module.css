@@ -39,23 +39,17 @@
   border-top: 1px solid var(--neutral-alpha-medium);
 }
 
-.previewContent:only-child {
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  column-gap: clamp(32px, 6vw, 80px);
-  max-width: none;
-}
-
-.previewContent:only-child .facts {
-  grid-area: 1 / 2 / 3;
-  margin-top: 8px;
-}
-
 .previewContent {
   display: grid;
   justify-items: start;
   gap: 16px;
   max-width: 75ch;
+}
+
+.previewContent:only-child {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: none;
 }
 
 .previewContent p {
@@ -103,6 +97,37 @@
   margin: 2px 0 0;
   color: var(--neutral-on-background-strong);
   overflow-wrap: anywhere;
+}
+
+/* Without a diagram, line up the labels with the title and the values with the summary. */
+@media (width > 767px) {
+  .previewContent:only-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: inherit;
+    row-gap: 8px;
+    align-items: baseline;
+    text-wrap: balance;
+  }
+
+  .previewContent:only-child .facts {
+    grid-area: 1 / 2 / 3;
+    justify-self: stretch;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: subgrid;
+    align-items: baseline;
+    row-gap: normal;
+    margin: 0;
+  }
+
+  .previewContent:only-child .facts div {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    align-items: baseline;
+  }
+
+  .previewContent:only-child .facts dd { margin: 0; }
 }
 
 .breadcrumb {
@@ -216,9 +241,6 @@
     gap: 16px;
   }
   .previewContent { gap: 12px; }
-
-  .previewContent:only-child { grid-template-columns: minmax(0, 1fr); }
-  .previewContent:only-child .facts { grid-area: auto; margin-top: 0; }
 
   .previewContent .facts {
     display: grid;
