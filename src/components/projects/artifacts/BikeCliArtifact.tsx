@@ -1,10 +1,6 @@
-interface ArtifactProps {
-  variant: 'preview' | 'detail';
-}
-
-export function BikeCliArtifact({ variant }: ArtifactProps) {
+export function BikeCliArtifact() {
   return (
-    <figure className="bike-cli-specimen" data-variant={variant}>
+    <figure className="bike-cli-specimen">
       <figcaption>Weather and clothing commands</figcaption>
       <dl>
         <div><dt>Terminal report</dt><dd><code>bike now</code></dd></div>

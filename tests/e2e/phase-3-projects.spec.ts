@@ -17,8 +17,8 @@ const previewExpectations = [
   ['hisense-canvas-art-import', 'From image to native Art Mode'],
   ['pult', 'Pairing and control path'],
   ['uptick', 'Extension and analysis path'],
-  ['bike-cli', 'Weather and clothing commands'],
-  ['personal-site', 'One content system, two public surfaces'],
+  ['bike-cli', 'Ride forecasts and activity history'],
+  ['personal-site', 'One project catalog, two interfaces'],
 ] as const;
 const governanceVocabulary = /evidence-backed|published|proof|drafts excluded|publication|first-party proof|evidence record/i;
 const canonicalUrl = (path: string) => new URL(path, `${siteConfig.canonicalOrigin}/`).href;
@@ -52,6 +52,12 @@ test('project index exposes published case-study destinations and registered pre
     const preview = page.locator(`[data-project-artifact="${slug}"][data-project-artifact-variant="preview"]`);
     await expect(preview.getByRole('figure', { name: caption })).toBeVisible();
     await expect(preview.getByRole('button')).toHaveCount(0);
+    await expect(preview.getByRole('radio')).toHaveCount(2);
+    const explanation = preview.locator('[aria-live]');
+    const initial = await explanation.innerText();
+    await preview.locator('label').last().click();
+    await expect(preview.getByRole('radio').last()).toBeChecked();
+    await expect(explanation).not.toHaveText(initial);
   }
 });
 
@@ -92,12 +98,12 @@ test('project detail has an accessible article, breadcrumb, and safe source dest
 });
 
 const architectureExpectations = [
-  ['localizr', 'From translation request to local history', 'Choose a dialect', 'Check request', 'Localizr API', 'cached translation', 'Cache hit: Check request to Save to history'],
-  ['hisense-canvas-art-import', 'From image to native Art Mode', 'Prepare images', 'Open TV upload', 'Art Mode', 'temporary upload address', 'Open TV upload to Send a test'],
-  ['pult', 'Pairing and control path', 'Choose a TV', 'Pair once', 'Port 6467', 'Keychain', 'Paired: Choose a TV to Open a session'],
+  ['localizr', 'From translation request to local history', 'Choose a dialect', 'Check request', 'Localizr API', 'cached translation', 'Check request to Translate (Prompt)'],
+  ['hisense-canvas-art-import', 'From image to native Art Mode', 'Prepare images', 'Open TV upload', 'Art Mode', 'temporary upload address', 'Open TV upload to Upload images (QR link)'],
+  ['pult', 'Pairing and control path', 'Choose a TV', 'Pair once', 'Port 6467', 'Keychain', 'Pair once to Open a session (Identity)'],
   ['uptick', 'Extension and analysis path', 'Open a manifest', 'Read versions', 'Rust language server', 'lockfile', 'Read versions to Check packages'],
   ['bike-cli', 'Ride forecasts and activity history', 'Get forecast', 'Choose clothing', 'bike now · bike wear', 'Neither needs a Strava account', 'Get forecast to Choose clothing'],
-  ['personal-site', 'One content system, two public surfaces', 'Typed content', 'Public projects', '/projects', 'public index', 'Project Explorer to Design notes'],
+  ['personal-site', 'One project catalog, two interfaces', 'Typed content', 'Public projects', '/projects', 'public index', 'Public projects to Design notes (Slug)'],
 ] as const;
 
 for (const [slug, caption, firstStage, nextStage, nextTag, description, connection] of architectureExpectations) {
@@ -126,11 +132,52 @@ for (const [slug, caption, firstStage, nextStage, nextTag, description, connecti
   });
 }
 
+test('cache hits bypass the provider and selecting it restores the full path', async ({ page }) => {
+  await page.goto('/projects/localizr');
+  const figure = page.getByRole('figure');
+  await figure.getByRole('radio', { name: 'New translation' }).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(figure.getByRole('radio', { name: 'Cache hit' })).toBeChecked();
+  await expect(figure.getByRole('listitem')).toHaveText([
+    'Choose a dialect to Check request (Session)',
+    'Check request to Save to history (Cache hit)',
+  ]);
+  await expect(figure.getByRole('button', { name: 'Check request' })).toHaveAttribute('aria-pressed', 'true');
+  await figure.getByRole('button', { name: 'Translate' }).click();
+  await expect(figure.getByRole('radio', { name: 'New translation' })).toBeChecked();
+  await expect(figure.getByRole('listitem')).toHaveCount(3);
+  await expect(figure.locator('[aria-live]')).toContainText('phonetic reading');
+});
+
+test('a saved TV skips pairing and still sends commands through the session', async ({ page }) => {
+  await page.goto('/projects/pult');
+  const figure = page.getByRole('figure');
+  await figure.getByText('Reconnect', { exact: true }).click();
+  await expect(figure.getByRole('listitem')).toHaveText([
+    'Choose a TV to Open a session (Paired)',
+    'Open a session to Control the TV (Protobuf)',
+  ]);
+  await expect(figure.locator('[aria-live]')).toContainText('mutual TLS');
+});
+
+test('switching the version source updates the inspected stage without moving it', async ({ page }) => {
+  await page.goto('/projects/uptick#architecture');
+  const figure = page.getByRole('figure');
+  const parse = figure.getByRole('button', { name: 'Read versions' });
+  await parse.click();
+  await expect(figure.locator('[aria-live]')).toContainText('supported lockfile');
+  await figure.getByText('No pin', { exact: true }).click();
+  await expect(parse).toHaveAttribute('aria-pressed', 'true');
+  await expect(figure.locator('[aria-live]')).toContainText('minimum version');
+  await expect(figure.getByRole('listitem').nth(1)).toHaveText('Read versions to Check packages (Minimum)');
+});
+
 test('bike-cli shows the local data path alongside copyable command examples', async ({ page }) => {
   await page.goto('/projects/bike-cli');
   await page.getByRole('button', { name: 'Total the week' }).click();
   await expect(page.locator('figure [aria-live="polite"]')).toContainText('saved activities');
-  await expect(page.locator('figure').getByRole('listitem')).toHaveText(['Get forecast to Choose clothing', 'Sync rides to Total the week']);
+  await expect(page.getByRole('radio', { name: 'Ride history' })).toBeChecked();
+  await expect(page.locator('figure').getByRole('listitem')).toHaveText(['Sync rides to Total the week (Local file)']);
   const examples = page.getByRole('figure', { name: 'Weather and clothing commands' });
   await expect(examples.locator('code')).toHaveText(['bike now', 'bike now --format json', 'bike wear --format csv']);
 });
@@ -144,18 +191,17 @@ test.describe('touch architecture diagrams', () => {
       const figure = page.getByRole('figure', { name: caption });
       const diagram = figure.getByRole('group', { name: `${caption} diagram`, exact: true });
       const next = diagram.getByRole('button', { name: nextStage, exact: true });
-      for (const hitArea of await diagram.getByRole('button').locator('rect').all()) {
+      await expect(diagram.getByRole('button')).toHaveCount(4);
+      for (const hitArea of await diagram.getByRole('button').all()) {
         const box = await hitArea.boundingBox();
         expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
         expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
         expect(box?.x ?? -1).toBeGreaterThanOrEqual(0);
         expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(320);
       }
-      const movingFlows = await diagram.locator('[data-flowing] path').evaluateAll(
-        (paths) => paths.some((path) => getComputedStyle(path).animationName !== 'none'),
-      );
-      expect(movingFlows).toBe(false);
-
+      await figure.locator('label').last().tap();
+      await expect(figure.getByRole('radio').last()).toBeChecked();
+      expect(await diagram.evaluate(node => node.getAnimations({ subtree: true }).length)).toBe(0);
       await next.tap();
       await expect(next).toHaveAttribute('aria-pressed', 'true');
       await expect(figure.getByRole('heading', { level: 3, name: nextStage })).toBeVisible();

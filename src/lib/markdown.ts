@@ -1,6 +1,6 @@
 import { parse } from 'node:path';
 import { getPublishedProject } from '@/app/projects/[slug]/project-route';
-import { getProjectArchitecture } from '@/components/projects/artifacts/projectArchitectures';
+import { getProjectArchitecture, scenarioLinks, type ProjectArchitecture, type ScenarioIndex } from '@/components/projects/artifacts/projectArchitectures';
 import { siteConfig } from '@/constants/site';
 import { contactContent } from '@/content/contact';
 import { galleryPhotos, photographyContent } from '@/content/photography';
@@ -61,12 +61,24 @@ function resume() {
   );
 }
 
+function diagramScenarios(diagram: ProjectArchitecture) {
+  return list(diagram.scenarios.map(({ name, summary }, index) => {
+    const connections = scenarioLinks(diagram, index as ScenarioIndex).map(({ from, to, label }) =>
+      `${diagram.stages[from].label} → ${diagram.stages[to].label} (${label})`);
+    return `**${name}** — ${summary} ${connections.join(' · ')}`;
+  }));
+}
+
 function projects() {
   return blocks(
     '# Projects', projectsIntroduction,
-    ...publishedProjects.map(({ name, slug, oneLiner, status, technologyLine }) => blocks(
-      `## ${link(name, `/projects/${slug}`)}`, oneLiner, `Status: ${status} · ${technologyLine}`,
-    )),
+    ...publishedProjects.map(({ name, slug, oneLiner, status, technologyLine }) => {
+      const diagram = getProjectArchitecture(slug);
+      return blocks(
+        `## ${link(name, `/projects/${slug}`)}`, oneLiner, `Status: ${status} · ${technologyLine}`,
+        diagram && blocks(`### ${diagram.caption}`, diagramScenarios(diagram)),
+      );
+    }),
   );
 }
 
@@ -80,7 +92,10 @@ function projectDetail(project: ProjectCaseStudy) {
     sourceUrl && link('Source on GitHub', sourceUrl), liveUrl && link('Live site', liveUrl),
     `## ${sectionHeadings.motivation}`, project.problem, project.motivationAudience,
     `## ${sectionHeadings.mechanism}`, list([...project.approach, ...project.constraints]),
-    diagram && blocks(`### ${diagram.caption}`, list(diagram.stages.map(stage => `${stage.label}: ${stage.description}`))),
+    diagram && blocks(
+      `### ${diagram.caption}`, diagramScenarios(diagram),
+      list(diagram.stages.map(stage => `**${stage.label}** (${stage.tag}) — ${[stage.description, stage.alternateDescription].filter(Boolean).join(' ')}`)),
+    ),
     hardestDecisions.length > 0 && blocks(`## ${sectionHeadings.decisions}`, list(hardestDecisions)),
     link('All projects', '/projects'),
   );

@@ -1,4 +1,5 @@
 import { expect, test, type APIRequestContext } from '@playwright/test';
+import { getProjectArchitecture } from '../../src/components/projects/artifacts/projectArchitectures';
 import { siteConfig } from '../../src/constants/site';
 import { contactContent } from '../../src/content/contact';
 import { galleryPhotos } from '../../src/content/photography';
@@ -125,6 +126,15 @@ test('the Markdown index leads to published design notes, never draft or unknown
     expect(detail).toContain(`# ${project.name}\n`);
     expect(detail).toContain(project.problem);
     expect(detail).toContain(project.limitations);
+    const diagram = getProjectArchitecture(project.slug)!;
+    for (const scenario of diagram.scenarios) {
+      expect(index).toContain(scenario.summary);
+      expect(detail).toContain(scenario.summary);
+    }
+    for (const stage of diagram.stages) {
+      expect(detail).toContain(stage.description);
+      if (stage.alternateDescription) expect(detail).toContain(stage.alternateDescription);
+    }
     if (project.sourceUrl) expect(detail).toContain(`(${project.sourceUrl})`);
     if (project.liveUrl) expect(detail).toContain(`(${project.liveUrl})`);
   }

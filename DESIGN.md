@@ -180,7 +180,7 @@ Breakpoints are inclusive maximum widths. They belong to individual components:
 - **Reading sections:** Use space and thin separators. Reserve bordered surfaces for contact links, the email close and diagrams.
 - **Windows 95:** Use two inset bevel steps. Reverse the edges and offset the face when pressed.
 
-The visible hero settles upward by 8px over 360ms without blurring the text. Diagram paths animate twice. Reduced motion removes these effects, transitions and smooth scrolling.
+The visible hero settles upward by 8px over 360ms without blurring the text. Changing a scenario or selecting a stage sends one short pulse along the active route. Diagrams are still on load. Reduced motion removes these effects, transitions and smooth scrolling.
 
 ## Shapes
 
@@ -206,7 +206,9 @@ Pair a sticky profile with three recent employers and expandable earlier roles. 
 
 ### Project diagrams
 
-On the index, the title and arrow form one link above each static preview. Keep status and technology labels beside their values on phones. Each of the six writeups has a four-stage diagram on a dotted canvas. Preserve branches and labeled edges, including Localizr’s cache hit. Selecting a stage by pointer or keyboard updates its tinted outline and the polite, atomic explanation. Keep dashed keyboard focus distinct from selection.
+On the index, keep a single title link above each interactive preview. Keep status and technology labels beside their values on phones. Each diagram pairs four SVG illustrations with labeled arrows on a dotted canvas. Let readers compare two scenarios, dimming any stages the chosen path skips. Fold the path into two rows on phones and keep independent processes separate.
+
+The writeups also let readers inspect stages by pointer or keyboard. Underline the selected label in the theme accent and update the polite, atomic explanation. Keep the keyboard focus outline distinct from selection. Selecting a skipped stage switches to its scenario.
 
 ### Photography
 

@@ -61,7 +61,7 @@ pnpm run lighthouse
 
 The sitemap contains exactly those routes. `/desktop` and the `/credits` attribution utility page each have their own canonical URL, use `noindex, follow`, and are not listed in the sitemap.
 
-Each published project has a preview on `/projects` and a dedicated 1200×630 sharing image at `/projects/<slug>/opengraph-image`. Open any project's design notes and select a diagram stage with a click, tap, or keyboard to read how it works.
+Each published project has an interactive preview on `/projects` and a dedicated 1200×630 sharing image at `/projects/<slug>/opengraph-image`. Switch scenarios to trace different paths. Open a project’s design notes at `/projects/<slug>#architecture` and select a stage by click, tap, or keyboard to read how it works.
 
 ## Markdown for agents
 
@@ -90,7 +90,7 @@ Unknown project slugs return a clean 404. The dynamic project route keeps `dynam
 
 ## Design systems
 
-The public site adapts [Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) using `@once-ui-system/core`: self-hosted IBM Plex Sans, dark and light themes, cyan atmosphere, and rounded controls. Content is capped at 960px, with an 800px homepage reading column. The centered introduction pairs a portrait and greeting with career context, LinkedIn/GitHub/X links, and Resume and Contact actions. Below 375px the actions stack at full width. On `/projects`, the title above each static preview links to the full writeup.
+The public site adapts [Magic Portfolio](https://github.com/once-ui-system/magic-portfolio) using `@once-ui-system/core`: self-hosted IBM Plex Sans, dark and light themes, cyan atmosphere, and rounded controls. Content is capped at 960px, with an 800px homepage reading column. The centered introduction pairs a portrait and greeting with career context, LinkedIn/GitHub/X links, and Resume and Contact actions. Below 375px the actions stack at full width. On `/projects`, the title above each interactive preview links to the full writeup.
 
 The Once UI LiquidGlass desktop bar and glass TabBar on phones share five destinations: Home, Resume, Projects, Photos, and Contact. The dock uses 12px labels (11px below 360px) and a rounded selection, with the theme toggle in the top-right header. An authentic Windows 95 Start shortcut stays fixed bottom-left across public pages, including 404s, and opens `/desktop`. Its visible face matches the desktop Start button's screen coordinates. The photo modal covers navigation and makes it inert until dismissed.
 

@@ -41,6 +41,21 @@ test('mobile WebKit renders stable project index and case-study documents readab
   expect(box!.height).toBeGreaterThanOrEqual(44);
 });
 
+test('mobile diagram keeps both upload inputs distinct and updates the batch size', async ({ page }) => {
+  await page.goto('/projects/hisense-canvas-art-import#architecture');
+  const figure = page.getByRole('figure');
+  await figure.getByText('Batch import', { exact: true }).tap();
+  await expect(figure.getByRole('listitem')).toHaveText([
+    'Prepare images to Upload images (JPEG)',
+    'Open TV upload to Upload images (QR link)',
+    'Upload images to Verify imports (≤50 files)',
+  ]);
+  await figure.getByRole('button', { name: 'Upload images' }).tap();
+  await expect(figure.locator('[aria-live]')).toContainText('tested firmware');
+  await figure.getByText('Test image', { exact: true }).tap();
+  await expect(figure.locator('[aria-live]')).toContainText('one image');
+});
+
 test('mobile WebKit keeps Phase 3 documents linear, focused, and within 390 pixels', async ({ page }) => {
   for (const path of ['/resume', '/photos', '/contact']) {
     await page.goto(path);

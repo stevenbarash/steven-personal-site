@@ -25,6 +25,8 @@ src/app/
 
 `src/components/layout/PortfolioLayout.tsx` owns public navigation and document chrome. `PortfolioProviders.tsx` owns the public theme preference and scoped Once UI layout context. `PortfolioProjectIndex.tsx` and `PortfolioProjectDetail.tsx` render retained project documents. `DesktopEnvironment.tsx` and `src/components/ui/win95/` own desktop state and retro interaction. Shared facts live in `src/content` and `src/data`.
 
+`src/components/projects/artifacts/projectArchitectures.ts` defines stages, connections and two scenarios per project. The index, case studies and Markdown renderers share these records. `ProjectArchitectureArtifact` handles local selection and keyboard controls. Its CSS module lays out the same illustrated stages in one or two rows.
+
 `src/components/photos/PhotoMedia.tsx` renders one responsive masonry grid and a shared Once UI `PhotoViewer` with filename-based `?photo=` links. The gallery uses the Next image adapter. While open, the viewer's body portal inherits the portfolio theme, the page stays locked, and closing returns focus to the displayed photo's thumbnail.
 
 The homepage portrait uses `next/image` directly at 72px with a matching size hint rather than the library Avatar's unoptimized native image. Both interfaces continue to share the original profile asset.
@@ -73,7 +75,7 @@ The code-side canonical cutover does not change DNS, Vercel settings, external r
 
 The public site adapts Once UI Magic Portfolio: IBM Plex Sans, cyan accents, dark/light themes, rounded controls, selective surfaces, and a mobile navigation dock. `/desktop` retains teal, silver, navy, bevels, compact interface typography, Windows icons, and the terminal. The generated share image and manifest follow the public default dark system.
 
-The root imports Once UI token definitions, not unscoped element resets. `src/app/portfolio.scss` nests Once UI foundational styles and public artifact diagrams inside `.portfolio-site`; `globals.css` retains the desktop foundation. `PortfolioProviders` uses a deterministic dark server snapshot with `useSyncExternalStore`, persists `portfolio-theme`, and keeps an in-memory fallback if browser storage is denied. Theme attributes stay on the portfolio wrapper, never `html`. Public scrollbar and browser color-scheme selectors require that wrapper to be present.
+The root imports Once UI token definitions, not unscoped element resets. `src/app/portfolio.scss` nests Once UI foundational styles inside `.portfolio-site`; `globals.css` retains the desktop foundation. `PortfolioProviders` uses a deterministic dark server snapshot with `useSyncExternalStore`, persists `portfolio-theme`, and keeps an in-memory fallback if browser storage is denied. Theme attributes stay on the portfolio wrapper, never `html`. Public scrollbar and browser color-scheme selectors require that wrapper to be present.
 
 Light-theme supporting text uses the stronger neutral medium foreground over the ambient cyan surface; the library's weak gray only passes on pure white. The override is scoped to the public light-theme boundary.
 
