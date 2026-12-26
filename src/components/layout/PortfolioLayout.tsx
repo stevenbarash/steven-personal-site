@@ -1,4 +1,4 @@
-import { Background, Column, Row, Text, ToggleButton } from '@once-ui-system/core';
+import { Background, Column, LiquidGlass, Row, TabBar, TabBarItem, Text, ToggleButton } from '@once-ui-system/core';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -21,7 +21,7 @@ export function PortfolioLayout({ children, activeHref }: PortfolioLayoutProps) 
   return (
     <PortfolioProviders>
       <a className="portfolio-skip-link" href="#main-content">Skip to content</a>
-      <div className="portfolio-ambient" aria-hidden="true">
+      <div className="portfolio-ambient" data-home={!activeHref || undefined} aria-hidden="true">
         <Background
           fill
           pointerEvents="none"
@@ -32,10 +32,8 @@ export function PortfolioLayout({ children, activeHref }: PortfolioLayoutProps) 
       <header className="portfolio-header">
         <Link className="portfolio-name" href="/" aria-label="Steven Barash, home">Steven Barash</Link>
         <div className="portfolio-mobile-theme"><PortfolioThemeToggle /></div>
-        <Row as="nav" className="portfolio-navigation" aria-label="Primary navigation" gap="4" padding="4" radius="l" background="page" border data-border="rounded">
-          <ToggleButton href="/" prefixIcon="home" selected={!activeHref} aria-current={!activeHref ? 'page' : undefined} aria-label="Home" className="portfolio-nav-link">
-            <span className="portfolio-nav-label portfolio-home-label">Home</span>
-          </ToggleButton>
+        <LiquidGlass as="nav" data-tint="brand" tint={72} blur={18} refraction={0.4} className="portfolio-navigation" aria-label="Primary navigation" gap="4" padding="4" radius="full" vertical="center">
+          <ToggleButton href="/" prefixIcon="home" selected={!activeHref} aria-current={!activeHref ? 'page' : undefined} aria-label="Home" className="portfolio-nav-link" />
           <span className="portfolio-nav-divider" aria-hidden="true" />
           {navigation.map((item) => (
             <ToggleButton
@@ -46,12 +44,18 @@ export function PortfolioLayout({ children, activeHref }: PortfolioLayoutProps) 
               aria-current={activeHref === item.href ? 'page' : undefined}
               className="portfolio-nav-link"
             >
-              <span className="portfolio-nav-label">{item.label}</span>
+              {item.label}
             </ToggleButton>
           ))}
           <span className="portfolio-nav-divider" aria-hidden="true" />
           <PortfolioThemeToggle />
-        </Row>
+        </LiquidGlass>
+        <TabBar aria-label="Primary navigation" className="portfolio-dock" data-tint="brand" variant="glass" showBelow={false} spacer={false}>
+          <TabBarItem href="/" icon="home" label="Home" selected={!activeHref} />
+          {navigation.map(({ href, icon, label }) => (
+            <TabBarItem key={href} href={href} icon={icon} label={label} selected={activeHref === href} />
+          ))}
+        </TabBar>
       </header>
       <main id="main-content" tabIndex={-1} className="portfolio-main">{children}</main>
       <Column as="footer" className="portfolio-footer" gap="16">

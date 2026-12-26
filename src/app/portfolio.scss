@@ -101,6 +101,12 @@ html:has(> body.photo-viewer-host) {
   z-index: -1;
 }
 
+.portfolio-ambient[data-home] {
+  background:
+    radial-gradient(ellipse 42% 55% at 34% 8%, var(--brand-alpha-weak), transparent),
+    radial-gradient(ellipse 28% 44% at 72% 0%, var(--brand-alpha-weak), transparent);
+}
+
 .portfolio-header {
   position: sticky;
   top: 0;
@@ -122,8 +128,18 @@ html:has(> body.photo-viewer-host) {
   font-weight: 600;
 }
 .portfolio-name:hover { text-decoration: underline; text-underline-offset: 4px; }
-.portfolio-navigation {
-  box-shadow: 0 8px 32px -12px var(--neutral-alpha-medium);
+.portfolio-site .portfolio-dock { display: none; }
+.portfolio-site .portfolio-nav-link { border-radius: 999px; }
+.portfolio-site :is(.portfolio-navigation, .portfolio-dock) [aria-current="page"] {
+  color: var(--brand-on-background-strong);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  .portfolio-site :is(.portfolio-navigation, .portfolio-dock) {
+    background: var(--page-background);
+    backdrop-filter: none;
+  }
 }
 .portfolio-site .portfolio-nav-link,
 .portfolio-site .portfolio-theme-toggle {
@@ -145,7 +161,7 @@ html:has(> body.photo-viewer-host) {
   white-space: nowrap;
   border: 0;
 }
-.portfolio-home-label { display: none; }
+
 .portfolio-mobile-theme { display: none; }
 .portfolio-nav-divider {
   align-self: center;
@@ -238,68 +254,44 @@ html:has(.portfolio-site[data-theme="light"]) {
 @media (max-width: 767px) {
   .portfolio-header { position: static; min-height: 64px; padding: 12px 16px; }
   .portfolio-mobile-theme { display: flex; justify-self: end; }
-  .portfolio-site .portfolio-navigation .portfolio-theme-toggle { display: none; }
+  .portfolio-site .portfolio-navigation { display: none; }
+  // Fade scrolling text behind the dock even when backdrop blur is unavailable.
   .portfolio-header::after {
     content: "";
     position: fixed;
     inset: auto 0 0;
-    height: calc(52px + max(2px, env(safe-area-inset-bottom)));
-    z-index: -1;
-    background: var(--page-background);
-    border-top: 1px solid var(--neutral-alpha-weak);
+    height: calc(100px + env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--page-background) 72%);
+    pointer-events: none;
   }
-  .portfolio-site .portfolio-navigation {
-    position: fixed !important;
-    bottom: max(2px, env(safe-area-inset-bottom));
-    left: calc(50% + 34px);
-    width: calc(100% - 76px);
+  .portfolio-site .portfolio-dock {
+    --glass-tint-mix: 82%;
+    display: grid;
+    left: calc(68px + env(safe-area-inset-left));
+    right: max(6px, env(safe-area-inset-right));
+    bottom: max(8px, env(safe-area-inset-bottom));
     max-width: 420px;
-    min-height: 44px;
-    padding: 0;
+    margin-inline: auto;
     gap: 0;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    transform: translateX(-50%);
+    padding: 3px;
     z-index: 20;
   }
-  .portfolio-navigation::before {
-    content: "";
-    position: absolute;
-    left: -8px;
-    top: 10px;
-    bottom: 10px;
-    width: 1px;
-    background: var(--neutral-alpha-medium);
-  }
-  .portfolio-site .portfolio-nav-link {
-    flex: 1;
-    flex-direction: column;
-    gap: 2px;
-    padding: 2px;
-    height: 44px;
-    border-radius: 12px;
-    color: var(--neutral-on-background-weak);
-    background: transparent;
+  .portfolio-site .portfolio-dock a {
+    color: var(--neutral-on-background-medium);
+    min-height: 46px;
+    padding-inline: 0;
     touch-action: manipulation;
   }
-  .portfolio-site .portfolio-nav-link[aria-current="page"] {
-    background: var(--neutral-background-medium);
-    color: var(--neutral-on-background-strong);
+  .portfolio-dock a > span:last-child { font-size: 12px; letter-spacing: 0; }
+  .portfolio-site .portfolio-dock a:focus-visible { outline-offset: -2px; }
+  @media (max-width: 359px) {
+    .portfolio-dock a > span:last-child { font-size: 11px; }
   }
-  .portfolio-nav-link[aria-current="page"] .portfolio-nav-label { font-weight: 600; }
-  .portfolio-site .portfolio-nav-link:active {
-    background: var(--neutral-background-strong);
-    color: var(--neutral-on-background-strong);
-  }
-  .portfolio-site .portfolio-nav-link:focus-visible { outline-offset: -2px; }
-  .portfolio-nav-label { display: block; font-size: 12px; line-height: 14px; }
-  .portfolio-nav-divider { display: none; }
   .portfolio-main { padding: 16px 16px 48px; }
   .portfolio-footer { width: calc(100% - 32px); padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .portfolio-site :is(h1, h2, h3, h4, section[id]) { scroll-margin-top: 24px; }
   .portfolio-site :is(main, footer) :is(a, button, summary, [tabindex]) {
-    scroll-margin-block: 16px calc(64px + env(safe-area-inset-bottom));
+    scroll-margin-block: 16px calc(76px + env(safe-area-inset-bottom));
   }
 }
 

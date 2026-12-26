@@ -176,7 +176,7 @@ Breakpoints are inclusive maximum widths. They belong to individual components:
 
 ## Elevation & Depth
 
-- **Navigation:** `0 8px 32px -12px var(--neutral-alpha-medium)` lifts the desktop bar. The opaque dock has no shadow.
+- **Navigation:** Once UI glass gives both bars a lit rim over the cyan wash. Fade content beneath the mobile dock. Use opaque surfaces for reduced transparency or increased contrast.
 - **Reading sections:** Use space and thin separators. Reserve bordered surfaces for contact links, the email close and diagrams.
 - **Windows 95:** Use two inset bevel steps. Reverse the edges and offset the face when pressed.
 
@@ -184,13 +184,13 @@ The visible hero settles upward by 8px over 360ms without blurring the text. Dia
 
 ## Shapes
 
-Use the navigation radius for the wide bar and large rounded actions. The mobile bar has square edges and individually rounded targets. Use the surface radius for photos, contact rows and diagram panels. Only the portrait gets a circular crop. Keep Windows 95 chrome square and the rounded S from `src/app/icon.svg` legible at favicon size.
+Use pill shapes for both navigation bars and their cyan selection. Keep the existing radius for large actions. Use the surface radius for photos, contact rows and diagram panels. Only the portrait gets a circular crop. Keep Windows 95 chrome square and the rounded S from `src/app/icon.svg` legible at favicon size.
 
 ## Components
 
 ### Navigation and theme
 
-Keep the skip link and mark the selected destination with `aria-current="page"`. Use Home, Resume, Projects, Photos and Contact at all widths. Home is an icon on desktop. The dock shows all five 12px labels, a filled current item and inset focus. Keep focused content clear of the sticky header, dock and Start.
+Keep the skip link and mark the selected destination with `aria-current="page"`. Use Home, Resume, Projects, Photos and Contact at all widths. Home is an icon on desktop. The dock shows all five labels at 12px (11px below 360px), a filled current item and inset focus. Keep focused content clear of the sticky header, dock and Start.
 
 Apply `portfolio-theme` on `.portfolio-site` before paint. Keep `data-cfasync="false"` on the bootstrap script. Default to dark if storage fails and allow in-memory switching. Show one toggle whose icon and accessible name describe the next theme.
 

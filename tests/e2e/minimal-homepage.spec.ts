@@ -281,3 +281,21 @@ test('theme changes persist across navigation and reload without changing the de
   await expect(page.getByRole('button', { name: 'Switch to light theme' })).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('color', darkHeadingColor);
 });
+
+test('the glass navigation keeps the active section when switching layouts', async ({ page }) => {
+  await page.goto('/projects/localizr');
+  const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+  for (const width of [768, 767, 320, 390, 1024]) {
+    await page.setViewportSize({ width, height: 700 });
+    await expect(nav).toHaveCount(1);
+    await expect(nav).toHaveAttribute('data-tint', 'brand');
+    await expect(nav.getByRole('link')).toHaveCount(5);
+    await expect(nav.locator('[aria-current="page"]')).toHaveAttribute('href', '/projects');
+    if (width < 768) {
+      const labels = nav.locator('a > span:last-child');
+      await expect(labels).toHaveText(['Home', 'Resume', 'Projects', 'Photos', 'Contact']);
+      await expect.poll(() => labels.evaluateAll(nodes =>
+        nodes.every(node => node.scrollWidth <= node.clientWidth))).toBe(true);
+    }
+  }
+});
