@@ -18,6 +18,7 @@ export interface ProjectCaseStudy {
   role: string;
   constraints: string[];
   approach: string[];
+  commands?: { label: string; command: string }[];
   hardestDecisions: string[];
   outcomes: string[];
   technologies: string[];
@@ -110,8 +111,10 @@ export const projectCatalog: ProjectCaseStudy[] = [
       'Google TV exposes control only through the Android TV Remote Service v2 protocol, and only on the local network.',
     ],
     approach: [
-      'Pult implements the Android TV Remote Service v2 pairing and command protocols directly.',
-      'Discovery, pairing, transport, remote commands, system intents, and the SwiftUI interface each live in their own layer.',
+      'Pult finds TVs through Bonjour. You can also enter an IP address.',
+      'The first time you connect, the TV shows a six-character code. Entering it lets Pult complete pairing on port 6467. The iPhone keeps its identity in Keychain.',
+      'For a saved TV, Pult skips the code and opens a mutual TLS connection on port 6466. Once the two devices agree on supported features, Pult can send commands.',
+      'If a send fails, Pult reconnects and tries the command once more.',
     ],
     hardestDecisions: [
       'Protocol and networking code lives apart from the SwiftUI controls, so each layer can be tested and changed on its own.',
@@ -183,6 +186,11 @@ export const projectCatalog: ProjectCaseStudy[] = [
     hardestDecisions: [
       'One CLI for unrelated data sources risks muddle. Grouping commands by job keeps it navigable.',
       'Local configuration means no hosted account to run or trust. Setup and data care fall on whoever runs it, mostly me.',
+    ],
+    commands: [
+      { label: 'Terminal report', command: 'bike now' },
+      { label: 'Full report as JSON', command: 'bike now --format json' },
+      { label: 'Clothing list as CSV', command: 'bike wear --format csv' },
     ],
     outcomes: ['A working local CLI with documented commands, still evolving as I experiment with it.'],
     technologies: ['Node.js', 'JavaScript', 'Strava API', 'Open-Meteo'],

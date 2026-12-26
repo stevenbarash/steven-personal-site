@@ -11,7 +11,7 @@ src/app/
 ├── layout.tsx                  # Global metadata and one Person JSON-LD entity
 ├── page.tsx                    # Magic Portfolio-style homepage
 ├── resume/page.tsx             # Complete experience document
-├── projects/page.tsx          # Four-project index
+├── projects/page.tsx          # Published project index
 ├── projects/[slug]/page.tsx   # Published project details and project JSON-LD
 ├── photos/page.tsx             # Unified Once UI masonry photography gallery
 ├── contact/page.tsx            # Email and public social destinations
@@ -25,7 +25,7 @@ src/app/
 
 `src/components/layout/PortfolioLayout.tsx` owns public navigation and document chrome. `PortfolioProviders.tsx` owns the public theme preference and scoped Once UI layout context. `PortfolioProjectIndex.tsx` and `PortfolioProjectDetail.tsx` render retained project documents. `DesktopEnvironment.tsx` and `src/components/ui/win95/` own desktop state and retro interaction. Shared facts live in `src/content` and `src/data`.
 
-`src/components/projects/artifacts/projectArchitectures.ts` defines stages, connections and two scenarios per project. The index, case studies and Markdown renderers share these records. `ProjectArchitectureArtifact` handles local selection and keyboard controls. `ProjectDrawing` renders the project-specific visual with the same stage controls in the writeup and a compact preview on the index.
+Only Localizr and Pult render interactive diagrams. `LocalizrDiagram` uses the request paths in `localizr.ts`. `PultRemote` simulates a TV photo gallery with six public photos. It uses `pult.ts` for Android key codes and the length-prefixed protobuf tap frames. The simulation runs in the browser and never contacts a TV. The project index, detail pages and Markdown renderers share the same paths and frame data.
 
 `src/components/photos/PhotoMedia.tsx` renders one responsive masonry grid and a shared Once UI `PhotoViewer` with filename-based `?photo=` links. The gallery uses the Next image adapter. While open, the viewer's body portal inherits the portfolio theme, the page stays locked, and closing returns focus to the displayed photo's thumbnail.
 

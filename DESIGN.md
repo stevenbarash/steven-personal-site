@@ -136,7 +136,7 @@ Start opens a working Windows 95 desktop. It shares the portfolio’s content, b
 - A centered introduction followed by left-aligned reading sections.
 - Dark by default, with a saved light theme.
 - A floating navigation bar on wide screens and a labeled bottom dock on phones.
-- Real photographs at their original proportions and diagrams built around each project.
+- Real photographs at their original proportions. Interactive diagrams for Localizr and Pult.
 
 ## Colors
 
@@ -176,7 +176,7 @@ Breakpoints are inclusive maximum widths. They belong to individual components:
 - **Reading sections:** Use space and thin separators. Reserve bordered surfaces for contact links and the email close.
 - **Windows 95:** Use two inset bevel steps. Reverse the edges and offset the face when pressed.
 
-The visible hero settles upward by 8px over 360ms without blurring the text. Changing a scenario or selecting a stage traces the arrows in sequence diagrams and highlights the resolved version in Uptick. Diagrams are still on load. Reduced motion removes these effects, transitions and smooth scrolling.
+The visible hero settles upward by 8px over 360ms without blurring the text. Changing the Localizr request traces the messages between services. Pressing a Pult key sends a single dot toward the simulated TV. Diagrams are still on load. Reduced motion removes these effects, transitions and smooth scrolling.
 
 ## Shapes
 
@@ -202,9 +202,11 @@ Pair a sticky profile with three recent employers and expandable earlier roles. 
 
 ### Project diagrams
 
-On the index, pair each project summary with its diagram. Keep the title as a single link and stack the diagram below the summary on phones. Use the page background, fine rules and two underlined scenario choices. Let the project determine the drawing. Use sequence diagrams for requests and device messages, a matted photograph for Art Mode, version lookups for Uptick, a command reference for bike-cli and a branching route for the site. Use monospace only for actual syntax, commands and identifiers.
+Keep every project title as a single link. On the index, put the Localizr and Pult diagrams beside their summaries and stack them below the text on phones. The other entries use the second column for status and technologies.
 
-The writeups also let readers inspect stages by pointer or keyboard. Underline the selected label in the theme accent and update the polite, atomic explanation. Keep the keyboard focus outline distinct from selection. Selecting a skipped stage switches to its scenario.
+Localizr uses a sequence diagram with two underlined scenario choices. On the detail page, readers can inspect stages by pointer or keyboard. Underline the selected label in the theme accent and update the polite, atomic explanation. Selecting a skipped stage switches to its scenario.
+
+Pult links a working directional pad with a simulated Google TV. Highlight the last key, the corresponding byte and the selected photograph. Keep each key at least 44px across. At smaller widths, drop the phone bezel and move the byte labels below the controls. Keep keyboard focus distinct from the last key pressed.
 
 ### Photography
 

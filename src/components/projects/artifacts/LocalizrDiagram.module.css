@@ -32,6 +32,7 @@
 }
 
 .caption p {
+  color: var(--muted);
   font-size: .9375rem;
   font-weight: 400;
   line-height: 1.6;
@@ -104,20 +105,6 @@
   font-size: .9375rem;
   font-weight: 450;
   line-height: 1.45;
-}
-
-.drawing small {
-  font-size: .8125rem;
-  color: var(--muted);
-}
-
-.drawing code {
-  font: 500 .875rem/1.55 ui-monospace, 'SFMono-Regular', Menlo, monospace;
-}
-
-.drawing code b {
-  color: var(--signal);
-  font-weight: 500;
 }
 
 .step {
@@ -193,13 +180,4 @@
 .drawing button.step[aria-pressed="true"] {
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.drawing[data-run] [data-active="true"] code b {
-  animation: emphasize 450ms ease-out;
-}
-
-@keyframes emphasize {
-  from { background-color: var(--brand-alpha-medium); }
-  to { background-color: transparent; }
 }

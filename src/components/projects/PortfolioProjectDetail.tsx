@@ -60,6 +60,13 @@ export function PortfolioProjectDetail({ project }: { project: ProjectCaseStudy 
             <section>
               <Heading as="h2" variant="heading-strong-l">{project.sectionHeadings.mechanism}</Heading>
               <TextList items={mechanismItems} />
+              {project.commands && (
+                <dl className={styles.commands}>
+                  {project.commands.map(({ label, command }) => (
+                    <div key={command}><dt>{label}</dt><dd><code>{command}</code></dd></div>
+                  ))}
+                </dl>
+              )}
             </section>
           )}
 

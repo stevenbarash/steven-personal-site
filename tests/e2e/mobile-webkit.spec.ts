@@ -41,19 +41,17 @@ test('mobile WebKit renders stable project index and case-study documents readab
   expect(box!.height).toBeGreaterThanOrEqual(44);
 });
 
-test('mobile diagram keeps both upload inputs distinct and updates the batch size', async ({ page }) => {
-  await page.goto('/projects/hisense-canvas-art-import#architecture');
+test('Pult remote changes keys and opens the selected photo on mobile', async ({ page }) => {
+  await page.goto('/projects/pult#architecture');
   const figure = page.getByRole('figure');
-  await figure.getByText('Batch import', { exact: true }).tap();
-  await expect(figure.getByRole('listitem')).toHaveText([
-    'Prepare images to Upload images (JPEG)',
-    'Open TV upload to Upload images (QR link)',
-    'Upload images to Verify imports (≤50 files)',
-  ]);
-  await figure.getByRole('button', { name: 'Upload images' }).tap();
-  await expect(figure.locator('[aria-live]')).toContainText('tested firmware');
-  await figure.getByText('Test image', { exact: true }).tap();
-  await expect(figure.locator('[aria-live]')).toContainText('one image');
+  await figure.getByRole('button', { name: 'Right' }).tap();
+  await expect(figure.getByRole('status')).toContainText('Photo 3 of 6 selected');
+  await figure.getByRole('button', { name: 'OK' }).tap();
+  await expect(figure.getByRole('status')).toContainText('Photo 3 of 6 open');
+  await expect(figure.locator('img:visible')).toHaveCount(1);
+  await expect(figure.locator('code').filter({ hasText: '08 17' })).toBeVisible();
+  await figure.getByRole('button', { name: 'OK' }).tap();
+  await expect(figure.locator('img:visible')).toHaveCount(6);
 });
 
 test('mobile WebKit keeps Phase 3 documents linear, focused, and within 390 pixels', async ({ page }) => {

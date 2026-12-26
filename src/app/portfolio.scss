@@ -313,44 +313,9 @@ html:has(.portfolio-site[data-theme="light"]) {
   margin: 0;
 }
 
-[data-project-artifact] figcaption {
-  margin-bottom: 18px;
-  color: var(--neutral-on-background-weak);
-  font-size: 14px;
-  font-weight: 650;
-}
-
 [data-project-artifact-variant="preview"] {
   width: 100%;
   padding-block: 4px 0;
   border-bottom: 0;
-}
-
-[data-project-artifact] figure + figure {
-  margin-top: 28px;
-}
-
-.bike-cli-specimen dl {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0;
-
-  @media (max-width: 767px) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.bike-cli-specimen dl > div {
-  padding: 16px;
-  border-block: 1px solid var(--neutral-alpha-medium);
-}
-
-.bike-cli-specimen dt { font-weight: 650; }
-.bike-cli-specimen dd { margin: 8px 0 0; }
-
-.bike-cli-specimen code {
-  font-family: "Courier New", "Lucida Console", monospace;
-  font-size: 13px;
 }
 }

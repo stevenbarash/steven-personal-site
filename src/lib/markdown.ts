@@ -1,6 +1,7 @@
 import { parse } from 'node:path';
 import { getPublishedProject } from '@/app/projects/[slug]/project-route';
-import { getProjectArchitecture, scenarioLinks, type ProjectArchitecture, type ScenarioIndex } from '@/components/projects/artifacts/projectArchitectures';
+import { localizr, scenarioLinks, type ScenarioIndex } from '@/components/projects/artifacts/localizr';
+import { pult, tapFrame, type RemoteKey } from '@/components/projects/artifacts/pult';
 import { siteConfig } from '@/constants/site';
 import { contactContent } from '@/content/contact';
 import { galleryPhotos, photographyContent } from '@/content/photography';
@@ -61,29 +62,40 @@ function resume() {
   );
 }
 
-function diagramScenarios(diagram: ProjectArchitecture) {
-  return list(diagram.scenarios.map(({ name, summary }, index) => {
-    const connections = scenarioLinks(diagram, index as ScenarioIndex).map(({ from, to, label }) =>
-      `${diagram.stages[from].label} → ${diagram.stages[to].label} (${label})`);
-    return `**${name}** — ${summary} ${connections.join(' · ')}`;
-  }));
+function projectDiagram(slug: string, detail = false) {
+  if (slug === 'pult') {
+    return blocks(
+      `### ${pult.caption}`, pult.summary, detail && pult.explanation,
+      'RemoteKeyInject frames before encryption on port 6466 (hexadecimal)',
+      list(Object.entries(pult.keys).map(([key, code]) =>
+        `${key} (Android key ${code}) — \`${tapFrame(key as RemoteKey).join(' ')}\``)),
+    );
+  }
+  if (slug !== 'localizr') return;
+
+  const { caption, stages, scenarios } = localizr;
+  return blocks(
+    `### ${caption}`,
+    list(scenarios.map(({ name, summary }, index) => {
+      const connections = scenarioLinks(index as ScenarioIndex).map(({ from, to, label }) =>
+        `${stages[from].label} → ${stages[to].label} (${label})`);
+      return `**${name}** — ${summary} ${connections.join(' · ')}`;
+    })),
+    detail && list(stages.map(stage => `**${stage.label}** (${stage.tag}) — ${stage.description}`)),
+  );
 }
 
 function projects() {
   return blocks(
     '# Projects', projectsIntroduction,
-    ...publishedProjects.map(({ name, slug, oneLiner, status, technologyLine }) => {
-      const diagram = getProjectArchitecture(slug);
-      return blocks(
-        `## ${link(name, `/projects/${slug}`)}`, oneLiner, `Status: ${status} · ${technologyLine}`,
-        diagram && blocks(`### ${diagram.caption}`, diagramScenarios(diagram)),
-      );
-    }),
+    ...publishedProjects.map(({ name, slug, oneLiner, status, technologyLine }) => blocks(
+      `## ${link(name, `/projects/${slug}`)}`, oneLiner, `Status: ${status} · ${technologyLine}`,
+      projectDiagram(slug),
+    )),
   );
 }
 
 function projectDetail(project: ProjectCaseStudy) {
-  const diagram = getProjectArchitecture(project.slug);
   const { sectionHeadings, hardestDecisions, sourceUrl, liveUrl } = project;
   return blocks(
     `# ${project.name}`, project.oneLiner,
@@ -92,10 +104,8 @@ function projectDetail(project: ProjectCaseStudy) {
     sourceUrl && link('Source on GitHub', sourceUrl), liveUrl && link('Live site', liveUrl),
     `## ${sectionHeadings.motivation}`, project.problem, project.motivationAudience,
     `## ${sectionHeadings.mechanism}`, list([...project.approach, ...project.constraints]),
-    diagram && blocks(
-      `### ${diagram.caption}`, diagramScenarios(diagram),
-      list(diagram.stages.map(stage => `**${stage.label}** (${stage.tag}) — ${[stage.description, stage.alternateDescription].filter(Boolean).join(' ')}`)),
-    ),
+    project.commands && list(project.commands.map(({ label, command }) => `${label} — \`${command}\``)),
+    projectDiagram(project.slug, true),
     hardestDecisions.length > 0 && blocks(`## ${sectionHeadings.decisions}`, list(hardestDecisions)),
     link('All projects', '/projects'),
   );

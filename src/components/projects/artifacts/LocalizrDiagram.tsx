@@ -1,23 +1,19 @@
 'use client';
 
 import { useId, useState, type ReactNode } from 'react';
-import { scenarioLinks, type ProjectArchitecture, type ScenarioIndex } from './projectArchitectures';
-import { ProjectDrawing } from './ProjectDrawing';
-import styles from './ProjectArchitectureArtifact.module.css';
+import { localizr, scenarioLinks, type ScenarioIndex } from './localizr';
+import { Translation } from './ProjectDrawing';
+import styles from './LocalizrDiagram.module.css';
 
-export function ProjectArchitectureArtifact({ architecture, preview }: {
-  architecture: ProjectArchitecture;
-  preview: boolean;
-}) {
+export function LocalizrDiagram({ preview }: { preview: boolean }) {
   const id = useId();
   const captionId = preview ? id : 'architecture';
-  const { caption, stages, scenarios } = architecture;
+  const { caption, stages, scenarios } = localizr;
   const [choice, setChoice] = useState<ScenarioIndex>(0);
   const [selected, setSelected] = useState(0);
   const [revision, setRevision] = useState(0);
-  const route = scenarioLinks(architecture, choice);
+  const route = scenarioLinks(choice);
   const inspected = stages[selected];
-  const hasAlternatePath = architecture.links.some(link => link.only !== undefined);
 
   function choose(index: ScenarioIndex, stage: number = scenarios[index].inspect) {
     setChoice(index);
@@ -30,10 +26,9 @@ export function ProjectArchitectureArtifact({ architecture, preview }: {
     const active = route.some(link => link.from === index || link.to === index);
     const next = active ? choice : choice === 0 ? 1 : 0;
     const description = `${id}-${stage.id}`;
-    // Replay the line trace without remounting a focused button or a photograph.
-    const replay = architecture.slug === 'localizr' || architecture.slug === 'pult' || architecture.slug === 'uptick';
+    // Replay the trace without remounting a focused button.
     const diagramLabel = (
-      <span id={description} key={replay ? revision : undefined}>
+      <span id={description} key={revision}>
         {content}
         {!preview && !active && <span className={styles.srOnly}>Switches to {scenarios[next].name}.</span>}
       </span>
@@ -57,7 +52,7 @@ export function ProjectArchitectureArtifact({ architecture, preview }: {
         {preview ? <span className={styles.srOnly} id={id}>{caption}</span> : (
           <div>
             <h2 id={captionId}>{caption}</h2>
-            <p>Choose a step for details.{hasAlternatePath && ' Dimmed steps switch paths.'}</p>
+            <p>Choose a step for details. Dimmed steps switch paths.</p>
           </div>
         )}
         <div className={styles.options} role="radiogroup" aria-label={`${caption} scenarios`}>
@@ -71,7 +66,7 @@ export function ProjectArchitectureArtifact({ architecture, preview }: {
       </figcaption>
       <div className={styles.body} role="group" aria-label={`${caption} diagram`}>
         <div className={styles.drawing} data-run={revision || undefined}>
-          <ProjectDrawing kind={architecture.slug} alternate={choice === 1} step={step} />
+          <Translation alternate={choice === 1} step={step} />
           <ul className={styles.srOnly} aria-label="Connections">
             {route.map(({ from, to, label }) => (
               <li key={`${from}-${to}`}>{stages[from].label} to {stages[to].label} ({label})</li>
@@ -83,7 +78,7 @@ export function ProjectArchitectureArtifact({ architecture, preview }: {
             <>
               <span className={styles.tag}>{inspected.tag}</span>
               <h3>{inspected.label}</h3>
-              <p>{choice === 1 ? inspected.alternateDescription ?? inspected.description : inspected.description}</p>
+              <p>{inspected.description}</p>
             </>
           )}
         </div>

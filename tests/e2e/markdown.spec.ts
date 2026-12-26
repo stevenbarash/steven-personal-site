@@ -1,5 +1,5 @@
 import { expect, test, type APIRequestContext } from '@playwright/test';
-import { getProjectArchitecture } from '../../src/components/projects/artifacts/projectArchitectures';
+import { localizr } from '../../src/components/projects/artifacts/localizr';
 import { siteConfig } from '../../src/constants/site';
 import { contactContent } from '../../src/content/contact';
 import { galleryPhotos } from '../../src/content/photography';
@@ -119,6 +119,7 @@ test('Markdown preserves the experience, contact details, and photo descriptions
 
 test('the Markdown index leads to published design notes, never draft or unknown projects', async ({ request }) => {
   const index = await markdown(request, '/projects');
+  expect(index.match(/^### .+$/gm)).toEqual(['### Where a translation goes', '### What a tap sends']);
   for (const project of publishedProjects) {
     const path = `/projects/${project.slug}`;
     expect(index).toContain(`[${project.name}](${siteConfig.canonicalOrigin}${path})`);
@@ -126,14 +127,21 @@ test('the Markdown index leads to published design notes, never draft or unknown
     expect(detail).toContain(`# ${project.name}\n`);
     expect(detail).toContain(project.problem);
     expect(detail).toContain(project.limitations);
-    const diagram = getProjectArchitecture(project.slug)!;
-    for (const scenario of diagram.scenarios) {
-      expect(index).toContain(scenario.summary);
-      expect(detail).toContain(scenario.summary);
-    }
-    for (const stage of diagram.stages) {
-      expect(detail).toContain(stage.description);
-      if (stage.alternateDescription) expect(detail).toContain(stage.alternateDescription);
+    if (project.slug === 'localizr') {
+      for (const scenario of localizr.scenarios) {
+        expect(index).toContain(scenario.summary);
+        expect(detail).toContain(scenario.summary);
+      }
+      for (const stage of localizr.stages) expect(detail).toContain(stage.description);
+    } else if (project.slug === 'pult') {
+      for (const text of [detail, index]) {
+        expect(text).toContain('RemoteKeyInject');
+        expect(text).toContain('Right (Android key 22) — `06 52 04 08 16 10 03`');
+      }
+      expect(detail).toContain('pairing on port 6467');
+    } else {
+      expect(detail).not.toMatch(/^### /m);
+      if (project.slug === 'bike-cli') expect(detail).toContain('`bike wear --format csv`');
     }
     if (project.sourceUrl) expect(detail).toContain(`(${project.sourceUrl})`);
     if (project.liveUrl) expect(detail).toContain(`(${project.liveUrl})`);
