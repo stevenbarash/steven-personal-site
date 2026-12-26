@@ -25,7 +25,7 @@ src/app/
 
 `src/components/layout/PortfolioLayout.tsx` owns public navigation and document chrome. `PortfolioProviders.tsx` owns the public theme preference and scoped Once UI layout context. `PortfolioProjectIndex.tsx` and `PortfolioProjectDetail.tsx` render retained project documents. `DesktopEnvironment.tsx` and `src/components/ui/win95/` own desktop state and retro interaction. Shared facts live in `src/content` and `src/data`.
 
-`src/components/projects/artifacts/projectArchitectures.ts` defines stages, connections and two scenarios per project. The index, case studies and Markdown renderers share these records. `ProjectArchitectureArtifact` handles local selection and keyboard controls. Its CSS module lays out the same illustrated stages in one or two rows.
+`src/components/projects/artifacts/projectArchitectures.ts` defines stages, connections and two scenarios per project. The index, case studies and Markdown renderers share these records. `ProjectArchitectureArtifact` handles local selection and keyboard controls. `ProjectDrawing` renders the project-specific visual with the same stage controls in the writeup and a compact preview on the index.
 
 `src/components/photos/PhotoMedia.tsx` renders one responsive masonry grid and a shared Once UI `PhotoViewer` with filename-based `?photo=` links. The gallery uses the Next image adapter. While open, the viewer's body portal inherits the portfolio theme, the page stays locked, and closing returns focus to the displayed photo's thumbnail.
 

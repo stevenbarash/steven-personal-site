@@ -24,7 +24,7 @@
 
 .projectList {
   display: grid;
-  gap: 64px;
+  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -32,8 +32,11 @@
 
 .projectPreview {
   display: grid;
-  justify-items: start;
-  gap: 20px;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 80px);
+  padding-block: 44px 56px;
+  border-top: 1px solid var(--neutral-alpha-medium);
 }
 
 .previewContent {
@@ -169,8 +172,11 @@
 
 .notFound {
   display: grid;
-  justify-items: start;
-  gap: 20px;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(32px, 6vw, 80px);
+  padding-block: 44px 56px;
+  border-top: 1px solid var(--neutral-alpha-medium);
   padding-block: 80px 112px;
 }
 
@@ -187,11 +193,11 @@
     margin-bottom: 32px;
   }
 
-  .projectList {
-    gap: 40px;
+  .projectPreview {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 24px 36px;
+    gap: 16px;
   }
-
-  .projectPreview { gap: 16px; }
   .previewContent { gap: 12px; }
 
   .previewContent .facts {

@@ -70,7 +70,6 @@ rounded:
   navigation: "24px"
   nav-item: "20px"
   dock-item: "12px"
-  diagram-node: "8px"
   portrait: "50%"
   desktop: "0px"
 spacing:
@@ -113,8 +112,6 @@ components:
   contact-service:
     rounded: "{rounded.surface}"
     padding: "12px 16px"
-  project-diagram:
-    rounded: "{rounded.surface}"
   photography:
     rounded: "{rounded.surface}"
   start-face:
@@ -168,23 +165,22 @@ Breakpoints are inclusive maximum widths. They belong to individual components:
 | 1024px | Header switches from three balanced tracks to two. |
 | 850px | Résumé sidebar narrows from 208px to 180px. Skills stack. |
 | 768px | Gallery and homepage background columns stack. Homepage section gaps shrink. Desktop navigation still fits at exactly 768px. |
-| 767px | Dock replaces sticky navigation. Theme switch moves to the header. Use mobile gutters, smaller type and pinned Windows 95 windows. |
+| 767px | Project diagrams stack with their notes. Dock replaces sticky navigation. Theme switch moves to the header. Use mobile gutters, smaller type and pinned Windows 95 windows. |
 | 640px | Résumé profile moves above the chronology. Contact links stack. |
-| 639px | Diagram explanation moves below the drawing. |
 | 500px | Windows 95 Home and Contact lists become single-column. |
 | 374px | Stack the two full-width hero actions instead of sharing a row. |
 
 ## Elevation & Depth
 
 - **Navigation:** Once UI glass gives both bars a lit rim over the cyan wash. Fade content beneath the mobile dock. Use opaque surfaces for reduced transparency or increased contrast.
-- **Reading sections:** Use space and thin separators. Reserve bordered surfaces for contact links, the email close and diagrams.
+- **Reading sections:** Use space and thin separators. Reserve bordered surfaces for contact links and the email close.
 - **Windows 95:** Use two inset bevel steps. Reverse the edges and offset the face when pressed.
 
-The visible hero settles upward by 8px over 360ms without blurring the text. Changing a scenario or selecting a stage sends one short pulse along the active route. Diagrams are still on load. Reduced motion removes these effects, transitions and smooth scrolling.
+The visible hero settles upward by 8px over 360ms without blurring the text. Changing a scenario or selecting a stage traces the arrows in sequence diagrams and highlights the resolved version in Uptick. Diagrams are still on load. Reduced motion removes these effects, transitions and smooth scrolling.
 
 ## Shapes
 
-Use pill shapes for both navigation bars and their cyan selection. Keep the existing radius for large actions. Use the surface radius for photos, contact rows and diagram panels. Only the portrait gets a circular crop. Keep Windows 95 chrome square and the rounded S from `src/app/icon.svg` legible at favicon size.
+Use pill shapes for both navigation bars and their cyan selection. Keep the existing radius for large actions. Use the surface radius for photos and contact rows. Only the portrait gets a circular crop. Keep Windows 95 chrome square and the rounded S from `src/app/icon.svg` legible at favicon size.
 
 ## Components
 
@@ -206,7 +202,7 @@ Pair a sticky profile with three recent employers and expandable earlier roles. 
 
 ### Project diagrams
 
-On the index, keep a single title link above each interactive preview. Keep status and technology labels beside their values on phones. Each diagram pairs four SVG illustrations with labeled arrows on a dotted canvas. Let readers compare two scenarios, dimming any stages the chosen path skips. Fold the path into two rows on phones and keep independent processes separate.
+On the index, pair each project summary with its diagram. Keep the title as a single link and stack the diagram below the summary on phones. Use the page background, fine rules and two underlined scenario choices. Let the project determine the drawing. Use sequence diagrams for requests and device messages, a matted photograph for Art Mode, version lookups for Uptick, a command reference for bike-cli and a branching route for the site. Use monospace only for actual syntax, commands and identifiers.
 
 The writeups also let readers inspect stages by pointer or keyboard. Underline the selected label in the theme accent and update the polite, atomic explanation. Keep the keyboard focus outline distinct from selection. Selecting a skipped stage switches to its scenario.
 

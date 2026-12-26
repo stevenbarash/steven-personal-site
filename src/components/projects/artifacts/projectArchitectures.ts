@@ -15,24 +15,24 @@ interface Scenario {
   inspect: Position;
 }
 
-interface Stage<Id extends string> {
-  id: Id;
+interface Stage {
+  id: string;
   label: string;
   tag: string;
   description: string;
   alternateDescription?: string;
 }
 
-interface Architecture<Id extends string> {
+interface Architecture {
   caption: string;
-  stages: readonly [Stage<Id>, Stage<Id>, Stage<Id>, Stage<Id>];
+  stages: readonly [Stage, Stage, Stage, Stage];
   links: readonly Connection[];
   scenarios: readonly [Scenario, Scenario];
 }
 
 const architectures = {
   localizr: {
-    caption: 'From translation request to local history',
+    caption: 'Where a translation goes',
     stages: [
       {
         id: 'request', label: 'Choose a dialect', tag: 'Browser',
@@ -58,7 +58,7 @@ const architectures = {
       { from: 1, to: 3, only: 1, label: 'Cache hit' },
     ],
     scenarios: [
-      { name: 'New translation', inspect: 2, summary: 'The API streams the model’s reply. Non-Latin text gets a second pass for pronunciation.' },
+      { name: 'New translation', inspect: 2, summary: 'The API streams the reply back to the browser. Non-Latin text gets a second pass for pronunciation.' },
       { name: 'Cache hit', inspect: 1, summary: 'The API still checks the session and dialect, then returns the saved translation without a model call.' },
     ],
   },
@@ -103,7 +103,7 @@ const architectures = {
       },
       {
         id: 'pair', label: 'Pair once', tag: 'Port 6467',
-        description: 'Enter the six-character code shown on the TV. Pult verifies it over the pairing connection on port 6467. The iPhone keeps its identity in Keychain.',
+        description: 'On port 6467, Pult and the TV agree on the pairing options and configuration. The TV then shows a six-character code. Once you enter it, the iPhone keeps its identity in Keychain.',
       },
       {
         id: 'connect', label: 'Open a session', tag: 'Port 6466',
@@ -111,7 +111,7 @@ const architectures = {
       },
       {
         id: 'control', label: 'Control the TV', tag: 'Local network',
-        description: 'Pult encodes button presses and app links as protobuf messages and sends them directly to the TV. If a send fails, Pult can reconnect and retry once.',
+        description: 'For a button press, Pult sends a RemoteKeyInject protobuf message with the key code and direction. App links use a separate message. If a send fails, Pult can reconnect and retry once.',
       },
     ],
     links: [
@@ -126,16 +126,16 @@ const architectures = {
     ],
   },
   uptick: {
-    caption: 'Extension and analysis path',
+    caption: 'Which version does Uptick check?',
     stages: [
       {
         id: 'manifest', label: 'Open a manifest', tag: 'Zed extension',
-        description: 'When you open a dependency file, the extension starts the Rust language server. Zed sends the file and subsequent edits over the Language Server Protocol.',
+        description: 'Open a manifest in Zed and the extension starts the Rust language server. In this example, package.json allows versions of demo from 1.2.0 up to, but excluding, 2.0.0.',
       },
       {
         id: 'parse', label: 'Read versions', tag: 'Rust language server',
-        description: 'The server parses six formats, including package.json and Cargo.toml. When a supported lockfile pins a package, Uptick uses that version for advisory checks.',
-        alternateDescription: 'Without a usable lockfile pin, the server tries the minimum version allowed by the manifest. An advisory for that version may not apply to the installed package.',
+        description: 'A supported lockfile gives Uptick an exact version to check. In this example, the manifest allows ^1.2.0 and the lockfile pins 1.2.4.',
+        alternateDescription: 'Without a usable lockfile pin, the server tries the minimum version allowed by the manifest. Here that’s 1.2.0. The installed package may differ.',
       },
       {
         id: 'lookup', label: 'Check packages', tag: 'Registries and OSV',
@@ -152,8 +152,8 @@ const architectures = {
       { from: 2, to: 3, label: 'Hints' },
     ],
     scenarios: [
-      { name: 'Lockfile pin', inspect: 1, summary: 'OSV checks the exact version from a supported lockfile. The registry supplies the latest release separately.' },
-      { name: 'No pin', inspect: 1, summary: 'Without a pin, Uptick tries the minimum version allowed by the manifest. The installed version may differ.' },
+      { name: 'Lockfile pin', inspect: 1, summary: 'In this example, the lockfile pins 1.2.4. Uptick checks that version against OSV, even though the range starts at 1.2.0.' },
+      { name: 'No pin', inspect: 1, summary: 'Without a pin, Uptick checks the lowest version the range allows. Here that’s 1.2.0, which may differ from the installed version.' },
     ],
   },
   'bike-cli': {
@@ -169,7 +169,7 @@ const architectures = {
       },
       {
         id: 'sync', label: 'Sync rides', tag: 'bike sync',
-        description: 'The optional Strava sync imports bikes and activities into a local file. The weather commands run independently of that sync.',
+        description: 'By default, bike sync requests the last 30 days of Strava activities in pages of up to 200. It saves each ride locally and links it to a bike when the gear ID matches.',
       },
       {
         id: 'stats', label: 'Total the week', tag: 'bike stats week',
@@ -194,11 +194,11 @@ const architectures = {
       },
       {
         id: 'public', label: 'Public projects', tag: '/projects',
-        description: 'The public index pairs each project summary with an interactive diagram. The project title links to the full design notes.',
+        description: 'The public index pairs each summary with a diagram. For example, the Pult title links to /projects/pult.',
       },
       {
         id: 'desktop', label: 'Project Explorer', tag: '/desktop',
-        description: 'The Windows 95 desktop presents those same entries as folders. Opening a folder follows the same link as the public index.',
+        description: 'The Windows 95 desktop presents the same entries as folders. Opening the Pult folder takes you to /projects/pult.',
       },
       {
         id: 'detail', label: 'Design notes', tag: '/projects/[slug]',
@@ -216,17 +216,15 @@ const architectures = {
       { name: 'Windows 95', inspect: 2, summary: 'Project Explorer reads the same catalog. Opening a folder leads to the same public URL.' },
     ],
   },
-} as const satisfies Record<string, Architecture<string>>;
-
-export type StageId = (typeof architectures)[keyof typeof architectures]['stages'][number]['id'];
-
-export type ProjectArchitecture = Architecture<StageId>;
+} as const satisfies Record<string, Architecture>;
 
 type ArchitectureSlug = keyof typeof architectures;
+export type ProjectArchitecture = Architecture & { slug: ArchitectureSlug };
 
 export function getProjectArchitecture(slug: string): ProjectArchitecture | undefined {
   if (Object.prototype.hasOwnProperty.call(architectures, slug)) {
-    return architectures[slug as ArchitectureSlug];
+    const key = slug as ArchitectureSlug;
+    return { ...architectures[key], slug: key };
   }
 }
 

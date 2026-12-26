@@ -13,10 +13,10 @@ const expectedProjects = [
 
 const expectedSlugs = expectedProjects.map(({ slug }) => slug);
 const previewExpectations = [
-  ['localizr', 'From translation request to local history'],
+  ['localizr', 'Where a translation goes'],
   ['hisense-canvas-art-import', 'From image to native Art Mode'],
   ['pult', 'Pairing and control path'],
-  ['uptick', 'Extension and analysis path'],
+  ['uptick', 'Which version does Uptick check?'],
   ['bike-cli', 'Ride forecasts and activity history'],
   ['personal-site', 'One project catalog, two interfaces'],
 ] as const;
@@ -98,10 +98,10 @@ test('project detail has an accessible article, breadcrumb, and safe source dest
 });
 
 const architectureExpectations = [
-  ['localizr', 'From translation request to local history', 'Choose a dialect', 'Check request', 'Localizr API', 'cached translation', 'Check request to Translate (Prompt)'],
+  ['localizr', 'Where a translation goes', 'Choose a dialect', 'Check request', 'Localizr API', 'cached translation', 'Check request to Translate (Prompt)'],
   ['hisense-canvas-art-import', 'From image to native Art Mode', 'Prepare images', 'Open TV upload', 'Art Mode', 'temporary upload address', 'Open TV upload to Upload images (QR link)'],
   ['pult', 'Pairing and control path', 'Choose a TV', 'Pair once', 'Port 6467', 'Keychain', 'Pair once to Open a session (Identity)'],
-  ['uptick', 'Extension and analysis path', 'Open a manifest', 'Read versions', 'Rust language server', 'lockfile', 'Read versions to Check packages'],
+  ['uptick', 'Which version does Uptick check?', 'Open a manifest', 'Read versions', 'Rust language server', 'lockfile', 'Read versions to Check packages'],
   ['bike-cli', 'Ride forecasts and activity history', 'Get forecast', 'Choose clothing', 'bike now · bike wear', 'Neither needs a Strava account', 'Get forecast to Choose clothing'],
   ['personal-site', 'One project catalog, two interfaces', 'Typed content', 'Public projects', '/projects', 'public index', 'Public projects to Design notes (Slug)'],
 ] as const;
@@ -124,7 +124,7 @@ for (const [slug, caption, firstStage, nextStage, nextTag, description, connecti
     await page.keyboard.press('Enter');
     await expect(figure.getByRole('heading', { level: 3, name: nextStage })).toBeVisible();
     await expect(figure.locator('[aria-live="polite"]')).toContainText(description);
-    await expect(diagram.getByText(nextTag, { exact: true })).toBeVisible();
+    await expect(diagram.locator('[aria-live]').getByText(nextTag, { exact: true })).toBeVisible();
     await expect(first).toHaveAttribute('aria-pressed', 'false');
     await expect(next).toHaveAttribute('aria-pressed', 'true');
     await expect(next).toBeFocused();
@@ -143,7 +143,11 @@ test('cache hits bypass the provider and selecting it restores the full path', a
     'Check request to Save to history (Cache hit)',
   ]);
   await expect(figure.getByRole('button', { name: 'Check request' })).toHaveAttribute('aria-pressed', 'true');
-  await figure.getByRole('button', { name: 'Translate' }).click();
+  const provider = figure.getByRole('button', { name: 'Translate' });
+  await provider.focus();
+  await page.keyboard.press('Enter');
+  await expect(provider).toBeFocused();
+  await expect(provider).toHaveAttribute('aria-pressed', 'true');
   await expect(figure.getByRole('radio', { name: 'New translation' })).toBeChecked();
   await expect(figure.getByRole('listitem')).toHaveCount(3);
   await expect(figure.locator('[aria-live]')).toContainText('phonetic reading');
@@ -158,6 +162,9 @@ test('a saved TV skips pairing and still sends commands through the session', as
     'Open a session to Control the TV (Protobuf)',
   ]);
   await expect(figure.locator('[aria-live]')).toContainText('mutual TLS');
+  await expect(figure.getByText('6466', { exact: true })).toBeVisible();
+  await expect(figure.getByText('6467', { exact: true })).toHaveCount(0);
+  await expect(figure.getByText('RemoteKeyInject', { exact: true })).toBeVisible();
 });
 
 test('switching the version source updates the inspected stage without moving it', async ({ page }) => {
@@ -166,9 +173,11 @@ test('switching the version source updates the inspected stage without moving it
   const parse = figure.getByRole('button', { name: 'Read versions' });
   await parse.click();
   await expect(figure.locator('[aria-live]')).toContainText('supported lockfile');
+  await expect(figure.getByText('demo@1.2.4', { exact: true })).toBeVisible();
   await figure.getByText('No pin', { exact: true }).click();
   await expect(parse).toHaveAttribute('aria-pressed', 'true');
   await expect(figure.locator('[aria-live]')).toContainText('minimum version');
+  await expect(figure.getByText('demo@1.2.0', { exact: true })).toBeVisible();
   await expect(figure.getByRole('listitem').nth(1)).toHaveText('Read versions to Check packages (Minimum)');
 });
 
