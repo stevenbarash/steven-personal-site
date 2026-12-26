@@ -135,7 +135,13 @@ test('the Markdown index leads to published design notes, never draft or unknown
       for (const stage of localizr.stages) expect(detail).toContain(stage.description);
     } else if (project.slug === 'pult') {
       for (const text of [detail, index]) {
-        expect(text).toContain('RemoteKeyInject');
+        expect(text).toContain('What the codes mean');
+        expect(text).toContain('Each pair of digits is one byte.');
+        expect(text).toContain('`06` — Six more bytes follow.');
+        expect(text).toContain('`52 04` — 52 identifies a button press (RemoteKeyInject).');
+        expect(text).toContain('`08 16` — 08 marks the button number. For Right, 16 in hex means 1 × 16 + 6 = 22.');
+        expect(text).toContain('`10 03` — 10 marks the type of press. 03 means a short tap.');
+        expect(text).toContain('The TV listens for commands on port 6466.');
         expect(text).toContain('Right (Android key 22) — `06 52 04 08 16 10 03`');
       }
       expect(detail).toContain('pairing on port 6467');

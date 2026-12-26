@@ -146,6 +146,11 @@
   margin-top: 4px;
 }
 
+/* A long button label must not widen the grid that holds the diagram. */
+.actions a, .document .back {
+  white-space: normal;
+}
+
 .prose {
   gap: 40px;
   max-width: 75ch;

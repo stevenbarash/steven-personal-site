@@ -47,8 +47,14 @@ test('project index exposes published case-study destinations and registered pre
   await expect(translation.locator('[aria-live]')).toContainText('without a model call');
 
   const remote = page.getByRole('figure', { name: 'What a tap sends' });
+  await expect(remote.getByText('Android key 22 is 16 in hex.')).toBeVisible();
+  const guide = remote.locator('details');
+  await expect(guide.locator('dl')).toBeHidden();
+  await guide.getByText('What the codes mean').click();
+  await expect(guide.getByText(/For Right, 16 in hex/)).toBeVisible();
   await remote.getByRole('button', { name: 'Down' }).click();
   await expect(remote.getByRole('status')).toContainText('Down, Android key 20, hex 14. Photo 5');
+  await expect(guide.getByText(/For Down, 14 in hex means 1 × 16 \+ 4 = 20/)).toBeVisible();
   await expect(translation.getByRole('radio', { name: 'Cache hit' })).toBeChecked();
 });
 
@@ -138,31 +144,61 @@ test('Pult shows the framed key message and moves the simulated TV selection', a
   await page.goto('/projects/pult#architecture');
   const figure = page.getByRole('figure', { name: 'What a tap sends' });
   const select = figure.getByRole('button', { name: 'OK' });
-  const message = figure.getByText('RemoteKeyInject', { exact: true });
+  const message = figure.getByText('Pult sends “Right”', { exact: true });
+  const guide = figure.locator('details');
+  await expect(guide.getByText(/Each pair of digits is one byte/)).toBeVisible();
+  await expect(guide.getByRole('definition')).toHaveText([
+    'Six more bytes follow.',
+    /52 identifies a button press .*04 gives its size in bytes/,
+    /08 marks the button number.*For Right, 16 in hex means 1 × 16 \+ 6 = 22/,
+    /10 marks the type of press.*03 means a short tap/,
+  ]);
+  await expect(guide).toContainText('The TV listens for commands on port 6466');
   const control = figure.getByRole('group', { name: 'iPhone remote' });
   const photos = figure.locator('img:visible');
   await expect(photos).toHaveCount(6);
   const dial = await control.boundingBox();
-  const packet = await message.locator('..').boundingBox();
+  const packet = await message.locator('../..').boundingBox();
   const screen = await photos.first().boundingBox();
   expect(packet!.x).toBeGreaterThan(dial!.x + dial!.width);
   expect(packet!.x + packet!.width).toBeLessThan(screen!.x);
   await expect(figure.getByRole('status')).toContainText('Photo 2 of 6 selected');
   await select.focus();
-  for (const [key, hex, location] of [
-    ['ArrowDown', '14', 'Photo 5'], ['ArrowRight', '16', 'Photo 6'],
-    ['ArrowUp', '13', 'Photo 3'], ['ArrowLeft', '15', 'Photo 2'], ['Enter', '17', 'Photo 2 of 6 open'],
-  ]) {
-    await page.keyboard.press(key);
+  for (const [key, number, hex, location] of [
+    ['Down', 20, '14', 'Photo 5'], ['Right', 22, '16', 'Photo 6'],
+    ['Up', 19, '13', 'Photo 3'], ['Left', 21, '15', 'Photo 2'], ['OK', 23, '17', 'Photo 2 of 6 open'],
+  ] as const) {
+    await page.keyboard.press(key === 'OK' ? 'Enter' : 'Arrow' + key);
     await expect(select).toBeFocused();
     await expect(figure.getByRole('status')).toContainText(location);
-    await expect(figure.locator('code')).toHaveText(['RemoteKeyInject', '06', '52 04', '08 ' + hex, '10 03', hex]);
+    await expect(figure.getByText(`Pult sends “${key}”`)).toBeVisible();
+    await expect(figure.getByText(`Android key ${number} is ${hex} in hex.`)).toBeVisible();
+    const groups = ['06', '52 04', '08 ' + hex, '10 03'];
+    await expect(figure.locator('div > span > code')).toHaveText(groups);
+    await expect(figure.locator('code b')).toHaveText(hex);
+    await expect(guide.getByRole('term')).toHaveText(groups);
+    await expect(guide).toContainText(`For ${key}, ${hex} in hex means 1 × 16 + ${number - 16} = ${number}.`);
   }
   await expect(photos).toHaveCount(1);
   await select.click();
   await expect(photos).toHaveCount(6);
   await expect(page.getByRole('article')).toContainText('pairing on port 6467');
   await expect(page.getByRole('article')).toContainText('mutual TLS connection on port 6466');
+});
+
+test('Pult keeps the codes below the remote and TV when text is enlarged', async ({ page }) => {
+  await page.goto('/projects/pult#architecture');
+  const figure = page.getByRole('figure', { name: 'What a tap sends' });
+  for (const [width, fontSize] of [[900, 24], [320, 32]]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.evaluate(size => { document.documentElement.style.fontSize = size + 'px'; }, fontSize);
+    const message = await figure.getByText('Pult sends “Right”').boundingBox();
+    for (const control of [figure.getByRole('group', { name: 'iPhone remote' }), figure.locator('img').last()]) {
+      const bounds = await control.boundingBox();
+      expect(message!.y).toBeGreaterThan(bounds!.y + bounds!.height);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
 });
 
 test('bike-cli keeps copyable commands in the writeup', async ({ page }) => {
@@ -194,6 +230,8 @@ test.describe('touch architecture diagrams', () => {
       } else {
         await figure.getByRole('button', { name: 'Left' }).tap();
         await expect(figure.getByRole('status')).toContainText('Photo 1');
+        await expect(figure.getByText('Android key 21 is 15 in hex.')).toBeVisible();
+        await expect(figure.getByText(/For Left, 15 in hex/)).toBeVisible();
       }
       expect(await figure.evaluate(node => node.getAnimations({ subtree: true }).length)).toBe(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);

@@ -64,11 +64,18 @@ function resume() {
 
 function projectDiagram(slug: string, detail = false) {
   if (slug === 'pult') {
+    const example = tapFrame('Right');
     return blocks(
-      `### ${pult.caption}`, pult.summary, detail && pult.explanation,
-      'RemoteKeyInject frames before encryption on port 6466 (hexadecimal)',
-      list(Object.entries(pult.keys).map(([key, code]) =>
-        `${key} (Android key ${code}) — \`${tapFrame(key as RemoteKey).join(' ')}\``)),
+      `### ${pult.caption}`, pult.summary,
+      `**${pult.guide}**`, pult.explanation,
+      '**A tap on Right**',
+      list(example.fields.map(({ bytes, meaning }) => `\`${bytes.join(' ')}\` — ${meaning}`)),
+      pult.connection,
+      '**Messages before encryption**',
+      list(Object.keys(pult.keys).map(key => {
+        const { number, fields } = tapFrame(key as RemoteKey);
+        return `${key} (Android key ${number}) — \`${fields.flatMap(field => field.bytes).join(' ')}\``;
+      })),
     );
   }
   if (slug !== 'localizr') return;

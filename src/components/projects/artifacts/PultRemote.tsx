@@ -30,7 +30,7 @@ export function PultRemote({ photos, preview }: Props) {
   const captionId = preview ? id : 'architecture';
   const [screen, setScreen] = useState({ index: 1, open: false, key: 'Right' as RemoteKey, taps: 0 });
   const { index, open, key, taps } = screen;
-  const [length, message, size, keyField, value, actionField, action] = tapFrame(key);
+  const { number, hex, fields } = tapFrame(key);
 
   function press(key: RemoteKey) {
     setScreen(previous => ({
@@ -81,7 +81,7 @@ export function PultRemote({ photos, preview }: Props) {
         </div>
         <div className={styles.link} aria-hidden="true">
           {taps > 0 && <i key={taps} />}
-          <span>Mutual TLS · 6466</span>
+          <span>Encrypted local connection</span>
         </div>
         <div className={styles.tv} aria-hidden="true">
           <div className={styles.screen} data-open={open}>
@@ -93,23 +93,36 @@ export function PultRemote({ photos, preview }: Props) {
           </div>
         </div>
         <div className={styles.packet}>
-          <code>RemoteKeyInject</code>
+          <div className={styles.command}>
+            <strong>Pult sends “{key}”</strong>
+            <span>Android key {number} is <b>{hex}</b> in hex.</span>
+          </div>
           <div className={styles.bytes}>
-            <span><code>{length}</code>Length</span>
-            <span><code>{message} {size}</code>Message</span>
-            <span><code>{keyField} <b>{value}</b></code>{key} · {pult.keys[key]}</span>
-            <span><code>{actionField} {action}</code>Tap</span>
+            {fields.map(({ bytes, label, isButton }) => (
+              <span key={bytes[0]} data-button={isButton}>
+                <code>{isButton ? <>{bytes[0]} <b>{hex}</b></> : bytes.join(' ')}</code>
+                {label}
+              </span>
+            ))}
           </div>
         </div>
       </div>
       <div className={styles.hidden} role="status" aria-atomic="true">
-        {key}, Android key {pult.keys[key]}, hex {value}. Photo {index + 1} of {photos.length} {open ? 'open' : 'selected'}. {photos[index].alt}
+        {key}, Android key {number}, hex {hex}. Photo {index + 1} of {photos.length} {open ? 'open' : 'selected'}. {photos[index].alt}
       </div>
-      {!preview && (
-        <p className={styles.description}>
-          {pult.explanation} For {key}, that’s {pult.keys[key]} in decimal and <code>{value}</code> in hex.
-        </p>
-      )}
+      <details className={styles.guide} open={!preview}>
+        <summary>{pult.guide}</summary>
+        <p>{pult.explanation}</p>
+        <dl>
+          {fields.map(({ bytes, meaning, isButton }) => (
+            <div key={bytes[0]} data-button={isButton}>
+              <dt><code>{bytes.join(' ')}</code></dt>
+              <dd>{meaning}</dd>
+            </div>
+          ))}
+        </dl>
+        <p>{pult.connection}</p>
+      </details>
     </figure>
   );
 }

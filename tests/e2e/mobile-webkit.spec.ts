@@ -49,7 +49,9 @@ test('Pult remote changes keys and opens the selected photo on mobile', async ({
   await figure.getByRole('button', { name: 'OK' }).tap();
   await expect(figure.getByRole('status')).toContainText('Photo 3 of 6 open');
   await expect(figure.locator('img:visible')).toHaveCount(1);
-  await expect(figure.locator('code').filter({ hasText: '08 17' })).toBeVisible();
+  await expect(figure.getByText('Android key 23 is 17 in hex.')).toBeVisible();
+  await expect(figure.getByRole('term').filter({ hasText: '08 17' })).toBeVisible();
+  await expect(figure.getByText(/For OK, 17 in hex/)).toBeVisible();
   await figure.getByRole('button', { name: 'OK' }).tap();
   await expect(figure.locator('img:visible')).toHaveCount(6);
 });
