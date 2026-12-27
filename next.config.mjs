@@ -27,6 +27,13 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: '/Steven-Barash-Resume.pdf',
+        headers: [
+          { key: 'Content-Disposition', value: 'attachment; filename="Steven-Barash-Resume.pdf"' },
+          { key: 'X-Robots-Tag', value: 'noindex, follow' },
+        ],
+      },
+      {
         source: '/(.*)',
         headers: [
           {

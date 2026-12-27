@@ -11,6 +11,7 @@
     "build": "pnpm run type-check && next build && node scripts/check-built-output.mjs",
     "start": "next start",
     "test": "playwright test",
+    "resume:pdf": "WRITE_RESUME_PDF=1 playwright test --project=chromium tests/e2e/resume-pdf.spec.ts --grep 'one-page print'",
     "lighthouse": "node scripts/lighthouse-local.mjs",
     "lint": "eslint .",
     "type-check": "next typegen && node node_modules/@typescript/native/lib/tsc.js --noEmit",

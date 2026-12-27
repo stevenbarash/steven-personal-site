@@ -1,6 +1,11 @@
 import { ResumeData } from '@/types';
 import { siteConfig } from '@/constants/site';
 
+export const resumeDownload = {
+  href: '/Steven-Barash-Resume.pdf',
+  label: 'Download 1-page PDF',
+} as const;
+
 export const resumeSkillGroups = [
   {
     name: 'Identity',
@@ -37,6 +42,12 @@ export const resumeSkillGroups = [
     ],
   },
 ] as const;
+
+export const oktaRecognition = {
+  award: 'Solutions Engineer of the Year FY23',
+  club: "President's Club",
+  years: [2022, 2023],
+};
 
 export const resumeData: ResumeData = {
   summary:
@@ -228,9 +239,8 @@ export const resumeData: ResumeData = {
   ],
 
   honors: [
-    'Solutions Engineer of the Year FY23, Okta',
-    "President's Club 2023, Okta",
-    "President's Club 2022, Okta",
+    `${oktaRecognition.award}, Okta`,
+    ...oktaRecognition.years.map(year => `${oktaRecognition.club} ${year}, Okta`).reverse(),
     'First Place Winner, Pitt Challenge Hackathon',
     'Second Place Winner, Pitt Blast Furnace Demo Day',
   ],

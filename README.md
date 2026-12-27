@@ -45,6 +45,12 @@ pnpm run lighthouse
 
 `pnpm run build` also scans deployable output for private material and stale public identities. The scanner supports standard Next output and Vercel's adapter layout, including `output/functions/*.prerender-fallback.*` and `output/static` within the build directory. It still requires all three output classes: rendered HTML, route payloads, and first-party JavaScript. Do not disable this check to work around deployment path differences.
 
+## One-page resume
+
+The full career history stays on `/resume`. Printing that page uses the same one-page layout as the downloadable PDF. `src/app/resume/PrintResume.tsx` selects recent roles, recognition, skills and education from the shared resume data.
+
+After changing print content or styles, run `pnpm run resume:pdf` with Playwright Chromium installed. It renders the production print view on US Letter and checks the page count before writing `public/Steven-Barash-Resume.pdf` and `tests/e2e/resume-pdf.sha256`. Review the PDF and commit both files together. The resume tests check the saved PDF against the print component, stylesheet, text and links. The published site serves the file directly without running a browser.
+
 ## Public routes
 
 - `/`

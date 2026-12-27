@@ -1,0 +1,87 @@
+.sheet { display: none; }
+
+@page resume {
+  size: letter;
+  margin: 0.48in 0.58in;
+}
+
+@media print {
+  html:has(body > .sheet), body:has(.sheet) {
+    /* The live theme sets the root color scheme, including the print margins. */
+    color-scheme: only light !important;
+    background: white !important;
+  }
+  body:has(.sheet) :global(.portfolio-site) { display: none; }
+
+  .sheet {
+    page: resume;
+    display: block;
+    --ink: #102839;
+    --accent: #006973;
+    font: 10.75pt/1.36 var(--font-portfolio), Arial, sans-serif;
+    color: #223847;
+    font-variant-ligatures: none;
+    print-color-adjust: exact;
+  }
+
+  .sheet * { font-family: inherit; }
+  .sheet strong { color: var(--ink); font-weight: 600; }
+  .sheet p, .sheet li { text-wrap: pretty; }
+  .skills { display: grid; grid-template-columns: 84pt 1fr; gap: 4pt 6pt; }
+  .skills dt { font-weight: 600; color: var(--ink); }
+
+  .masthead, .contact, .role {
+    display: flex;
+    align-items: baseline;
+    gap: 8pt;
+  }
+
+  .masthead {
+    justify-content: space-between;
+    line-height: 1.1;
+    font-size: 14pt;
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  .sheet h1 {
+    font-size: 31pt;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+
+  .contact {
+    margin-top: 8pt;
+    padding-bottom: 10pt;
+    justify-content: space-between;
+    border-bottom: 1.5pt solid var(--accent);
+    font-size: 10pt;
+  }
+
+  .contact a { color: var(--accent); }
+  .sheet .summary { margin-top: 11pt; line-height: 1.45; }
+
+  .sheet h2 {
+    display: flex;
+    align-items: center;
+    gap: 9pt;
+    margin: 15pt 0 7pt;
+    text-transform: uppercase;
+    font-size: 9.5pt;
+    font-weight: 650;
+    letter-spacing: 0.07em;
+    color: var(--accent);
+  }
+
+  .sheet h2::after { content: ''; flex: 1; border-bottom: 0.75pt solid #afc8cd; }
+  .sheet h3 { min-width: 61pt; font-size: 14pt; font-weight: 650; color: var(--ink); }
+  .job + .job { margin-top: 12pt; }
+  .job .role + .role { padding-left: 69pt; }
+  .job .role strong { font-weight: 500; }
+  .role span { margin-left: auto; color: #455c69; font-size: 10pt; font-variant-numeric: tabular-nums; }
+  .sheet ul { margin: 4pt 0 0; padding-left: 14pt; list-style-type: disc; }
+  .sheet li { padding-left: 1pt; }
+  .sheet li + li { margin-top: 2.5pt; }
+  .sheet li::marker { color: var(--accent); }
+}

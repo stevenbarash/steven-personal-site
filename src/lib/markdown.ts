@@ -9,7 +9,7 @@ import { homeIntro, homePhotoLinks, profileContent as profile } from '@/content/
 import { homepageProjects, projectsIntroduction, publishedProjects, type ProjectCaseStudy } from '@/content/projects';
 import { templateCredit } from '@/content/site';
 import { terminalCommands } from '@/data/profile';
-import { resumeData, resumeSkillGroups } from '@/data/resume';
+import { resumeData, resumeDownload, resumeSkillGroups } from '@/data/resume';
 import { getAppsForPlacement } from '@/features/desktop/app-catalog';
 import { getAppByLegacyAppId } from '@/features/desktop/navigation';
 import { decodeEmailHref } from '@/lib/email';
@@ -49,7 +49,8 @@ function resume() {
   const { contact, summary, experience, education, languages, honors } = resumeData;
   return blocks(
     `# Experience: ${profile.name}`, profile.location,
-    `${email} · ${link('LinkedIn', contact.linkedin)} · ${link('Website', contact.website)}`, summary,
+    `${email} · ${link('LinkedIn', contact.linkedin)} · ${link('Website', contact.website)}`,
+    link(resumeDownload.label, resumeDownload.href), summary,
     '## Career',
     ...experience.map(job => blocks(
       `### ${job.companyUrl ? link(job.company, job.companyUrl) : job.company}`,

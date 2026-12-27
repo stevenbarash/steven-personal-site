@@ -56,6 +56,20 @@
   font-size: 14px;
 }
 
+.contactLinks .download {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--brand-solid-strong);
+  color: var(--brand-on-solid-strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contactLinks .download:hover { background: var(--brand-solid-medium); }
+
 .content { min-width: 0; }
 .hero { margin-bottom: 56px; }
 
@@ -171,7 +185,7 @@
 .document summary:focus-visible { outline: 2px solid var(--brand-on-background-strong); outline-offset: 4px; border-radius: 4px; }
 
 @media (max-width: 850px) {
-  .document { grid-template-columns: 180px minmax(0, 1fr); gap: 32px; }
+  .document { grid-template-columns: 196px minmax(0, 1fr); gap: 32px; }
   .skillGroups { grid-template-columns: minmax(0, 1fr); }
 }
 

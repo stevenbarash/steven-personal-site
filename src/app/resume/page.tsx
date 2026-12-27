@@ -3,10 +3,11 @@ import Image from 'next/image';
 import { Button, Heading, SmartLink, Text } from '@once-ui-system/core';
 import { PortfolioLayout } from '@/components/layout/PortfolioLayout';
 import { profileContent } from '@/content/profile';
-import { resumeData, resumeSkillGroups } from '@/data/resume';
+import { resumeData, resumeDownload, resumeSkillGroups } from '@/data/resume';
 import { decodeEmailHref } from '@/lib/email';
 import { createPageMetadata } from '@/constants/site';
 import styles from './resume.module.css';
+import { PrintResume } from './PrintResume';
 
 const description = 'Experience, education, skills, languages, and honors for Steven Barash, Senior Solutions Engineer at Descope.';
 export const metadata: Metadata = createPageMetadata('/resume', 'Experience', description);
@@ -52,6 +53,15 @@ function RoleList({ job }: { job: (typeof resumeData.experience)[number] }) {
 
 export default function ResumePage() {
   return (
+    <>
+      <OnlineResume />
+      <PrintResume />
+    </>
+  );
+}
+
+function OnlineResume() {
+  return (
     <PortfolioLayout activeHref="/resume">
       <article className={styles.document}>
         <aside className={styles.profile} aria-label="Profile and contact">
@@ -66,6 +76,12 @@ export default function ResumePage() {
           <Text as="p" className={styles.name}>{profileContent.name}</Text>
           <Text as="p" className={styles.profileLocation}>{profileContent.location}</Text>
           <nav className={styles.contactLinks} aria-label="Resume contact links">
+            <a className={styles.download} href={resumeDownload.href} download>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+              </svg>
+              {resumeDownload.label}
+            </a>
             <Button size="s" variant="secondary" href={decodeEmailHref(resumeData.contact.email)}>
               {resumeData.contact.email}
             </Button>

@@ -110,6 +110,7 @@ test('only an explicit, preferred Markdown range opts in', async ({ request }) =
 test('Markdown preserves the experience, contact details, and photo descriptions and links', async ({ request }) => {
   const experience = await markdown(request, '/resume');
   expect(experience).toContain(resumeData.summary);
+  expect(experience).toContain(`[Download 1-page PDF](${siteConfig.canonicalOrigin}/Steven-Barash-Resume.pdf)`);
   for (const job of resumeData.experience) expect(experience).toContain(job.company);
   const contact = await markdown(request, '/contact');
   expect(contact).toContain(contactContent.introduction);
