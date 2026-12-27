@@ -70,6 +70,9 @@ test('focused Resume app exposes the same linked, roving resume tabs', async ({ 
 
   const focusedResumeTabs = page.getByRole('tablist', { name: 'Resume sections' });
   await expectTabRelationships(page, focusedResumeTabs, resumeTabs);
+  const experience = page.getByRole('tabpanel', { name: 'Experience' });
+  await expect(experience).toContainText('ID.me’s largest deal of the fiscal year');
+  await expect(experience).toContainText('President’s Club in 2022 and 2023');
   await expectResumeTabKeyboardNavigation(page, focusedResumeTabs);
   await expect(page.locator('img[src="/images/logos/descope.png"]')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Descope', exact: true })).toHaveAttribute('href', 'https://www.descope.com');

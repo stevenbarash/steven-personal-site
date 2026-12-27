@@ -22,7 +22,9 @@ test('one-page print view and downloadable resume stay in sync', async ({ page }
   await expect(print).toBeVisible();
   await expect(page.locator('.portfolio-site')).toBeHidden();
   await expect(print.getByRole('heading', { level: 3 })).toHaveText(['Descope', 'ID.me', 'Okta']);
-  await expect(print).toContainText('Solutions Engineer of the Year FY23');
+  await expect(print.getByText('ID.me’s largest deal of the fiscal year', { exact: true })).toBeVisible();
+  await expect(print).toContainText('Specialist Solutions Engineer of the Year FY23');
+  await expect(print).toContainText('President’s Club in 2022 and 2023');
   await expect(print).toContainText('University of Pittsburgh');
   await page.evaluate(async title => {
     document.title = title;

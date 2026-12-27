@@ -1,0 +1,73 @@
+.comparison {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.comparison h2 {
+  font-size: clamp(1.25rem, 3vw, 1.625rem);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.comparison fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.comparison p { font-size: .9375rem; color: var(--neutral-on-background-weak); }
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.choices label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--neutral-alpha-medium);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.choices input {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: var(--brand-on-background-medium);
+}
+
+.choices label:has(:checked) {
+  border-color: var(--brand-on-background-medium);
+  background: var(--brand-alpha-weak);
+  font-weight: 500;
+}
+.choices label:has(:focus-visible) { outline: 2px solid var(--brand-on-background-strong); outline-offset: 3px; }
+
+/* Native radios keep the examples usable before hydration and without JavaScript. */
+.choices label:has(input:not(:checked)) + dl { display: none; }
+.choices dl {
+  order: 1;
+  flex-basis: 100%;
+  display: grid;
+  gap: 16px;
+  margin: 16px 0 0;
+  padding-block: 20px;
+  border-block: 1px solid var(--neutral-alpha-medium);
+}
+
+.choices dt { font-size: .9375rem; color: var(--neutral-on-background-weak); }
+.choices dd { margin: 0; font-size: clamp(1.0625rem, 2.1vw, 1.25rem); text-wrap: balance; }
+.choices strong { color: var(--brand-on-background-medium); font-weight: 600; }
+
+@media (min-width: 768px) {
+  /* Leave the fixed navigation clear when arriving at #translation. */
+  .comparison { grid-template-columns: 1fr auto; margin-top: 84px; }
+  .links { grid-area: 1 / 2; }
+  .comparison fieldset { grid-column: 1 / -1; }
+  .choices dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .choices label { width: 100%; }
+}

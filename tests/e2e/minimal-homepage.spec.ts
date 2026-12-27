@@ -54,7 +54,8 @@ test('home features independent projects while the resume stays focused on exper
   await expect(projects.getByRole('article', { name: 'Localizr' })).toContainText('In Mexico');
   await expect(projects.getByRole('article', { name: 'Pult' })).toContainText('I lost my Google TV remote');
   await projects.getByRole('link', { name: 'Follow a translation through Localizr' }).click();
-  await expect(page).toHaveURL('/projects/localizr#architecture');
+  await expect(page).toHaveURL('/projects/localizr#translation');
+  await expect(page.getByRole('heading', { name: 'Spanish by region' })).toBeInViewport();
   await expect(page.getByRole('heading', { name: 'Where a translation goes' })).toBeInViewport();
   await expect(page.getByRole('heading', { name: 'How it works', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open the live site' })).toHaveAttribute('href', 'https://localizr.barash.me');

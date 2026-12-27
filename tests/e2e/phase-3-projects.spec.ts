@@ -144,8 +144,35 @@ test('project detail has an accessible article, breadcrumb, and safe source dest
   await expect(page.getByRole('link', { name: 'Open the live site' })).toHaveAttribute('href', siteConfig.canonicalOrigin);
 });
 
+test('Localizr compares regional Spanish before the diagram without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 768, height: 820 } });
+  try {
+    await page.goto('/projects/localizr#translation');
+    const region = page.getByRole('region', { name: 'Spanish by region' });
+    const live = region.getByRole('link', { name: 'Open the live site' });
+    await expect(live).toBeInViewport();
+    await live.click({ trial: true });
+    await expect(region.locator('dt:visible')).toHaveText(['Mexico', 'Colombia', 'Spain']);
+    const lines = region.locator('dd:visible');
+    await expect(lines).toHaveText(['¿Puedes abrir la cajuela?', '¿Puedes abrir el baúl?', '¿Puedes abrir el maletero?']);
+    expect(await lines.evaluateAll(nodes => nodes.map(node => node.getAttribute('lang')))).toEqual(['es-MX', 'es-CO', 'es-ES']);
+    const trunk = region.getByRole('radio', { name: 'Can you open the trunk?' });
+    const pen = region.getByRole('radio', { name: 'Can I borrow a pen?' });
+    await expect(trunk).toHaveAccessibleDescription(/cajuela.*baúl.*maletero/);
+    await trunk.press('ArrowRight');
+    await expect(pen).toBeChecked();
+    await expect(pen).toHaveAccessibleDescription(/pluma.*esfero.*boli/);
+    await expect(lines).toHaveText(['¿Me prestas una pluma?', '¿Me prestas un esfero?', '¿Me dejas un boli?']);
+    const diagram = page.getByRole('heading', { name: 'Where a translation goes' });
+    expect((await diagram.boundingBox())!.y).toBeGreaterThan((await lines.last().boundingBox())!.y);
+  } finally {
+    await page.close();
+  }
+});
+
 test('Localizr explains the selected stage with keyboard input', async ({ page }) => {
-  await page.goto('/projects/localizr');
+  await page.goto('/projects/localizr#architecture');
+  await expect(page.getByRole('heading', { name: 'Where a translation goes' })).toBeInViewport();
   const figure = page.getByRole('figure', { name: 'Where a translation goes' });
   const first = figure.getByRole('button', { name: 'Choose a dialect' });
   const next = figure.getByRole('button', { name: 'Check request' });

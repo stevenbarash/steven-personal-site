@@ -1,6 +1,7 @@
 import { Button, Column, Heading, SmartLink, Text } from '@once-ui-system/core';
 import type { ProjectCaseStudy } from '@/content/projects';
 import { ProjectArtifact } from '@/components/projects/artifacts/ProjectArtifact';
+import { LocalizrComparison } from './LocalizrComparison';
 import styles from './Projects.module.css';
 
 const formatStatus = (status: string) => `${status.charAt(0).toUpperCase()}${status.slice(1)}`;
@@ -15,6 +16,16 @@ function TextList({ items }: { items: string[] }) {
 
 export function PortfolioProjectDetail({ project }: { project: ProjectCaseStudy }) {
   const mechanismItems = [...project.approach, ...project.constraints];
+  const links = (
+    <div className={styles.actions} aria-label="Project links">
+      {project.sourceUrl && (
+        <Button href={project.sourceUrl} variant="secondary" size="l" target="_blank" rel="noopener noreferrer">
+          View source on GitHub
+        </Button>
+      )}
+      {project.liveUrl && <Button href={project.liveUrl} variant="primary" size="l">Open the live site</Button>}
+    </div>
+  );
 
   return (
     <div className={`portfolio-shell ${styles.page}`}>
@@ -37,14 +48,7 @@ export function PortfolioProjectDetail({ project }: { project: ProjectCaseStudy 
             {project.outcomes.map((outcome) => <Text as="p" variant="body-default-m" key={outcome}><strong>Where it stands:</strong> {outcome}</Text>)}
             {project.limitations && <Text as="p" variant="body-default-m" onBackground="neutral-weak"><strong>Limits:</strong> {project.limitations}</Text>}
           </Column>
-          <div className={styles.actions} aria-label="Project links">
-            {project.sourceUrl && (
-              <Button href={project.sourceUrl} variant="secondary" size="l" target="_blank" rel="noopener noreferrer">
-                View source on GitHub
-              </Button>
-            )}
-            {project.liveUrl && <Button href={project.liveUrl} variant="primary" size="l">Open the live site</Button>}
-          </div>
+          {project.slug === 'localizr' ? <LocalizrComparison>{links}</LocalizrComparison> : links}
         </header>
 
         <ProjectArtifact slug={project.slug} variant="detail" />

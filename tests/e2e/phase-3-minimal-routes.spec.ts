@@ -74,6 +74,15 @@ test('resume exposes career groups, expandable earlier experience, and contact d
   for (const company of ['Descope', 'ID.me', 'Okta']) {
     await expect(recentExperience.getByRole('heading', { level: 3, name: company, exact: true })).toBeVisible();
   }
+  const employer = (name: string) => recentExperience.getByRole('article').filter({
+    has: page.getByRole('heading', { name, exact: true }),
+  });
+  await expect(employer('ID.me').locator('strong').first()).toHaveText('ID.me’s largest deal of the fiscal year');
+  await expect(employer('ID.me').getByText(/multi-phase identity deployment/)).toHaveCount(1);
+  await expect(employer('Okta').locator('strong').first()).toHaveText('Specialist Solutions Engineer of the Year FY23');
+  await expect(employer('Okta')).toContainText('President’s Club in 2022 and 2023');
+  await expect(main.locator('[data-resume-support]')).not.toContainText(/President’s Club|Engineer of the Year/);
+  await expect(main.getByText(/Pitt Challenge Hackathon/)).toBeVisible();
   for (const group of ['Identity', 'Technical strategy', 'Building']) {
     await expect(main.getByRole('heading', { level: 3, name: group, exact: true })).toBeVisible();
   }

@@ -37,6 +37,7 @@ export interface TerminalCommand {
 export interface ResumeExperience {
   company: string;
   logoSrc: string;
+  highlight?: { title: string; detail: string };
   roles: {
     title: string;
     startDate: string;

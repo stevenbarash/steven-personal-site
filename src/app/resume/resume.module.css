@@ -142,6 +142,19 @@
 
 .companyName a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; }
 .companyName a:hover { color: var(--brand-on-background-strong); }
+.document .highlight {
+  margin: 0 0 20px;
+  padding-inline-start: 14px;
+  border-inline-start: 3px solid var(--brand-on-background-medium);
+  text-wrap: pretty;
+}
+.highlight strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
 .role + .role { margin-top: 20px; }
 .document .roleTitle { margin: 0 0 4px; font-size: 16px; line-height: 1.5; }
 .document .dates,

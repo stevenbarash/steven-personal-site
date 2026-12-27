@@ -4,6 +4,7 @@ import { localizr, scenarioLinks, type ScenarioIndex } from '@/components/projec
 import { pult, tapFrame, type RemoteKey } from '@/components/projects/artifacts/pult';
 import { siteConfig } from '@/constants/site';
 import { contactContent } from '@/content/contact';
+import { localizrComparison } from '@/content/localizr';
 import { galleryPhotos, photographyContent } from '@/content/photography';
 import { homeIntro, homePhotoLinks, profileContent as profile } from '@/content/profile';
 import { homepageProjects, projectsIntroduction, publishedProjects, type ProjectCaseStudy } from '@/content/projects';
@@ -54,6 +55,7 @@ function resume() {
     '## Career',
     ...experience.map(job => blocks(
       `### ${job.companyUrl ? link(job.company, job.companyUrl) : job.company}`,
+      job.highlight && `**${job.highlight.title}** — ${job.highlight.detail}`,
       ...job.roles.map(role => `${role.title} · ${role.startDate} to ${role.endDate} · ${role.location}`),
       list(job.bullets),
     )),
@@ -104,6 +106,17 @@ function projects() {
   );
 }
 
+function translationExamples() {
+  const { title, examples } = localizrComparison;
+  return blocks(
+    `## ${title}`,
+    ...examples.map(({ phrase, translations }) => blocks(
+      `**${phrase}**`,
+      list(translations.map(({ region, parts }) => `${region} — ${parts.join('')}`)),
+    )),
+  );
+}
+
 function projectDetail(project: ProjectCaseStudy) {
   const { sectionHeadings, hardestDecisions, sourceUrl, liveUrl } = project;
   return blocks(
@@ -111,6 +124,7 @@ function projectDetail(project: ProjectCaseStudy) {
     list([`Role: ${project.role}`, `Status: ${project.status}`, `Technologies: ${project.technologies.join(', ')}`]),
     ...project.outcomes, project.limitations && `Limits: ${project.limitations}`,
     sourceUrl && link('Source on GitHub', sourceUrl), liveUrl && link('Live site', liveUrl),
+    project.slug === 'localizr' && translationExamples(),
     `## ${sectionHeadings.motivation}`, project.problem, project.motivationAudience,
     `## ${sectionHeadings.mechanism}`, list([...project.approach, ...project.constraints]),
     project.commands && list(project.commands.map(({ label, command }) => `${label} — \`${command}\``)),

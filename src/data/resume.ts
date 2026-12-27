@@ -43,12 +43,6 @@ export const resumeSkillGroups = [
   },
 ] as const;
 
-export const oktaRecognition = {
-  award: 'Solutions Engineer of the Year FY23',
-  club: "President's Club",
-  years: [2022, 2023],
-};
-
 export const resumeData: ResumeData = {
   summary:
     'I joined Descope as its first Solutions Engineer. I’ve spent 6+ years helping customers evaluate and integrate identity and developer platforms. Today, that includes testing what AI agents can access on a user’s behalf.',
@@ -84,6 +78,10 @@ export const resumeData: ResumeData = {
       company: 'ID.me',
       logoSrc: '/images/logos/idme.png',
       companyUrl: 'https://www.id.me',
+      highlight: {
+        title: 'ID.me’s largest deal of the fiscal year',
+        detail: 'I worked on a multi-phase identity deployment for a large state agency.',
+      },
       roles: [
         {
           title: 'Senior Solutions Engineer',
@@ -93,7 +91,6 @@ export const resumeData: ResumeData = {
         },
       ],
       bullets: [
-        'Worked on a multi-phase identity deployment for a large state agency that became the company’s largest deal closed that fiscal year',
         'Worked across presales and post-sales on identity integrations and customer implementations',
         'Built prototypes and custom demos for customer evaluations, and relayed implementation feedback to internal teams',
       ],
@@ -102,6 +99,10 @@ export const resumeData: ResumeData = {
       company: 'Okta',
       logoSrc: '/images/logos/okta.png',
       companyUrl: 'https://www.okta.com',
+      highlight: {
+        title: 'Specialist Solutions Engineer of the Year FY23',
+        detail: 'President’s Club in 2022 and 2023',
+      },
       roles: [
         {
           title: 'Solutions Engineer',
@@ -239,8 +240,6 @@ export const resumeData: ResumeData = {
   ],
 
   honors: [
-    `${oktaRecognition.award}, Okta`,
-    ...oktaRecognition.years.map(year => `${oktaRecognition.club} ${year}, Okta`).reverse(),
     'First Place Winner, Pitt Challenge Hackathon',
     'Second Place Winner, Pitt Blast Furnace Demo Day',
   ],

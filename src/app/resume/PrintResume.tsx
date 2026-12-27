@@ -1,5 +1,5 @@
 import { profileContent } from '@/content/profile';
-import { oktaRecognition, resumeData, resumeSkillGroups } from '@/data/resume';
+import { resumeData, resumeSkillGroups } from '@/data/resume';
 import { decodeEmailHref } from '@/lib/email';
 import styles from './print.module.css';
 
@@ -24,7 +24,7 @@ export function PrintResume() {
       </header>
       <section>
         <h2>Experience</h2>
-        {experience.slice(0, 3).map(({ company, roles, bullets }) => (
+        {experience.slice(0, 3).map(({ company, roles, highlight, bullets }) => (
           <section key={company} className={styles.job}>
             {roles.map(({ title, startDate, endDate }, index) => (
               <div key={startDate} className={styles.role}>
@@ -34,9 +34,7 @@ export function PrintResume() {
               </div>
             ))}
             <ul>
-              {company === 'Okta' && (
-                <li><strong>{oktaRecognition.award}</strong> · {`${oktaRecognition.club} ${oktaRecognition.years.join(' and ')}`}</li>
-              )}
+              {highlight && <li><strong>{highlight.title}</strong> · {highlight.detail}</li>}
               {bullets.slice(company === 'Okta' ? 1 : 0).map(bullet => <li key={bullet}>{bullet}</li>)}
             </ul>
           </section>

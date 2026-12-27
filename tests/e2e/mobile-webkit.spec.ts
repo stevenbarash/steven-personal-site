@@ -41,6 +41,16 @@ test('mobile WebKit renders stable project index and case-study documents readab
   expect(box!.height).toBeGreaterThanOrEqual(44);
 });
 
+test('the homepage opens the Spanish comparison before the Localizr diagram', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Follow a translation through Localizr' }).tap();
+  const examples = page.getByRole('region', { name: 'Spanish by region' });
+  await expect(examples.getByText('el maletero', { exact: true })).toBeInViewport();
+  await examples.getByText('Can I borrow a pen?', { exact: true }).tap();
+  await expect(examples.locator('dd:visible strong')).toHaveText(['una pluma', 'un esfero', 'un boli']);
+  await expect(page.getByRole('radio', { name: 'New translation' })).toBeChecked();
+});
+
 test('the homepage leads to the working Pult remote on mobile', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'Press a button and see what Pult sends' }).tap();

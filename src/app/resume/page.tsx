@@ -40,6 +40,12 @@ function CompanyHeading({ job }: { job: (typeof resumeData.experience)[number] }
 function RoleList({ job }: { job: (typeof resumeData.experience)[number] }) {
   return (
     <div className={styles.roles}>
+      {job.highlight && (
+        <p className={styles.highlight}>
+          <strong>{job.highlight.title}</strong>
+          {job.highlight.detail}
+        </p>
+      )}
       {job.roles.map((role) => (
         <div className={styles.role} key={`${role.title}-${role.startDate}`}>
           <Text as="p" className={styles.roleTitle}><strong>{role.title}</strong></Text>

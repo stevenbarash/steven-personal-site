@@ -170,6 +170,12 @@ const ExperiencePanel: React.FC<{ experience: ResumeData['experience'] }> = ({ e
           <div className="flex gap-[6px]">
             <img src={job.logoSrc} alt="" className="w-[16px] h-[16px] shrink-0 mt-px" />
             <div className="flex-1 min-w-0">
+              {job.highlight && (
+                <p className="win95-reading-copy text-black mb-[6px]">
+                  <strong className="block">{job.highlight.title}</strong>
+                  {job.highlight.detail}
+                </p>
+              )}
               {job.roles.map((role, roleIndex) => (
                 <div
                   key={`${role.title}-${roleIndex}`}

@@ -12,7 +12,7 @@ export interface ProjectCaseStudy {
   slug: string;
   name: string;
   oneLiner: string;
-  homepage?: { summary: string; linkLabel: string };
+  homepage?: { summary: string; linkLabel: string; anchor: string };
   problem: string;
   motivationAudience: string;
   role: string;
@@ -45,6 +45,7 @@ export const projectCatalog: ProjectCaseStudy[] = [
     homepage: {
       summary: 'In Mexico, I kept getting translations that sounded too formal. I wanted to know how someone there would actually say it. So I built a translator that lets you pick the region, dialect, and tone.',
       linkLabel: 'Follow a translation through Localizr',
+      anchor: 'translation',
     },
     problem: 'A language name alone leaves a lot unspecified: where it is spoken, which expressions feel natural, and how formal the text should sound. Localizr makes those choices explicit.',
     motivationAudience: 'Choose a language, country, dialect, and tone, then translate with your own model provider.',
@@ -109,6 +110,7 @@ export const projectCatalog: ProjectCaseStudy[] = [
     homepage: {
       summary: 'I lost my Google TV remote and didn’t want ads on its replacement. So I built an iPhone app that talks directly to the TV over my home network. Пульт is Russian for “remote.”',
       linkLabel: 'Press a button and see what Pult sends',
+      anchor: 'architecture',
     },
     problem: 'I lost the physical remote for my Google TV and didn’t want another ad-heavy or paid remote app. Pult (пульт, Russian for “remote”) is the native replacement I built for myself.',
     motivationAudience: 'It pairs an iPhone with a Google TV on the same network. Everything runs locally, with no account or server in between.',
@@ -280,5 +282,5 @@ export const publishedProjects = selectPublished(projectCatalog);
 
 export const projectsIntroduction = 'How my independent projects work and where they stand.';
 export const homepageProjects = publishedProjects.flatMap(({ slug, name, homepage }) =>
-  homepage ? [{ slug, name, href: `/projects/${slug}#architecture`, ...homepage }] : [],
+  homepage ? [{ slug, name, href: `/projects/${slug}#${homepage.anchor}`, ...homepage }] : [],
 );

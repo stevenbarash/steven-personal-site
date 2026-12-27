@@ -2,6 +2,7 @@ import { expect, test, type APIRequestContext } from '@playwright/test';
 import { localizr } from '../../src/components/projects/artifacts/localizr';
 import { siteConfig } from '../../src/constants/site';
 import { contactContent } from '../../src/content/contact';
+import { localizrComparison } from '../../src/content/localizr';
 import { galleryPhotos } from '../../src/content/photography';
 import { homeIntro, homePhotoLinks, profileContent } from '../../src/content/profile';
 import { homepageProjects, publishedProjects } from '../../src/content/projects';
@@ -111,7 +112,14 @@ test('Markdown preserves the experience, contact details, and photo descriptions
   const experience = await markdown(request, '/resume');
   expect(experience).toContain(resumeData.summary);
   expect(experience).toContain(`[Download 1-page PDF](${siteConfig.canonicalOrigin}/Steven-Barash-Resume.pdf)`);
-  for (const job of resumeData.experience) expect(experience).toContain(job.company);
+  for (const { company, companyUrl, highlight } of resumeData.experience) {
+    expect(experience).toContain(company);
+    if (highlight) {
+      expect(experience).toContain(`### [${company}](${companyUrl})\n\n**${highlight.title}** — ${highlight.detail}`);
+      expect(experience.split(highlight.detail)).toHaveLength(2);
+    }
+  }
+  expect(experience.split('## Honors')[1]).not.toContain('Okta');
   const contact = await markdown(request, '/contact');
   expect(contact).toContain(contactContent.introduction);
   for (const { url } of contactContent.socialLinks) expect(contact).toContain(`(${url})`);
@@ -137,6 +145,13 @@ test('the Markdown index leads to published design notes, never draft or unknown
     expect(detail).toContain(project.problem);
     expect(detail).toContain(project.limitations);
     if (project.slug === 'localizr') {
+      expect(detail).toContain(`## ${localizrComparison.title}`);
+      for (const { phrase, translations } of localizrComparison.examples) {
+        expect(detail).toContain(phrase);
+        for (const { region, parts } of translations) {
+          expect(detail.split(localizr.caption)[0]).toContain(`${region} — ${parts.join('')}`);
+        }
+      }
       for (const scenario of localizr.scenarios) {
         expect(index).toContain(scenario.summary);
         expect(detail).toContain(scenario.summary);
