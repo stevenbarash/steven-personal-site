@@ -32,11 +32,11 @@ He is a Senior Solutions Engineer with 6+ years of experience in identity, devel
 
 The homepage opens with the shared profile photograph, “Hi, I’m Steven Barash.” and “I help customers see what’s possible and build it with them.” Lead with Steven’s role at Descope and his work on sign-in and access for people and AI agents across the U.S. East Coast and Europe. Keep prior employers (ID.me and Okta) and Brooklyn secondary. Resume and Contact are the main actions.
 
-The background section explains how Steven tests designs with customers across web, mobile, backend services, and SDKs. It covers his 6+ years working with startups, global enterprises, and government agencies, his interest in developer tools, customer demos, and automating parts of presales. Outside-of-work copy covers cycling, languages (including professional Russian and Russian-language demos), and a link to photography. Close with direct email. The portrait is the homepage's only photograph.
+The background section explains how Steven tests designs with customers across web, mobile, backend services, and SDKs. It covers his 6+ years working with startups, global enterprises, and government agencies, his interest in developer tools, customer demos, and automating parts of presales. Outside of work covers cycling from Amsterdam to Brussels, languages and Russian-language demos. Link to the Amsterdam cyclists and the full gallery. Close with direct email. The portrait is the homepage's only photograph.
 
 Use Home, Resume, Projects, Photos, and Contact in public navigation at every size. The experience page leads with Steven’s start at Descope, then gives the complete resume with dates once per role, detailed protocols, all eight capabilities, education, and recognition. Keep project showcases and repository links off the resume. Contact leads with email and four social destinations. Photography retains the real library within the shared public shell.
 
-Feature Localizr and Hisense Canvas Art Uploader on the homepage. Show one engineering decision for each and link to the writeup and full project index. Localizr links to its live app, not its private repository. The Hisense project links to its public agent-skill repository; it is not a TV app or unattended uploader.
+Feature Localizr and Pult on the homepage. Explain why Steven built each one and link to the translation diagram, the simulated remote and the full project index. The Localizr writeup links to the live app. Keep its repository private. Hisense Canvas Art Uploader stays on the project index and links to its public agent-skill repository. It requires a person to start the upload on the TV.
 
 ## Operating Context
 

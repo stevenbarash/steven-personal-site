@@ -1,6 +1,6 @@
 # Steven Barash personal site
 
-A personal professional site for Steven Barash, Senior Solutions Engineer at Descope, aimed primarily at hiring managers and solutions engineering leaders. The homepage introduces Steven, describes his work with customers, and highlights an engineering choice behind both Localizr and Hisense Canvas Art Uploader. Personal interests and a direct email link follow. The photo gallery stays on `/photos`; the shared portrait is the only homepage photograph. The resume stays focused on professional experience. The working Windows 95 version is available at `/desktop` with `noindex, follow`.
+A personal professional site for Steven Barash, Senior Solutions Engineer at Descope, aimed primarily at hiring managers and solutions engineering leaders. The homepage introduces Steven, describes his work with customers, and tells the stories behind Localizr and Pult with links to their interactive demos. Personal interests and a direct email link follow. The cycling story links to the Amsterdam photo in the gallery at `/photos`. The shared portrait is the only homepage photograph. The resume stays focused on professional experience. The working Windows 95 version is available at `/desktop` with `noindex, follow`.
 
 The introduction covers sign-in and access for people and AI agents. The technical background explains how Steven tests designs with customers before they commit to an architecture.
 

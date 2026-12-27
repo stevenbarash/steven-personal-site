@@ -5,7 +5,7 @@ import { pult, tapFrame, type RemoteKey } from '@/components/projects/artifacts/
 import { siteConfig } from '@/constants/site';
 import { contactContent } from '@/content/contact';
 import { galleryPhotos, photographyContent } from '@/content/photography';
-import { homeIntro, profileContent as profile } from '@/content/profile';
+import { homeIntro, homePhotoLinks, profileContent as profile } from '@/content/profile';
 import { homepageProjects, projectsIntroduction, publishedProjects, type ProjectCaseStudy } from '@/content/projects';
 import { templateCredit } from '@/content/site';
 import { terminalCommands } from '@/data/profile';
@@ -36,9 +36,10 @@ function home() {
     link('Resume', '/resume'),
     '## Identity & developer platforms', profile.background, profile.protocols,
     '## What I’m interested in', profile.interests,
-    '## Projects', list(homepageProjects.map(({ name, slug, homepageSummary }) => `${link(name, `/projects/${slug}`)}: ${homepageSummary}`)),
+    '## Projects', list(homepageProjects.map(({ name, summary, linkLabel, href }) => `**${name}** — ${summary} ${link(linkLabel, href)}`)),
     link('All projects', '/projects'),
-    '## Outside of work', profile.personal, profile.languages, link('View photos', '/photos'),
+    '## Outside of work', profile.personal, profile.languages,
+    homePhotoLinks.map(({ label, href }) => link(label, href)).join(' · '),
     '## Contact', email, contactContent.socialLinks.map(({ label, url }) => link(label, url)).join(' · '),
     link('More ways to reach me', '/contact'),
   );

@@ -41,9 +41,12 @@ test('mobile WebKit renders stable project index and case-study documents readab
   expect(box!.height).toBeGreaterThanOrEqual(44);
 });
 
-test('Pult remote changes keys and opens the selected photo on mobile', async ({ page }) => {
-  await page.goto('/projects/pult#architecture');
+test('the homepage leads to the working Pult remote on mobile', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Press a button and see what Pult sends' }).tap();
+  await expect(page).toHaveURL('/projects/pult#architecture');
   const figure = page.getByRole('figure');
+  await expect(figure.getByRole('button', { name: 'Right' })).toBeInViewport();
   await figure.getByRole('button', { name: 'Right' }).tap();
   await expect(figure.getByRole('status')).toContainText('Photo 3 of 6 selected');
   await figure.getByRole('button', { name: 'OK' }).tap();

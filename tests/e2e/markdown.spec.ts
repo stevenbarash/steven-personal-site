@@ -3,7 +3,7 @@ import { localizr } from '../../src/components/projects/artifacts/localizr';
 import { siteConfig } from '../../src/constants/site';
 import { contactContent } from '../../src/content/contact';
 import { galleryPhotos } from '../../src/content/photography';
-import { homeIntro, profileContent } from '../../src/content/profile';
+import { homeIntro, homePhotoLinks, profileContent } from '../../src/content/profile';
 import { homepageProjects, publishedProjects } from '../../src/content/projects';
 import { resumeData } from '../../src/data/resume';
 
@@ -25,7 +25,7 @@ test('the same URL serves clean Markdown and then a normal browser document', as
   const body = await markdown(request, '/');
   expect(body).toContain(`# ${profileContent.name}`);
   expect(body).toContain(profileContent.background);
-  expect(body).toContain(`(${siteConfig.canonicalOrigin}/projects/localizr)`);
+  expect(body).not.toContain('/projects/hisense-canvas-art-import');
   expect(body).toContain(`(mailto:${siteConfig.emailDisplay})`);
 
   const response = await page.goto('/');
@@ -37,11 +37,19 @@ test('the same URL serves clean Markdown and then a normal browser document', as
     expect(body).toContain(paragraph);
     await expect(page.locator('[data-home-hero]')).toContainText(paragraph);
   }
-  for (const { name, slug } of homepageProjects) {
+  for (const { name, href, linkLabel } of homepageProjects) {
     const story = await page.getByRole('article', { name, exact: true }).locator('p').innerText();
-    expect(body).toContain(`[${name}](${siteConfig.canonicalOrigin}/projects/${slug}): ${story}`);
+    expect(body).toContain(`**${name}** — ${story} [${linkLabel}](${siteConfig.canonicalOrigin}${href})`);
   }
-  await page.getByRole('link', { name: 'How Localizr works' }).click();
+  for (const paragraph of [profileContent.personal, profileContent.languages]) {
+    expect(body).toContain(paragraph);
+    await expect(page.locator('[data-home-about]')).toContainText(paragraph);
+  }
+  for (const { label, href } of homePhotoLinks) {
+    expect(body).toContain(`[${label}](${siteConfig.canonicalOrigin}${href})`);
+    await expect(page.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', href);
+  }
+  await page.getByRole('link', { name: 'Follow a translation through Localizr' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Localizr');
 });
 

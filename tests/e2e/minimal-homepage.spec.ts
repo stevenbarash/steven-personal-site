@@ -50,15 +50,25 @@ test('primary navigation identifies only the current public section', async ({ p
 test('home features independent projects while the resume stays focused on experience', async ({ page }) => {
   await page.goto('/');
   const projects = page.getByRole('region', { name: 'Projects', exact: true });
-  await expect(projects.getByRole('heading', { name: 'Localizr', exact: true })).toBeVisible();
-  await projects.getByRole('link', { name: 'How Localizr works' }).click();
-  await expect(page).toHaveURL('/projects/localizr');
+  await expect(projects.getByRole('heading', { level: 3 })).toHaveText(['Localizr', 'Pult']);
+  await expect(projects.getByRole('article', { name: 'Localizr' })).toContainText('In Mexico');
+  await expect(projects.getByRole('article', { name: 'Pult' })).toContainText('I lost my Google TV remote');
+  await projects.getByRole('link', { name: 'Follow a translation through Localizr' }).click();
+  await expect(page).toHaveURL('/projects/localizr#architecture');
+  await expect(page.getByRole('heading', { name: 'Where a translation goes' })).toBeInViewport();
   await expect(page.getByRole('heading', { name: 'How it works', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open the live site' })).toHaveAttribute('href', 'https://localizr.barash.me');
   await expect(page.getByRole('main').locator('a[href*="github.com/"]')).toHaveCount(0);
 
   await page.goto('/');
-  await projects.getByRole('link', { name: 'How Hisense Canvas Art Uploader works' }).click();
+  await projects.getByRole('link', { name: 'Press a button and see what Pult sends' }).click();
+  await expect(page).toHaveURL('/projects/pult#architecture');
+  await expect(page.getByRole('heading', { name: 'What a tap sends' })).toBeInViewport();
+  await expect(page.getByRole('button', { name: 'Right', exact: true })).toBeInViewport();
+
+  await page.goto('/');
+  await projects.getByRole('link', { name: 'All projects' }).click();
+  await page.getByRole('link', { name: 'Hisense Canvas Art Uploader', exact: true }).click();
   await expect(page).toHaveURL('/projects/hisense-canvas-art-import');
   await expect(page.getByRole('heading', { name: 'How it works', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'View source on GitHub' })).toHaveAttribute('href', `${siteConfig.githubUrl}/hisense-canvas-art-import`);
@@ -68,7 +78,18 @@ test('home features independent projects while the resume stays focused on exper
   await expect(page.getByRole('main').locator('a[href^="/projects"], a[href*="github.com/"]')).toHaveCount(0);
 });
 
-
+test('the cycling story opens the Amsterdam photograph and keeps a direct gallery link', async ({ page }) => {
+  await page.goto('/');
+  const about = page.getByRole('region', { name: 'Outside of work' });
+  await expect(about).toContainText('Amsterdam to Brussels, for instance.');
+  await expect(about.getByRole('link', { name: 'All photos' })).toHaveAttribute('href', '/photos');
+  await about.getByRole('link', { name: 'Two cyclists in Amsterdam' }).click();
+  await expect(page).toHaveURL('/photos?photo=amsterdam');
+  const viewer = page.getByRole('dialog', { name: 'Photo viewer' });
+  await expect(viewer.getByRole('img', { name: /Two cyclists ride side by side/ })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page).toHaveURL('/photos');
+});
 
 test('Windows 95 home and profile portraits load successfully', async ({ page }) => {
   for (const pathname of ['/desktop', '/desktop?app=profile']) {

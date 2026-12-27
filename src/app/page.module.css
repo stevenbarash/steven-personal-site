@@ -35,7 +35,7 @@
 .about { padding-top: 32px; border-top: 1px solid var(--neutral-alpha-weak); }
 .home :is(.about, .projects, .personal) p { max-width: 70ch; font-size: 1rem; line-height: 1.7; }
 :global(.portfolio-site) .home :is(.about, .projects, .personal) h2 { font-size: 30px; line-height: 1.2; letter-spacing: -0.015em; }
-.home .textLink { width: fit-content; max-width: 100%; min-height: 44px; }
+.home .textLink { width: fit-content; max-width: 100%; min-height: 44px; text-wrap: balance; }
 .home .textLink:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 4px; }
 .home .email {
   max-width: 100%;

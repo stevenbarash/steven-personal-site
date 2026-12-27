@@ -194,7 +194,7 @@ Apply `portfolio-theme` on `.portfolio-site` before paint. Keep `data-cfasync="f
 
 Center the eager 72px portrait, greeting, introduction and career context. Follow with LinkedIn, GitHub and X (24px glyphs, 48px targets, 8px gaps), then Resume and Contact. Use Once UI Button for actions and SmartLink for inline links. Give keyboard focus a 2px outline with a 4px offset unless the component needs inset focus.
 
-Technical background leads into one engineering choice each for Localizr and Hisense Canvas Art Uploader, links to their writeups, then All projects. Outside of work includes View photos. End with Contact, a real mailto link and More ways to reach me. Keep customer work-example rows and desktop promotions out of this sequence.
+Follow the technical background with the stories behind Localizr and Pult. Link each story to the interactive demo in its writeup, then offer All projects. Outside of work links to the Amsterdam cyclists and All photos. End with Contact, a real mailto link and More ways to reach me. Keep customer work-example rows and desktop promotions out of this sequence.
 
 ### Experience and contact
 

@@ -12,7 +12,7 @@ export interface ProjectCaseStudy {
   slug: string;
   name: string;
   oneLiner: string;
-  homepageSummary?: string;
+  homepage?: { summary: string; linkLabel: string };
   problem: string;
   motivationAudience: string;
   role: string;
@@ -42,7 +42,10 @@ export const projectCatalog: ProjectCaseStudy[] = [
     slug: 'localizr',
     name: 'Localizr',
     oneLiner: 'AI translation tuned to a place, dialect, and tone, not just a language.',
-    homepageSummary: 'I built a translator that accounts for region, dialect, and tone. It checks for a cached translation first, so a repeat request can skip the model call.',
+    homepage: {
+      summary: 'In Mexico, I kept getting translations that sounded too formal. I wanted to know how someone there would actually say it. So I built a translator that lets you pick the region, dialect, and tone.',
+      linkLabel: 'Follow a translation through Localizr',
+    },
     problem: 'A language name alone leaves a lot unspecified: where it is spoken, which expressions feel natural, and how formal the text should sound. Localizr makes those choices explicit.',
     motivationAudience: 'Choose a language, country, dialect, and tone, then translate with your own model provider.',
     role: 'Creator and developer',
@@ -72,7 +75,6 @@ export const projectCatalog: ProjectCaseStudy[] = [
     slug: 'hisense-canvas-art-import',
     name: 'Hisense Canvas Art Uploader',
     oneLiner: 'Bring your own artwork to Hisense CanvasTV without replacing native Art Mode.',
-    homepageSummary: 'I used my CanvasTV’s own QR-code uploader to add artwork to Art Mode without rooting the TV or changing its settings.',
     problem: 'I wanted my own art collection on the TV while keeping the native Art Mode experience. This project packages the import workflow as an agent skill, with an optional local image helper.',
     motivationAudience: 'It guides a local AI agent, or a person following the same steps, through preparing images and importing them through the TV’s own uploader.',
     role: 'Creator and developer',
@@ -104,6 +106,10 @@ export const projectCatalog: ProjectCaseStudy[] = [
     slug: 'pult',
     name: 'Pult',
     oneLiner: 'A SwiftUI iPhone remote for my Google TV, built to replace ad-heavy remote apps.',
+    homepage: {
+      summary: 'I lost my Google TV remote and didn’t want ads on its replacement. So I built an iPhone app that talks directly to the TV over my home network. Пульт is Russian for “remote.”',
+      linkLabel: 'Press a button and see what Pult sends',
+    },
     problem: 'I lost the physical remote for my Google TV and didn’t want another ad-heavy or paid remote app. Pult (пульт, Russian for “remote”) is the native replacement I built for myself.',
     motivationAudience: 'It pairs an iPhone with a Google TV on the same network. Everything runs locally, with no account or server in between.',
     role: 'Creator and primary developer',
@@ -273,4 +279,6 @@ export const projectCatalog: ProjectCaseStudy[] = [
 export const publishedProjects = selectPublished(projectCatalog);
 
 export const projectsIntroduction = 'How my independent projects work and where they stand.';
-export const homepageProjects = publishedProjects.filter(({ homepageSummary }) => homepageSummary);
+export const homepageProjects = publishedProjects.flatMap(({ slug, name, homepage }) =>
+  homepage ? [{ slug, name, href: `/projects/${slug}#architecture`, ...homepage }] : [],
+);

@@ -3,7 +3,7 @@ import Image from 'next/image';
 import { Button, Column, Heading, Row, SmartLink, Text } from '@once-ui-system/core';
 import { PortfolioLayout } from '@/components/layout/PortfolioLayout';
 import { SocialIcon } from '@/components/ui/SocialIcon';
-import { homeIntro, profileContent } from '@/content/profile';
+import { homeIntro, homePhotoLinks, profileContent } from '@/content/profile';
 import { homepageProjects } from '@/content/projects';
 import { pageAlternates, siteConfig } from '@/constants/site';
 import styles from './page.module.css';
@@ -68,8 +68,8 @@ export default function Home() {
           {homepageProjects.map((project) => (
             <Column as="article" gap="12" key={project.slug} aria-labelledby={`home-${project.slug}`}>
               <Heading as="h3" id={`home-${project.slug}`} variant="heading-strong-l">{project.name}</Heading>
-              <Text as="p" onBackground="neutral-weak">{project.homepageSummary}</Text>
-              <SmartLink href={`/projects/${project.slug}`} suffixIcon="arrowRight" className={styles.textLink}>How {project.name} works</SmartLink>
+              <Text as="p" onBackground="neutral-weak">{project.summary}</Text>
+              <SmartLink href={project.href} suffixIcon="arrowRight" className={styles.textLink}>{project.linkLabel}</SmartLink>
             </Column>
           ))}
           <SmartLink href="/projects" suffixIcon="arrowRight" className={styles.textLink}>All projects</SmartLink>
@@ -79,7 +79,11 @@ export default function Home() {
           <Heading as="h2" id="about-heading" variant="display-strong-xs">Outside of work</Heading>
           <Text as="p" onBackground="neutral-weak">{profileContent.personal}</Text>
           <Text as="p" onBackground="neutral-weak">{profileContent.languages}</Text>
-          <SmartLink href="/photos" suffixIcon="arrowRight" className={styles.textLink}>View photos</SmartLink>
+          <Row gap="24" wrap s={{ gap: '12' }}>
+            {homePhotoLinks.map(({ label, href }) => (
+              <SmartLink key={href} href={href} suffixIcon="arrowRight" className={styles.textLink}>{label}</SmartLink>
+            ))}
+          </Row>
         </Column>
 
         <Column as="section" className={styles.contact} gap="20" horizontal="center" align="center" background="surface" radius="l" border padding="40" aria-labelledby="home-contact-heading" data-home-contact>
