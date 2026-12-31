@@ -50,7 +50,11 @@ export function PrintResume() {
             {identity.skills.slice(6).join(' · ')}
           </dd>
           <dt>Presales</dt>
-          <dd>{strategy.skills[2]} · {building.skills[0]}<br />{building.skills.slice(1, 3).join(' · ')}</dd>
+          <dd>
+            {strategy.skills[0]} · {strategy.skills[2]}<br />
+            {building.skills.slice(0, 2).join(' · ')}<br />
+            {building.skills.slice(2, 4).join(' · ')}
+          </dd>
           <dt>Development</dt><dd>{building.skills.slice(4).join(' · ')}</dd>
         </dl>
       </section>

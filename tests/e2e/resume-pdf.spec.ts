@@ -26,8 +26,10 @@ test('one-page print view and downloadable resume stay in sync', async ({ page }
   await expect(print).toContainText('Specialist Solutions Engineer of the Year FY23');
   await expect(print).toContainText('President’s Club in 2022 and 2023');
   await expect(print).toContainText('University of Pittsburgh');
-  const identitySkills = resumeSkillGroups.find(({ name }) => name === 'Identity')!.skills;
-  for (const skill of identitySkills) await expect(print).toContainText(skill);
+  const [identity, , building] = resumeSkillGroups;
+  for (const skill of [...identity.skills, 'Technical deal strategy', ...building.skills]) {
+    await expect(print).toContainText(skill);
+  }
   await page.evaluate(async title => {
     document.title = title;
     await document.fonts.ready;
