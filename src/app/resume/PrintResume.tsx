@@ -44,7 +44,11 @@ export function PrintResume() {
         <h2>Technical skills</h2>
         <dl className={styles.skills}>
           <dt>Identity</dt>
-          <dd>{identity.skills.slice(2, 5).join(' · ')}<br />{identity.skills.slice(5, 7).join(' · ')}</dd>
+          <dd>
+            {identity.skills.slice(0, 4).join(' · ')}<br />
+            {identity.skills.slice(4, 6).join(' · ')}<br />
+            {identity.skills.slice(6).join(' · ')}
+          </dd>
           <dt>Presales</dt>
           <dd>{strategy.skills[2]} · {building.skills[0]}<br />{building.skills.slice(1, 3).join(' · ')}</dd>
           <dt>Development</dt><dd>{building.skills.slice(4).join(' · ')}</dd>
