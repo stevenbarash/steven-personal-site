@@ -166,7 +166,7 @@
 }
 .dates { font-variant-numeric: tabular-nums; }
 
-.jobDetail ul { margin: 20px 0 0; padding-left: 20px; }
+.jobDetail ul { margin: 20px 0 0; padding-left: 20px; list-style-type: disc; }
 .jobDetail li, .plainList li { text-wrap: pretty; }
 .jobDetail li + li { margin-top: 10px; }
 .jobDetail li::marker { color: var(--neutral-on-background-weak); }

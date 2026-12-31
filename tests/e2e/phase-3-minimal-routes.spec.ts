@@ -311,3 +311,19 @@ test('small-screen site, footer, and resume company links meet the 44px touch fl
     expect(box!.height).toBeGreaterThanOrEqual(44);
   }
 });
+
+test('resume and project detail lists show bullet markers', async ({ page }) => {
+  const listStyles = (selector: string) => page.locator(selector).evaluateAll((lists) => (
+    lists.map((list) => getComputedStyle(list).listStyleType)
+  ));
+
+  await page.goto('/resume');
+  const resumeLists = await listStyles(':is([data-resume-recent], [data-resume-earlier]) ul');
+  expect(resumeLists.length).toBeGreaterThan(0);
+  expect(new Set(resumeLists)).toEqual(new Set(['disc']));
+
+  await page.goto('/projects/personal-site');
+  const projectLists = await listStyles('main ul[class*="textList"]');
+  expect(projectLists.length).toBeGreaterThan(0);
+  expect(new Set(projectLists)).toEqual(new Set(['disc']));
+});

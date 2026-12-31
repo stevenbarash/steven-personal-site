@@ -80,7 +80,7 @@ const localPhotos: PhotoItem[] = [
   },
   {
     id: 'local-tashkent-watermelons',
-    title: 'Fun fact: Uzbekistan exports 200+ tons of watermelons annually.',
+    title: 'Fun fact: Uzbekistan exports 100,000+ tons of watermelons annually.',
     src: '/images/photos/uploads/tashkent-watermelons.jpg',
     alt: 'A woman moves a cart piled with watermelons beside an open white van on a sunny street.',
     album: 'Travel',
