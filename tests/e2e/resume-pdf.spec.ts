@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { profileContent } from '../../src/content/profile';
-import { resumeDownload } from '../../src/data/resume';
+import { resumeDownload, resumeSkillGroups } from '../../src/data/resume';
 
 const asset = 'public' + resumeDownload.href;
 const signature = 'tests/e2e/resume-pdf.sha256';
@@ -26,6 +26,10 @@ test('one-page print view and downloadable resume stay in sync', async ({ page }
   await expect(print).toContainText('Specialist Solutions Engineer of the Year FY23');
   await expect(print).toContainText('President’s Club in 2022 and 2023');
   await expect(print).toContainText('University of Pittsburgh');
+  const [identity, , building] = resumeSkillGroups;
+  for (const skill of [...identity.skills, 'Technical deal strategy', ...building.skills]) {
+    await expect(print).toContainText(skill);
+  }
   await page.evaluate(async title => {
     document.title = title;
     await document.fonts.ready;
