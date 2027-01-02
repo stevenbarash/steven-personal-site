@@ -95,7 +95,7 @@ pnpm run lighthouse
 pnpm audit --prod --audit-level=high
 ```
 
-pnpm 12.30.1 is pinned in `package.json`; `pnpm-lock.yaml` is the sole dependency lockfile. Install locally, in CI, and for deployment with `pnpm install --frozen-lockfile`. `pnpm-workspace.yaml` overrides transitive PostCSS to the direct dependency's specification and permits lifecycle scripts only for `unrs-resolver@1.12.2`, explicitly denying `@parcel/watcher`. The TypeScript 7 alias is invoked through `node_modules/@typescript/native/lib/tsc.js` to avoid selecting the TypeScript 6 tooling API.
+pnpm 12.31.0 is pinned in `package.json`; `pnpm-lock.yaml` is the sole dependency lockfile. Install locally, in CI, and for deployment with `pnpm install --frozen-lockfile`. `pnpm-workspace.yaml` overrides transitive PostCSS to the direct dependency's specification and permits lifecycle scripts only for `unrs-resolver@1.12.2`, explicitly denying `@parcel/watcher`. The TypeScript 7 alias is invoked through `node_modules/@typescript/native/lib/tsc.js` to avoid selecting the TypeScript 6 tooling API.
 
 Development and production builds use Turbopack. `pnpm test` builds into `.next-playwright` and serves an isolated production server at `127.0.0.1:3101`. Lighthouse builds into `.next-lighthouse`, serves production at `127.0.0.1:3102`, writes `.lighthouse/local-production.report.json`, and removes its server and build directory after the run.
 

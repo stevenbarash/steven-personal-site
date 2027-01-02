@@ -11,7 +11,7 @@ The code-side canonical origin is `https://barash.me`. DNS, Vercel project setti
 ## Requirements
 
 - Node.js 22.19.0+ (22.x) or 24.0.0+; required by the lint and Lighthouse tooling
-- pnpm 12.30.1, pinned by `packageManager` in `package.json`
+- pnpm 12.31.0, pinned by `packageManager` in `package.json`
 - Playwright Chromium and WebKit builds, installed once with `pnpm exec playwright install chromium webkit`
 - Chrome or Chromium for Lighthouse
 
@@ -26,7 +26,7 @@ Direct dependencies target stable releases, with exact resolutions in `pnpm-lock
 
 `pnpm-workspace.yaml` applies the shared PostCSS override and install-script policy. Only `unrs-resolver@1.12.2` is approved to run dependency lifecycle scripts; `@parcel/watcher` is explicitly denied, and unlisted packages are not approved. Review version-specific approvals when upgrading rather than allowing all builds.
 
-CI and deployment installs must use pnpm 12.30.1 with `pnpm install --frozen-lockfile`, then `pnpm run build`. Vercel can detect the pnpm lockfile and package-manager pin; remove any npm install/build command overrides in the separately managed project settings.
+CI and deployment installs must use pnpm 12.31.0 with `pnpm install --frozen-lockfile`, then `pnpm run build`. Vercel can detect the pnpm lockfile and package-manager pin; remove any npm install/build command overrides in the separately managed project settings.
 
 Open `http://localhost:3000`.
 
